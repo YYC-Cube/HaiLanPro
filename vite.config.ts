@@ -14,7 +14,7 @@ export default defineConfig({
     },
     // Force single instance of critical packages
     // Removing 'motion' to avoid conflict with 'framer-motion' v11
-    dedupe: ['react', 'react-dom', 'three', '@react-three/fiber', '@react-three/drei', 'framer-motion', 'scheduler'],
+    dedupe: ['react', 'react-dom', 'three', '@react-three/fiber', '@react-three/drei', 'framer-motion', 'scheduler', '@supabase/supabase-js'],
   },
   optimizeDeps: {
     // Pre-bundle these dependencies to avoid multiple instances
@@ -26,6 +26,7 @@ export default defineConfig({
       '@react-three/drei',
       'framer-motion',
       'scheduler',
+      '@supabase/supabase-js',
     ],
     // Exclude react-reconciler to prevent conflicts
     exclude: ['react-reconciler'],
