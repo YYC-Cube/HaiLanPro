@@ -51,9 +51,9 @@
 #### A. 品牌与标识 (Figma Assets)
 - **品牌 Logo (图标版)**: `figma:asset/d687e8c6eaff439058d15cc055f57aadc55a2b38.png` (用于 AI 助手、小尺寸 Logo)
 - **品牌 Logo (完整版)**: `figma:asset/923893d6867889983442c75dc0c39278f7c805f0.png` (用于导航栏、登录页)
-- **首页轮播 (CARE)**: `https://images.unsplash.com/photo-1648250138123-b746e7c342bb`
-- **首页轮播 (PLAY)**: `https://images.unsplash.com/photo-1767560682053-58aa3db436a7`
-- **首页轮播 (SMART)**: `https://images.unsplash.com/photo-1669455715144-b1755de18939`
+- **首页轮播 (CARE)**: `https://images.unsplash.com/photo-1533421455827-883c3a23c031`
+- **首页轮播 (PLAY)**: `https://images.unsplash.com/photo-1672328017935-8b292836b6d1`
+- **首页轮播 (SMART)**: `https://images.unsplash.com/photo-1620555791739-438a95e7ff65`
 - **品牌形象 (通用)**: `figma:asset/bf4d2365e844ba2a11178e3c8bcac399fa68a32b.png`
 
 #### B. 装饰与纹理 (External)
@@ -63,8 +63,8 @@
 - **按摩类产品 (Pulse)**: `https://images.unsplash.com/photo-1707640591039-74a7a53e7f85`
 - **护理类产品 (Oil)**: `https://images.unsplash.com/photo-1544490405-c0938d974942`
 - **香薰类产品**: `https://images.unsplash.com/photo-1610109790326-9a21dfe969b7`
-- **智能穿戴 (Ring)**: `https://images.unsplash.com/photo-1675377294835-e71bdcd9850f`
-- **远程设备 (Link)**: `https://images.unsplash.com/photo-1760462787799-eccd2ccdb2dd`
+- **智能穿戴 (Ring)**: `https://images.unsplash.com/photo-1677316733390-3d128c187891`
+- **远程设备 (Link)**: `https://images.unsplash.com/photo-1621570554541-bcda2571020a`
 - **高端丝绸 (Robe)**: `https://images.unsplash.com/photo-1686212164366-b25166623992`
 
 #### D. 运营与内容 (Unsplash - 推荐)

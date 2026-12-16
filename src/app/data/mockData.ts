@@ -135,7 +135,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 98,
     images: [
-      "https://images.unsplash.com/photo-1760462787799-eccd2ccdb2dd?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1621570554541-bcda2571020a?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
     category: "tech",
@@ -152,7 +152,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 67,
     images: [
-      "https://images.unsplash.com/photo-1675377294835-e71bdcd9850f?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1677316733390-3d128c187891?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
     category: "couples",

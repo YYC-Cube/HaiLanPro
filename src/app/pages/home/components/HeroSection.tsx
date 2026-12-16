@@ -19,7 +19,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
   const slides = [
     {
       id: 1,
-      image: "https://images.unsplash.com/photo-1648250138123-b746e7c342bb?q=80&w=1600&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1533421455827-883c3a23c031?q=80&w=1600&auto=format&fit=crop",
       title: "身心关爱 · CARE",
       subtitle: "从身体护理到盆底健康，为您提供多维度的专业关爱。",
       theme: "CARE 系列",
@@ -28,7 +28,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
     },
     {
       id: 2,
-      image: "https://images.unsplash.com/photo-1767560682053-58aa3db436a7?q=80&w=1600&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1672328017935-8b292836b6d1?q=80&w=1600&auto=format&fit=crop",
       title: "愉悦探索 · PLAY",
       subtitle: "激发灵感，建立深度连接，开启私密生活的无限可能。",
       theme: "PLAY 系列",
@@ -37,7 +37,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
     },
     {
       id: 3,
-      image: "https://images.unsplash.com/photo-1669455715144-b1755de18939?q=80&w=1600&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1620555791739-438a95e7ff65?q=80&w=1600&auto=format&fit=crop",
       title: "智感科技 · SMART",
       subtitle: "AI 智能推荐与实时生物反馈，让每一刻都更加精准懂你。",
       theme: "SMART 系列",
