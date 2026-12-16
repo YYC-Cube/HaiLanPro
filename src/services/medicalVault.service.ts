@@ -28,6 +28,8 @@
 
 import { supabase } from '@/lib/supabase';
 import {
+  arrayBufferToBase64,
+  base64ToArrayBuffer,
   encryptWithKey,
   decryptWithKey,
   deriveKey,
@@ -35,6 +37,7 @@ import {
   sha256Hex,
   type EncryptedPayload,
 } from '@/lib/crypto';
+import type { SecurityLevel } from '@/types';
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -42,7 +45,7 @@ export interface MedicalRecordPlaintext {
   title: string;
   date: string;
   type: string;
-  securityLevel: 'High' | 'Maximum';
+  securityLevel: SecurityLevel;
   content: string;
 }
 
@@ -51,7 +54,7 @@ export interface DecryptedVaultRecord {
   title: string;
   date: string;
   type: string;
-  securityLevel: 'High' | 'Maximum';
+  securityLevel: SecurityLevel;
   content: string;
   isEncrypted: boolean;
   hash: string;
@@ -324,7 +327,7 @@ export const MedicalVaultService = {
           title: parsed.title,
           date: parsed.date,
           type: parsed.type,
-          securityLevel: parsed.securityLevel as 'High' | 'Maximum',
+          securityLevel: parsed.securityLevel,
           content: parsed.content,
           isEncrypted: true,
           hash: `${hash.slice(0, 8)}...${hash.slice(-4)}`,
@@ -351,9 +354,9 @@ export const MedicalVaultService = {
     }
   },
 
-  _addToLocalStorage(record: any) {
+  _addToLocalStorage(record: Record<string, unknown>) {
     const raw = localStorage.getItem(LS_KEY_RECORDS);
-    const records: any[] = raw ? JSON.parse(raw) : [];
+    const records: Record<string, unknown>[] = raw ? JSON.parse(raw) : [];
     records.unshift(record);
     localStorage.setItem(LS_KEY_RECORDS, JSON.stringify(records));
   },
@@ -361,7 +364,7 @@ export const MedicalVaultService = {
   _removeFromLocalStorage(id: string) {
     const raw = localStorage.getItem(LS_KEY_RECORDS);
     if (!raw) return;
-    const records: any[] = JSON.parse(raw);
+    const records: Record<string, unknown>[] = JSON.parse(raw);
     localStorage.setItem(
       LS_KEY_RECORDS,
       JSON.stringify(records.filter((r) => r.id !== id))
@@ -391,7 +394,7 @@ export const MedicalVaultService = {
 神经系统扫描未发现异常信号灶。
 
 建议：
-• 建议每 6 个月���行一次例行复查
+• 建议每 6 个月行一次例行复查
 • 继续保持低钠饮食
 • 补充维生素 D3（每日 2000 IU）`,
       },
@@ -513,22 +516,4 @@ AI 风险评估：
   },
 };
 
-// ─── Helpers (duplicated to avoid circular imports) ────────────────────────────
-
-function arrayBufferToBase64(buffer: ArrayBuffer): string {
-  const bytes = new Uint8Array(buffer);
-  let binary = '';
-  for (let i = 0; i < bytes.byteLength; i++) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return btoa(binary);
-}
-
-function base64ToArrayBuffer(base64: string): ArrayBuffer {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes.buffer;
-}
+// ─── NOTE: arrayBufferToBase64 / base64ToArrayBuffer are now imported from @/lib/crypto ───

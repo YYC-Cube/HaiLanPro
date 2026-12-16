@@ -3,6 +3,11 @@ import * as ReactDOM from 'react-dom/client'
 import App from './app/App'
 import './styles/index.css'
 
+// Register audit test suite for console access (dev only, tree-shaken in prod)
+import('./__tests__/hailan-audit-tests').catch(() => {
+  // Audit tests are optional; ignore if not available
+});
+
 // Global error capture
 window.onerror = function(message, source, lineno, colno, error) {
   console.error('[Global Error]', { message, source, lineno, colno, error });

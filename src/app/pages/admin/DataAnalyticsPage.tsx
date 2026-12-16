@@ -371,14 +371,14 @@ export function DataAnalyticsPage() {
         <div className="max-w-[1600px] mx-auto px-6">
            <div className="flex gap-8">
              {[
-               { id: 'behavior', label: '用户行为', icon: Users },
-               { id: 'product', label: '产品表现', icon: ShoppingCart },
-               { id: 'recommendation', label: '算法效果', icon: Target },
-               { id: 'privacy', label: '隐私洞察', icon: Lock }
+               { id: 'behavior' as const, label: '用户行为', icon: Users },
+               { id: 'product' as const, label: '产品表现', icon: ShoppingCart },
+               { id: 'recommendation' as const, label: '算法效果', icon: Target },
+               { id: 'privacy' as const, label: '隐私洞察', icon: Lock }
              ].map(tab => (
                <button
                  key={tab.id}
-                 onClick={() => setActiveTab(tab.id as any)}
+                 onClick={() => setActiveTab(tab.id)}
                  className={cn(
                    "flex items-center gap-2 py-4 text-sm font-medium border-b-2 transition-all",
                    activeTab === tab.id 

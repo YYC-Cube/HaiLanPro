@@ -1,10 +1,17 @@
 import { apiClient } from './api.client';
-import { Message, Suggestion } from '../types';
+import type { Suggestion } from '../types';
 
 /**
  * AI 客服业务服务
  * 负责处理用户对话、上下文管理及 NAS 后端通信
  */
+
+interface AIMessage {
+  id: string;
+  type: 'user' | 'assistant' | 'system';
+  content: string;
+  timestamp: Date | string;
+}
 
 interface AIResponse {
   content: string;
@@ -17,7 +24,7 @@ export const AIService = {
    * 发送消息给 AI 助手
    * 自动降级处理：如果 NAS 连接失败或未启用，使用本地规则引擎
    */
-  async sendMessage(content: string, history: Message[] = []): Promise<AIResponse> {
+  async sendMessage(content: string, history: AIMessage[] = []): Promise<AIResponse> {
     try {
       // 尝试调用真实 NAS API
       // 假设后端接口为 POST /chat/completions

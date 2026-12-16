@@ -219,16 +219,16 @@ export function DistributionPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-border">
           <div className="flex border-b border-border">
             {[
-              { id: 'agents', label: '代理管理', icon: Users },
-              { id: 'products', label: '分销商品', icon: Package },
-              { id: 'commission', label: '佣金结算', icon: DollarSign },
-              { id: 'stats', label: '数据统计', icon: BarChart3 }
+              { id: 'agents' as const, label: '代理管理', icon: Users },
+              { id: 'products' as const, label: '分销商品', icon: Package },
+              { id: 'commission' as const, label: '佣金结算', icon: DollarSign },
+              { id: 'stats' as const, label: '数据统计', icon: BarChart3 }
             ].map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-6 py-4 font-medium transition-colors relative ${
                     activeTab === tab.id
                       ? 'text-[#0056b3] bg-blue-50'

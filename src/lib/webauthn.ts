@@ -3,6 +3,8 @@
  * Handles authenticators registration and authentication using the WebAuthn API.
  */
 
+import type { WebAuthnDevice } from '@/types';
+
 export const WebAuthnService = {
   /**
    * Check if WebAuthn is supported on the current device.
@@ -84,15 +86,15 @@ export const WebAuthnService = {
   /**
    * Device Management Methods (Simulated)
    */
-  getDevices() {
+  getDevices(): WebAuthnDevice[] {
     const devices = localStorage.getItem('hailan_auth_devices');
-    return devices ? JSON.parse(devices) : [
+    return devices ? JSON.parse(devices) as WebAuthnDevice[] : [
       // Default mock device if none registered
       { id: 'dev-001', name: 'iPhone 15 Pro (当前设备)', lastUsed: new Date().toISOString(), type: 'FaceID' }
     ];
   },
 
-  addDevice(device: { id: string, name: string, lastUsed: string, type: string }) {
+  addDevice(device: WebAuthnDevice) {
     const devices = this.getDevices();
     devices.push(device);
     localStorage.setItem('hailan_auth_devices', JSON.stringify(devices));
@@ -100,7 +102,7 @@ export const WebAuthnService = {
 
   revokeDevice(id: string) {
     const devices = this.getDevices();
-    const filtered = devices.filter((d: any) => d.id !== id);
+    const filtered = devices.filter((d) => d.id !== id);
     localStorage.setItem('hailan_auth_devices', JSON.stringify(filtered));
   },
 

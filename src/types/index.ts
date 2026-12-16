@@ -92,13 +92,36 @@ export interface Article {
 
 export type MessageType = 'user' | 'assistant' | 'system';
 
+export interface Suggestion {
+  id: string;
+  text: string;
+  action: string;
+}
+
+export interface AISuggestion {
+  type: 'product' | 'health' | 'tutorial' | 'expert';
+  title: string;
+  description: string;
+  action: string;
+  data?: Record<string, unknown>;
+}
+
 export interface Message {
   id: string;
   type: MessageType;
   content: string;
   timestamp: Date | string;
   status?: 'sending' | 'sent' | 'error';
-  suggestions?: string[];
+  suggestions?: Suggestion[];
+}
+
+// --- WebAuthn 设备 ---
+
+export interface WebAuthnDevice {
+  id: string;
+  name: string;
+  lastUsed: string;
+  type: string;
 }
 
 // --- 通用响应 ---
@@ -106,9 +129,40 @@ export interface Message {
 export interface ApiResponse<T> {
   success: boolean;
   data?: T;
-  error?: {
-    code: string;
-    message: string;
-  };
+  error?: ApiError;
   timestamp: string;
 }
+
+export interface ApiError {
+  code: string;
+  message: string;
+  details?: Record<string, unknown>;
+}
+
+// --- 医疗保险库 ---
+
+export type SecurityLevel = 'High' | 'Maximum';
+
+export type RecordType = 'Lab Result' | 'Clinical Note' | 'Imaging' | 'Prescription' | 'Other';
+
+// --- 加密相关 ---
+
+export interface EncryptedRecord {
+  id: string;
+  encrypted_payload: string;
+  iv: string;
+  salt: string;
+  record_type: string;
+  security_level: string;
+  created_at: string;
+}
+
+// --- 通用工具类型 ---
+
+/** 令所有属性可选且深层递归 */
+export type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
+
+/** 提取 Promise 内部类型 */
+export type Awaited<T> = T extends Promise<infer U> ? U : T;

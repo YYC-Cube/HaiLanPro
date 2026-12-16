@@ -196,16 +196,16 @@ export function OperationsPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-border">
           <div className="flex border-b border-border">
             {[
-              { id: 'system', label: '系统运维', icon: Server },
-              { id: 'cs', label: '客服管理', icon: MessageSquare },
-              { id: 'feedback', label: '用户反馈', icon: Star },
-              { id: 'finance', label: '财务协同', icon: DollarSign }
+              { id: 'system' as const, label: '系统运维', icon: Server },
+              { id: 'cs' as const, label: '客服管理', icon: MessageSquare },
+              { id: 'feedback' as const, label: '用户反馈', icon: Star },
+              { id: 'finance' as const, label: '财务协同', icon: DollarSign }
             ].map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-6 py-4 font-medium transition-colors relative ${
                     activeTab === tab.id
                       ? 'text-[#0056b3] bg-blue-50'

@@ -224,17 +224,17 @@ export function ContentModerationPage() {
         {/* 标签页 */}
         <div className="bg-white rounded-2xl shadow-sm border border-border">
           <div className="flex border-b border-border">
-            {[
-              { id: 'queue', label: '待审核队列', icon: List },
-              { id: 'keywords', label: '敏感词管理', icon: Tag },
-              { id: 'history', label: '审核历史', icon: Clock },
-              { id: 'stats', label: '统计报表', icon: TrendingUp }
-            ].map((tab) => {
+            {([
+              { id: 'queue' as const, label: '待审核队列', icon: List },
+              { id: 'keywords' as const, label: '敏感词管理', icon: Tag },
+              { id: 'history' as const, label: '审核历史', icon: Clock },
+              { id: 'stats' as const, label: '统计报表', icon: TrendingUp }
+            ]).map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-6 py-4 font-medium transition-colors relative ${
                     activeTab === tab.id
                       ? 'text-[#0056b3] bg-blue-50'
