@@ -6,7 +6,7 @@ export const AppConfig = {
   // --- 后端连接配置 ---
   api: {
     // Supabase Edge Function URL
-    baseUrl: `https://${projectId}.supabase.co/functions/v1/make-server-0c2cab55`,
+    baseUrl: `https://${projectId}.supabase.co/functions/v1/make-server`,
     
     // Supabase Anon Key
     anonKey: publicAnonKey,
