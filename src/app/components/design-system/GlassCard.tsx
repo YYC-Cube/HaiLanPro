@@ -1,8 +1,8 @@
 import * as React from "react";
 import { cn } from "./utils";
-import { motion, HTMLMotionProps } from "framer-motion";
+import { motion, HTMLMotionProps } from "motion/react";
 
-export interface GlassCardProps extends HTMLMotionProps<"div"> {
+type GlassCardProps = HTMLMotionProps<"div"> & {
   hoverEffect?: boolean;
   active?: boolean;
 }

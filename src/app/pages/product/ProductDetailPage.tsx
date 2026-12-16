@@ -1,23 +1,20 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router";
-import { PRODUCTS, Product } from "@/app/data/mockData";
-import { Navbar } from "@/app/components/layout/Navbar";
-import { Footer } from "@/app/components/layout/Footer";
-import { motion } from "framer-motion";
-import { ChevronRight, Home, ShoppingBag, Sparkles } from "lucide-react";
+import { useParams } from "@/app/components/router";
+import { PRODUCTS } from "@/app/data/mockData";
 import { ProductGallery } from "./components/ProductGallery";
 import { ProductInfo } from "./components/ProductInfo";
+import { PurchasePanel } from "./components/PurchasePanel";
+import { motion } from "motion/react";
+import { ChevronRight, Home, ShoppingBag, Sparkles } from "lucide-react";
 import { SpecsSection } from "./components/SpecsSection";
 import { ReviewsSection } from "./components/ReviewsSection";
 import { RelatedProducts } from "./components/RelatedProducts";
-import { PurchasePanel } from "./components/PurchasePanel";
 import { ARSection } from "./components/ARSection";
 import { HealthCompatibility } from "./components/HealthCompatibility";
 import { GlassCard } from "@/app/components/design-system/GlassCard";
 
 export function ProductDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
 

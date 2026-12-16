@@ -1,19 +1,17 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { Check, ArrowLeft, Mail, Lock, User, Phone, Globe } from "lucide-react";
 import { Button } from "@/app/components/design-system/Button";
 import { FloatingInput } from "@/app/components/design-system/FloatingInput";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/app/components/design-system/Modal";
-import { Shield, Bell, Camera, MapPin, CheckCircle2, ChevronRight, ChevronLeft, Lock } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/app/components/design-system/utils";
-import { InteractiveListItem, GlassCard } from "@/app/components/design-system/GlassCard";
+import { BrandLogo } from "@/app/components/BrandLogo";
+import { motion, AnimatePresence } from "motion/react";
 
 interface RegistrationFlowProps {
   onComplete: () => void;
 }
 
 export function RegistrationFlow({ onComplete }: RegistrationFlowProps) {
-  const [step, setStep] = React.useState(1);
-  const [showPermissions, setShowPermissions] = React.useState(false);
+  const [step, setStep] = useState(1);
+  const [showPermissions, setShowPermissions] = useState(false);
 
   const nextStep = () => {
     if (step < 5) {
@@ -78,7 +76,7 @@ export function RegistrationFlow({ onComplete }: RegistrationFlowProps) {
            <div className="mt-8 flex justify-between items-center pt-6 border-t border-neutral-100">
               {step > 1 && step < 5 ? (
                 <Button variant="ghost" onClick={prevStep} className="text-neutral-500 hover:text-neutral-800">
-                   <ChevronLeft className="w-4 h-4 mr-1" /> Back
+                   <ArrowLeft className="w-4 h-4 mr-1" /> Back
                 </Button>
               ) : <div></div>}
               
@@ -88,7 +86,7 @@ export function RegistrationFlow({ onComplete }: RegistrationFlowProps) {
                 className="ml-auto px-6"
               >
                  {step === 5 ? "Get Started" : "Next"} 
-                 {step !== 5 && <ChevronRight className="w-4 h-4 ml-1" />}
+                 {step !== 5 && <Check className="w-4 h-4 ml-1" />}
               </Button>
            </div>
         </div>
@@ -114,10 +112,10 @@ function Step1Email() {
         <FloatingInput 
           label="Email or Phone" 
           type="email" 
-          icon={<Shield className="w-5 h-5" />} 
+          icon={<Mail className="w-5 h-5" />} 
         />
         <div className="flex items-center gap-2 px-2">
-          <Shield className="w-3 h-3 text-brand-green" />
+          <Mail className="w-3 h-3 text-brand-green" />
           <p className="text-xs text-brand-green font-medium">Private & Encrypted Registration</p>
         </div>
       </div>
@@ -126,7 +124,7 @@ function Step1Email() {
 }
 
 function Step2Password() {
-  const [password, setPassword] = React.useState("");
+  const [password, setPassword] = useState("");
   const strength = Math.min(password.length * 10, 100);
   
   return (
@@ -175,7 +173,7 @@ function Step2Password() {
 }
 
 function Step3Preferences() {
-  const [preferences, setPreferences] = React.useState<string[]>([]);
+  const [preferences, setPreferences] = useState<string[]>([]);
   
   const toggle = (id: string) => {
      if (preferences.includes(id)) {
@@ -258,7 +256,7 @@ function Step4PrivacySettings() {
 }
 
 function PrivacyToggle({ label, description, defaultChecked }: { label: string, description: string, defaultChecked?: boolean }) {
-   const [checked, setChecked] = React.useState(defaultChecked);
+   const [checked, setChecked] = useState(defaultChecked);
    return (
       <InteractiveListItem 
         className="justify-between bg-white border-neutral-100 shadow-sm"
@@ -348,7 +346,7 @@ function PermissionModal({ open, onComplete }: { open: boolean, onComplete: () =
 }
 
 function PermissionItem({ icon: Icon, title, desc }: { icon: React.ElementType, title: string, desc: string }) {
-   const [allowed, setAllowed] = React.useState(false);
+   const [allowed, setAllowed] = useState(false);
    
    return (
       <InteractiveListItem 

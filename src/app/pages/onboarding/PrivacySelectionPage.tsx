@@ -1,19 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
+import { Eye, EyeOff, Shield, Lock } from "lucide-react";
 import { Button } from "@/app/components/design-system/Button";
-import { GlassCard, InteractiveListItem } from "@/app/components/design-system/GlassCard";
-import { Eye, Cloud, Lock, Check, Shield } from "lucide-react";
-import { motion } from "framer-motion";
-import { cn } from "@/app/components/design-system/utils";
-
-interface PrivacyOption {
-  id: string;
-  title: string;
-  description: string;
-  icon: React.ElementType;
-  level: 1 | 2 | 3;
-  color: string;
-  bg: string;
-}
+import { BrandLogo } from "@/app/components/BrandLogo";
+import { motion } from "motion/react";
 
 interface PrivacySelectionPageProps {
   onSelect: (mode: string) => void;
@@ -21,37 +10,7 @@ interface PrivacySelectionPageProps {
 }
 
 export function PrivacySelectionPage({ onSelect, onBack }: PrivacySelectionPageProps) {
-  const options: PrivacyOption[] = [
-    {
-      id: "visitor",
-      title: "访客模式",
-      description: "临时浏览，本地不存储任何数据。退出即销毁浏览记录，无需注册。",
-      icon: Eye,
-      level: 1,
-      color: "text-blue-500",
-      bg: "bg-blue-50",
-    },
-    {
-      id: "cloud",
-      title: "标准云端账户",
-      description: "跨设备同步偏好与收藏。数据加密存储于云端，支持 PWA 离线功能。",
-      icon: Cloud,
-      level: 2,
-      color: "text-brand-deep-blue",
-      bg: "bg-brand-deep-blue/5",
-    },
-    {
-      id: "stealth",
-      title: "隐私极客模式",
-      description: "端到端加密，支持生物识别锁。本地存储关键数据，伪装应用图标与通知。",
-      icon: Lock,
-      level: 3,
-      color: "text-emerald-500",
-      bg: "bg-emerald-50",
-    }
-  ];
-
-  const [selectedId, setSelectedId] = React.useState("cloud");
+  const [selectedId, setSelectedId] = useState("cloud");
 
   return (
     <div className="min-h-screen bg-brand-light-grey flex items-center justify-center p-4">
@@ -69,33 +28,83 @@ export function PrivacySelectionPage({ onSelect, onBack }: PrivacySelectionPageP
         </div>
 
         <div className="space-y-4 mb-8">
-           {options.map((option) => (
-              <InteractiveListItem
-                key={option.id}
-                onClick={() => setSelectedId(option.id)}
-                className={cn(
-                  "p-5 rounded-2xl border-2 transition-all cursor-pointer bg-white",
-                  selectedId === option.id ? "border-brand-deep-blue shadow-lg" : "border-transparent hover:border-neutral-200"
-                )}
-              >
-                <div className="flex gap-4">
-                   <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0", option.bg, option.color)}>
-                      <option.icon className="w-6 h-6" />
-                   </div>
-                   <div className="flex-1">
-                      <div className="flex items-center justify-between mb-1">
-                         <h3 className="font-bold text-neutral-900">{option.title}</h3>
-                         {selectedId === option.id && (
-                            <div className="w-5 h-5 bg-brand-deep-blue rounded-full flex items-center justify-center">
-                               <Check className="w-3 h-3 text-white" />
-                            </div>
-                         )}
-                      </div>
-                      <p className="text-sm text-neutral-500 leading-relaxed">{option.description}</p>
-                   </div>
+           <InteractiveListItem
+             key="visitor"
+             onClick={() => setSelectedId("visitor")}
+             className={cn(
+               "p-5 rounded-2xl border-2 transition-all cursor-pointer bg-white",
+               selectedId === "visitor" ? "border-brand-deep-blue shadow-lg" : "border-transparent hover:border-neutral-200"
+             )}
+           >
+             <div className="flex gap-4">
+                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0", "bg-blue-50", "text-blue-500")}>
+                   <Eye className="w-6 h-6" />
                 </div>
-              </InteractiveListItem>
-           ))}
+                <div className="flex-1">
+                   <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-bold text-neutral-900">访客模式</h3>
+                      {selectedId === "visitor" && (
+                         <div className="w-5 h-5 bg-brand-deep-blue rounded-full flex items-center justify-center">
+                            <Check className="w-3 h-3 text-white" />
+                         </div>
+                      )}
+                   </div>
+                   <p className="text-sm text-neutral-500 leading-relaxed">临时浏览，本地不存储任何数据。退出即销毁浏览记录，无需注册。</p>
+                </div>
+             </div>
+           </InteractiveListItem>
+
+           <InteractiveListItem
+             key="cloud"
+             onClick={() => setSelectedId("cloud")}
+             className={cn(
+               "p-5 rounded-2xl border-2 transition-all cursor-pointer bg-white",
+               selectedId === "cloud" ? "border-brand-deep-blue shadow-lg" : "border-transparent hover:border-neutral-200"
+             )}
+           >
+             <div className="flex gap-4">
+                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0", "bg-brand-deep-blue/5", "text-brand-deep-blue")}>
+                   <Cloud className="w-6 h-6" />
+                </div>
+                <div className="flex-1">
+                   <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-bold text-neutral-900">标准云端账户</h3>
+                      {selectedId === "cloud" && (
+                         <div className="w-5 h-5 bg-brand-deep-blue rounded-full flex items-center justify-center">
+                            <Check className="w-3 h-3 text-white" />
+                         </div>
+                      )}
+                   </div>
+                   <p className="text-sm text-neutral-500 leading-relaxed">跨设备同步偏好与收藏。数据加密存储于云端，支持 PWA 离线功能。</p>
+                </div>
+             </div>
+           </InteractiveListItem>
+
+           <InteractiveListItem
+             key="stealth"
+             onClick={() => setSelectedId("stealth")}
+             className={cn(
+               "p-5 rounded-2xl border-2 transition-all cursor-pointer bg-white",
+               selectedId === "stealth" ? "border-brand-deep-blue shadow-lg" : "border-transparent hover:border-neutral-200"
+             )}
+           >
+             <div className="flex gap-4">
+                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0", "bg-emerald-50", "text-emerald-500")}>
+                   <Lock className="w-6 h-6" />
+                </div>
+                <div className="flex-1">
+                   <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-bold text-neutral-900">隐私极客模式</h3>
+                      {selectedId === "stealth" && (
+                         <div className="w-5 h-5 bg-brand-deep-blue rounded-full flex items-center justify-center">
+                            <Check className="w-3 h-3 text-white" />
+                         </div>
+                      )}
+                   </div>
+                   <p className="text-sm text-neutral-500 leading-relaxed">端到端加密，支持生物识别锁。本地存储关键数据，伪装应用图标与通知。</p>
+                </div>
+             </div>
+           </InteractiveListItem>
         </div>
 
         <div className="flex flex-col gap-3">

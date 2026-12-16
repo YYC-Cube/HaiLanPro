@@ -1,6 +1,6 @@
-import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Shield, Lock, Eye, EyeOff } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { AlertTriangle } from "lucide-react";
 import { cn } from "./utils";
 
 interface PanicButtonProps {
@@ -47,7 +47,7 @@ export function PanicButton({ isActive, onToggle, className, variant = "floating
               exit={{ scale: 0, rotate: 180 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <Lock className="w-4 h-4" />
+              <AlertTriangle className="w-4 h-4" />
             </motion.div>
           ) : (
             <motion.div
@@ -57,7 +57,7 @@ export function PanicButton({ isActive, onToggle, className, variant = "floating
               exit={{ scale: 0, rotate: -180 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <Eye className="w-4 h-4" />
+              <AlertTriangle className="w-4 h-4" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -103,7 +103,7 @@ export function PanicButton({ isActive, onToggle, className, variant = "floating
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.5 }}
             >
-              <Shield className="w-7 h-7" />
+              <AlertTriangle className="w-7 h-7" />
             </motion.div>
           ) : (
             <motion.div
@@ -112,7 +112,7 @@ export function PanicButton({ isActive, onToggle, className, variant = "floating
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.5 }}
             >
-              <EyeOff className="w-7 h-7" />
+              <AlertTriangle className="w-7 h-7" />
             </motion.div>
           )}
         </AnimatePresence>
