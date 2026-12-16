@@ -63,7 +63,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
 
   return (
     <section className={cn("relative w-full overflow-hidden bg-brand-navy", mode === 'bento' ? "h-full rounded-[2.5rem]" : "")}>
-      <div className={cn("relative", mode === 'bento' ? "h-full min-h-[500px]" : "h-[600px] md:h-[700px] lg:h-[800px]")}>
+      <div className={cn("relative", mode === 'bento' ? "h-full min-h-[500px]" : "h-[500px] md:h-[600px] lg:h-[800px]")}>
         <div className="overflow-hidden h-full" ref={emblaRef}>
           <div className="flex h-full touch-pan-y">
             {slides.map((slide) => (
@@ -75,28 +75,28 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
                 <div className={`absolute inset-0 bg-gradient-to-r ${slide.accent} via-brand-navy/40 to-transparent opacity-80`} />
                 <div className="absolute inset-0 bg-brand-navy/20" />
                 
-                <div className={cn("absolute inset-0 flex items-center", mode === 'bento' ? "p-12" : "container mx-auto px-6")}>
-                   <div className={cn("text-white space-y-8", mode === 'bento' ? "max-w-xl" : "max-w-2xl pl-4 md:pl-0")}>
+                <div className={cn("absolute inset-0 flex items-center", mode === 'bento' ? "p-8 md:p-12" : "container mx-auto px-4 md:px-6")}>
+                   <div className={cn("text-white space-y-4 md:space-y-8", mode === 'bento' ? "max-w-xl" : "max-w-2xl")}>
                        <div className="animate-fadeIn">
-                         <div className="flex items-center gap-3 mb-6">
-                            <span className="inline-block px-4 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-black tracking-widest uppercase border border-white/20">
+                         <div className="flex items-center gap-3 mb-4 md:mb-6">
+                            <span className="inline-block px-3 md:px-4 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] md:text-xs font-black tracking-widest uppercase border border-white/20">
                                 {slide.theme}
                             </span>
                          </div>
-                         <h1 className={cn("font-bold leading-[1.2] mb-6 tracking-tight", mode === 'bento' ? "text-4xl lg:text-6xl" : "text-5xl md:text-7xl lg:text-8xl")}>
+                         <h1 className={cn("font-bold leading-[1.1] md:leading-[1.2] mb-4 md:mb-6 tracking-tight", mode === 'bento' ? "text-3xl md:text-4xl lg:text-6xl" : "text-3xl md:text-5xl lg:text-8xl")}>
                             {slide.title.split(' · ').map((part, i) => (
                               <span key={i} className="inline-block">
                                 {i > 0 && <span className="mx-2 opacity-50">·</span>}
-                                <span className={cn(i > 0 && "text-white/40 font-light block md:inline mt-2 md:mt-0")}>{part}</span>
+                                <span className={cn(i > 0 && "text-white/40 font-light block md:inline mt-1 md:mt-0")}>{part}</span>
                               </span>
                             ))}
                          </h1>
-                         <p className={cn("text-white/80 mb-10 font-medium leading-relaxed", mode === 'bento' ? "text-lg" : "text-xl md:text-2xl")}>
+                         <p className={cn("text-white/80 mb-6 md:mb-10 font-medium leading-relaxed", mode === 'bento' ? "text-sm md:text-lg" : "text-sm md:text-xl lg:text-2xl")}>
                             {slide.subtitle}
                          </p>
-                         <div className="flex flex-wrap gap-5">
+                         <div className="flex flex-wrap gap-3 md:gap-5">
                             <Link to={slide.link}>
-                                <Button size="lg" className="bg-white text-brand-hailan-blue hover:bg-neutral-100 border-none min-w-[180px] rounded-2xl shadow-2xl font-bold h-14">
+                                <Button size="lg" className="bg-white text-brand-hailan-blue hover:bg-neutral-100 border-none min-w-[140px] md:min-w-[180px] rounded-xl md:rounded-2xl shadow-2xl font-bold h-12 md:h-14 text-sm md:text-base">
                                    立即探索
                                 </Button>
                             </Link>

@@ -42,18 +42,18 @@ const mainCategories = [
 
 export function CategoryGrid() {
   return (
-    <section className="container mx-auto px-4 py-16">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+    <section className="container mx-auto px-4 py-8 md:py-16">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-4">
         <div className="max-w-xl">
-           <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight">海蓝之谜</h2>
-           <p className="text-neutral-500 mt-3 text-lg">海蓝严格遵循 CARE、PLAY、SMART 三大逻辑,为您构建全方位的健康管理体系。</p>
+           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-900 tracking-tight">海蓝之谜</h2>
+           <p className="text-neutral-500 mt-2 md:mt-3 text-base md:text-lg">海蓝严格遵循 CARE、PLAY、SMART 三大逻辑,为您构建全方位的健康管理体系。</p>
         </div>
-        <Link to="/category" className="group flex items-center gap-2 text-brand-hailan-blue font-bold hover:underline transition-all">
+        <Link to="/category" className="group flex items-center gap-2 text-brand-hailan-blue font-bold hover:underline transition-all text-sm md:text-base">
           查看全部商品 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
         {mainCategories.map((cat, index) => (
           <motion.div
             key={cat.id}
@@ -66,25 +66,25 @@ export function CategoryGrid() {
           >
             <Link to={`/category?main=${cat.id}`} className="block relative h-full">
               {/* Card Background with Glassmorphism */}
-              <div className={`h-full bg-white/60 backdrop-blur-xl rounded-[2.5rem] p-10 border-2 ${cat.border} transition-all duration-500 group-hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] group-hover:bg-white/90 overflow-hidden`}>
+              <div className={`h-full bg-white/60 backdrop-blur-xl rounded-2xl md:rounded-[2.5rem] p-6 md:p-10 border-2 ${cat.border} transition-all duration-500 group-hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] group-hover:bg-white/90 overflow-hidden`}>
                 
                 {/* Decorative Gradient Overlay */}
-                <div className={`absolute top-0 right-0 w-40 h-40 bg-gradient-to-br ${cat.gradient} blur-3xl -mr-10 -mt-10 opacity-60 group-hover:opacity-100 transition-opacity`} />
+                <div className={`absolute top-0 right-0 w-32 h-32 md:w-40 md:h-40 bg-gradient-to-br ${cat.gradient} blur-3xl -mr-10 -mt-10 opacity-60 group-hover:opacity-100 transition-opacity`} />
                 
                 {/* Icon Container */}
-                <div className={`relative w-20 h-20 rounded-3xl ${cat.bg} flex items-center justify-center ${cat.color} mb-8 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
-                   <cat.icon className="w-10 h-10" strokeWidth={1.5} />
+                <div className={`relative w-14 h-14 md:w-20 md:h-20 rounded-2xl md:rounded-3xl ${cat.bg} flex items-center justify-center ${cat.color} mb-4 md:mb-8 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+                   <cat.icon className="w-7 h-7 md:w-10 md:h-10" strokeWidth={1.5} />
                 </div>
                 
                 <div className="relative">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className={`text-xs font-black uppercase tracking-[0.2em] ${cat.color}`}>{cat.name}</span>
+                    <span className={`text-[10px] md:text-xs font-black uppercase tracking-[0.2em] ${cat.color}`}>{cat.name}</span>
                     <ShieldCheck className="w-3 h-3 text-neutral-300" />
                   </div>
-                  <h3 className="text-2xl font-bold text-neutral-900 mb-4">{cat.label}</h3>
-                  <p className="text-neutral-500 leading-relaxed mb-8">{cat.desc}</p>
+                  <h3 className="text-xl md:text-2xl font-bold text-neutral-900 mb-2 md:mb-4">{cat.label}</h3>
+                  <p className="text-sm md:text-base text-neutral-500 leading-relaxed mb-4 md:mb-8">{cat.desc}</p>
                   
-                  <div className={`inline-flex items-center gap-2 text-sm font-bold ${cat.color} group-hover:gap-3 transition-all`}>
+                  <div className={`inline-flex items-center gap-2 text-xs md:text-sm font-bold ${cat.color} group-hover:gap-3 transition-all`}>
                     立即探索 <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
