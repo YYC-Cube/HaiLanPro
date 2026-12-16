@@ -70,6 +70,7 @@ const CommunityHomePage = lazyNamed(() => import("@/app/pages/community/Communit
 const PostDetailPage = lazyNamed(() => import("@/app/pages/community/PostDetailPage"), "PostDetailPage");
 const CreatePostPage = lazyNamed(() => import("@/app/pages/community/CreatePostPage"), "CreatePostPage");
 const QAPage = lazyNamed(() => import("@/app/pages/community/QAPage"), "QAPage");
+const ZKReportDetailPage = lazyNamed(() => import("@/app/pages/community/ZKReportDetailPage"), "ZKReportDetailPage");
 
 // Admin
 const AdminDashboardPage = lazyNamed(() => import("@/app/pages/admin/AdminDashboardPage"), "AdminDashboardPage");
@@ -235,6 +236,7 @@ function AppContent() {
                 <Route path="/community/post/:id" element={<Lazy><PostDetailPage /></Lazy>} />
                 <Route path="/community/create-post" element={<Lazy><CreatePostPage /></Lazy>} />
                 <Route path="/community/qa" element={<Lazy><QAPage /></Lazy>} />
+                <Route path="/community/zk-report/:id" element={<Lazy><ZKReportDetailPage /></Lazy>} />
                 
                 <Route path="/user-center" element={<Lazy><UserCenterPage /></Lazy>} />
                 <Route path="/orders" element={<Lazy><OrdersPage /></Lazy>} />
