@@ -79,7 +79,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 124,
     images: [
-      "https://images.unsplash.com/photo-1760336472685-4c3f0dd8d204?q=80&w=1080&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1648712788983-11311123c622?q=80&w=1080&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1737505191929-7cd64f65d2d6?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
@@ -103,7 +103,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 89,
     images: [
-      "https://images.unsplash.com/photo-1686212164366-b25166623992?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1760224254117-7a40f7f03fe2?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "PLAY",
     category: "apparel",
@@ -152,7 +152,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 67,
     images: [
-      "https://images.unsplash.com/photo-1758577515333-e71b713059f1?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1744697311586-52d32d9c1974?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
     category: "couples",
