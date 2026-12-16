@@ -1,8 +1,18 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Check, ArrowLeft, Mail, Lock, User, Phone, Globe } from "lucide-react";
+import { Check, ArrowLeft, Mail, Lock, User, Phone, Globe, CheckCircle2, MapPin, Bell, Camera } from "lucide-react";
 import { Button } from "@/app/components/design-system/Button";
 import { FloatingInput } from "@/app/components/design-system/FloatingInput";
 import { BrandLogo } from "@/app/components/BrandLogo";
+import { GlassCard, InteractiveListItem } from "@/app/components/design-system/GlassCard";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/app/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface RegistrationFlowProps {

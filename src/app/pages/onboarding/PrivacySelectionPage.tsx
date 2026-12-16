@@ -1,7 +1,9 @@
 import React, { useState } from "react";
-import { Eye, EyeOff, Shield, Lock } from "lucide-react";
+import { Eye, EyeOff, Shield, Lock, Check, Cloud } from "lucide-react";
 import { Button } from "@/app/components/design-system/Button";
 import { BrandLogo } from "@/app/components/BrandLogo";
+import { InteractiveListItem } from "@/app/components/design-system/GlassCard";
+import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 interface PrivacySelectionPageProps {
