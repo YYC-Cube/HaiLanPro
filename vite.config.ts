@@ -16,8 +16,5 @@ export default defineConfig({
       '@emotion/is-prop-valid', 
       'framer-motion',
     ],
-    exclude: [
-      'react-router',
-    ],
   },
 });
