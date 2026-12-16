@@ -13,6 +13,7 @@ function AlertDialog({
 }
 
 function AlertDialogTrigger({
+  asChild,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
   return (
@@ -46,6 +47,7 @@ function AlertDialogOverlay({
 
 function AlertDialogContent({
   className,
+  asChild,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
@@ -94,6 +96,7 @@ function AlertDialogFooter({
 
 function AlertDialogTitle({
   className,
+  asChild,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
   return (
@@ -107,6 +110,7 @@ function AlertDialogTitle({
 
 function AlertDialogDescription({
   className,
+  asChild,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
   return (
@@ -120,6 +124,7 @@ function AlertDialogDescription({
 
 function AlertDialogAction({
   className,
+  asChild,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action>) {
   return (
@@ -132,6 +137,7 @@ function AlertDialogAction({
 
 function AlertDialogCancel({
   className,
+  asChild,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {
   return (

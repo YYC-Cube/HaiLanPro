@@ -27,11 +27,9 @@ const badgeVariants = cva(
 function Badge({
   className,
   variant,
-  asChild = false,
   ...props
 }: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
-  // Simplified: ignore asChild for now to avoid Slot dependency issues
+  VariantProps<typeof badgeVariants>) {
   return (
     <span
       data-slot="badge"

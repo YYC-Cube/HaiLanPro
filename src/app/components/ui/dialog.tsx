@@ -13,6 +13,7 @@ function Dialog({
 }
 
 function DialogTrigger({
+  asChild,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
@@ -25,6 +26,7 @@ function DialogPortal({
 }
 
 function DialogClose({
+  asChild,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;

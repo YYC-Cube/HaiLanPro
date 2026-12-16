@@ -394,10 +394,8 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
 
 function SidebarGroupLabel({
   className,
-  asChild = false,
   ...props
-}: React.ComponentProps<"div"> & { asChild?: boolean }) {
-  // Simplified: ignore asChild to avoid Slot dependency
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-group-label"
@@ -414,10 +412,8 @@ function SidebarGroupLabel({
 
 function SidebarGroupAction({
   className,
-  asChild = false,
   ...props
-}: React.ComponentProps<"button"> & { asChild?: boolean }) {
-  // Simplified: ignore asChild to avoid Slot dependency
+}: React.ComponentProps<"button">) {
   return (
     <button
       data-slot="sidebar-group-action"
@@ -493,7 +489,6 @@ const sidebarMenuButtonVariants = cva(
 );
 
 function SidebarMenuButton({
-  asChild = false,
   isActive = false,
   variant = "default",
   size = "default",
@@ -501,11 +496,9 @@ function SidebarMenuButton({
   className,
   ...props
 }: React.ComponentProps<"button"> & {
-  asChild?: boolean;
   isActive?: boolean;
   tooltip?: string | React.ComponentProps<typeof TooltipContent>;
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
-  // Simplified: ignore asChild to avoid Slot dependency
   const { isMobile, state } = useSidebar();
 
   const button = (
@@ -544,14 +537,11 @@ function SidebarMenuButton({
 
 function SidebarMenuAction({
   className,
-  asChild = false,
   showOnHover = false,
   ...props
 }: React.ComponentProps<"button"> & {
-  asChild?: boolean;
   showOnHover?: boolean;
 }) {
-  // Simplified: ignore asChild to avoid Slot dependency
   return (
     <button
       data-slot="sidebar-menu-action"
@@ -663,17 +653,14 @@ function SidebarMenuSubItem({
 }
 
 function SidebarMenuSubButton({
-  asChild = false,
   size = "md",
   isActive,
   className,
   ...props
 }: React.ComponentProps<"a"> & {
-  asChild?: boolean;
   size?: "sm" | "md";
   isActive?: boolean;
 }) {
-  // Simplified: ignore asChild to avoid Slot dependency
   return (
     <a
       data-slot="sidebar-menu-sub-button"

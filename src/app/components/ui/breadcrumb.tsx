@@ -31,13 +31,9 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 function BreadcrumbLink({
-  asChild,
   className,
   ...props
-}: React.ComponentProps<"a"> & {
-  asChild?: boolean;
-}) {
-  // Simplified: ignore asChild for now to avoid Slot dependency issues
+}: React.ComponentProps<"a">) {
   return (
     <a
       data-slot="breadcrumb-link"
