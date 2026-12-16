@@ -49,9 +49,19 @@ const Button = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
     
     // Safety check for motion
     // @ts-ignore
-    let Component = as || "button";
+    let Component: any = as || "button";
+    
+    // Only try to use motion if:
+    // 1. motion is defined
+    // 2. as is a string (primitive element)
+    // 3. motion[as] exists
     if (motion && typeof as === "string" && (motion as any)[as]) {
       Component = (motion as any)[as];
+    }
+    
+    // Fallback to "button" if Component somehow became undefined/null
+    if (!Component) {
+      Component = "button";
     }
 
     return (
