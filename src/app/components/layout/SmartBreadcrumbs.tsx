@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useLocation } from "react-router";
+import { useLocation } from "react-router-dom";
 import { Link } from "@/app/components/router";
 import { ChevronRight, Home } from "lucide-react";
 import { cn } from "@/app/components/design-system/utils";

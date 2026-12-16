@@ -4,7 +4,7 @@ import { Navbar } from "@/app/components/layout/Navbar";
 import { Footer } from "@/app/components/layout/Footer";
 import { Button } from "@/app/components/ui/button";
 import { Trash2, Plus, Minus, ArrowRight, ShieldCheck, ShoppingBag } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { Badge } from "@/app/components/ui/badge";
 
 export function CartPage() {

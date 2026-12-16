@@ -10,7 +10,7 @@ import {
   TooltipTrigger,
 } from "@/app/components/ui/tooltip";
 import { useCart } from "@/app/context/CartContext";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { cn } from "@/app/components/design-system/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { InteractiveListItem } from "@/app/components/design-system/GlassCard";
