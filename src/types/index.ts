@@ -49,6 +49,17 @@ export interface Product {
   features?: string[];
   stockStatus: 'in_stock' | 'low_stock' | 'out_of_stock';
   matchScore?: number; // AI 匹配度
+  // 扩展字段：兼容画廊和组件使用
+  images?: string[]; // 商品图片数组（用于画廊展示）
+  tags?: string[]; // 标签数组
+  mainCategory?: string; // 主分类（用于过滤）
+  isSmart?: boolean; // 是否智能设备
+  material?: string[]; // 材质信息
+  isNew?: boolean; // 是否新品
+  compatibility?: string[]; // 兼容性信息
+  boxContent?: string[]; // 包装内容
+  cleaningInstructions?: string; // 清洁说明
+  arEnabled?: boolean; // 是否支持AR
 }
 
 // --- 用户系统 ---

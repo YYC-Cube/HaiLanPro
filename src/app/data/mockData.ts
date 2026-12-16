@@ -1,28 +1,7 @@
 import { LucideIcon, Heart, Sparkles, Zap, Smartphone, Feather, ShieldCheck, HeartHandshake, Leaf, Cpu, Gem, BookOpen, Users } from "lucide-react";
+import { Product, ProductCategory } from "../../types";
 
 export type MainCategoryType = "CARE" | "PLAY" | "SMART";
-
-export interface Product {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  originalPrice?: number;
-  rating: number;
-  reviewCount: number;
-  images: string[];
-  mainCategory: MainCategoryType;
-  category: string; // Sub-category
-  tags: string[];
-  features: string[];
-  material: string[];
-  isNew?: boolean;
-  isSmart?: boolean;
-  compatibility?: string[];
-  boxContent?: string[];
-  cleaningInstructions?: string;
-  arEnabled?: boolean;
-}
 
 export interface Category {
   id: string;
@@ -74,19 +53,24 @@ export const PRODUCTS: Product[] = [
   {
     id: "p1",
     name: "星云脉冲 (Nebula Pulse)",
-    description: "一款专为个性化声波体验设计的智能App控制设备。配备生物反馈传感器，可根据您的身体反应自动调节。",
+    description: "一款专为个性化声波体验设计的智能App控制设备。配备生物反馈传感器,可根据您的身体反应自动调节。",
     price: 1299.00,
     rating: 4.8,
     reviewCount: 124,
+    image: "https://images.unsplash.com/photo-1707640591039-74a7a53e7f85?q=80&w=1080&auto=format&fit=crop",
     images: [
       "https://images.unsplash.com/photo-1707640591039-74a7a53e7f85?q=80&w=1080&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1737505191929-7cd64f65d2d6?q=80&w=1080&auto=format&fit=crop"
     ],
+    category: ProductCategory.SMART,
     mainCategory: "SMART",
-    category: "tech",
+    tag: "智能",
     tags: ["热销", "智能"],
+    isPrivate: true,
+    stockStatus: "in_stock",
     features: ["App 连接", "全身防水", "超静音", "超长续航"],
     material: ["医用级硅胶", "ABS"],
+    matchScore: 95,
     isNew: true,
     isSmart: true,
     compatibility: ["iOS 14+", "Android 10+", "海蓝 App"],
@@ -97,35 +81,45 @@ export const PRODUCTS: Product[] = [
   {
     id: "p2",
     name: "午夜丝绸睡袍",
-    description: "由100%桑蚕丝手工制作，触感如第二层肌肤。深午夜蓝色调，尽显优雅神秘。",
+    description: "由100%桑蚕丝手工制作,触感如第二层肌肤。深午夜蓝色调,尽显优雅神秘。",
     price: 1699.00,
     originalPrice: 1999.00,
     rating: 4.9,
     reviewCount: 89,
+    image: "https://images.unsplash.com/photo-1686212164366-b25166623992?q=80&w=1080&auto=format&fit=crop",
     images: [
       "https://images.unsplash.com/photo-1686212164366-b25166623992?q=80&w=1080&auto=format&fit=crop"
     ],
+    category: ProductCategory.LINGERIE,
     mainCategory: "PLAY",
-    category: "apparel",
+    tag: "奢华",
     tags: ["奢华", "天然"],
+    isPrivate: true,
+    stockStatus: "in_stock",
     features: ["100% 桑蚕丝", "温度调节", "低致敏性"],
     material: ["桑蚕丝"],
+    matchScore: 88
   },
   {
     id: "p3",
     name: "精华五号 (Essence No. 5)",
-    description: "蕴含费洛蒙的按摩油，提升敏感度并营造宁静氛围。融合檀香与茉莉的香气。",
+    description: "蕴含费洛蒙的按摩油,提升敏感度并营造宁静氛围。融合檀香与茉莉的香气。",
     price: 399.00,
     rating: 4.7,
     reviewCount: 210,
+    image: "https://images.unsplash.com/photo-1544490405-c0938d974942?q=80&w=1080&auto=format&fit=crop",
     images: [
       "https://images.unsplash.com/photo-1544490405-c0938d974942?q=80&w=1080&auto=format&fit=crop"
     ],
+    category: ProductCategory.CARE,
     mainCategory: "CARE",
-    category: "massage",
+    tag: "有机",
     tags: ["有机", "香氛"],
+    isPrivate: true,
+    stockStatus: "in_stock",
     features: ["纯素", "不沾染", "可食用安全"],
     material: ["精油", "椰子油基底"],
+    matchScore: 82
   },
   {
     id: "p7",
@@ -134,31 +128,41 @@ export const PRODUCTS: Product[] = [
     price: 1499.00,
     rating: 4.7,
     reviewCount: 98,
+    image: "https://images.unsplash.com/photo-1621570554541-bcda2571020a?q=80&w=1080&auto=format&fit=crop",
     images: [
       "https://images.unsplash.com/photo-1621570554541-bcda2571020a?q=80&w=1080&auto=format&fit=crop"
     ],
+    category: ProductCategory.SMART,
     mainCategory: "SMART",
-    category: "tech",
+    tag: "高科技",
     tags: ["高科技", "伴侣"],
+    isPrivate: true,
+    stockStatus: "in_stock",
     features: ["App 连接", "远程互动", "视频同步"],
     material: ["ABS", "硅胶"],
+    matchScore: 90,
     isSmart: true
   },
   {
     id: "p11",
     name: "回声智能指环",
-    description: "专为伴侣设计的可穿戴设备，可传递心跳与微震动。无论身在何处，都能感受彼此的存在。",
+    description: "专为伴侣设计的可穿戴设备,可传递心跳与微震动。无论身在何处,都能感受彼此的存在。",
     price: 1199.00,
     rating: 4.6,
     reviewCount: 67,
+    image: "https://images.unsplash.com/photo-1677316733390-3d128c187891?q=80&w=1080&auto=format&fit=crop",
     images: [
       "https://images.unsplash.com/photo-1677316733390-3d128c187891?q=80&w=1080&auto=format&fit=crop"
     ],
+    category: ProductCategory.SMART,
     mainCategory: "SMART",
-    category: "couples",
+    tag: "可穿戴",
     tags: ["可穿戴", "互联"],
+    isPrivate: true,
+    stockStatus: "in_stock",
     features: ["心跳同步", "触摸反馈", "生活防水"],
     material: ["陶瓷", "钛合金"],
+    matchScore: 85,
     isSmart: true
   }
 ];
