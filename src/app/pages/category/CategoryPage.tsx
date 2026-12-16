@@ -99,7 +99,7 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
   const currentMainInfo = activeMainCategory !== "ALL" ? mainCatInfo[activeMainCategory] : null;
 
   return (
-    <div className="min-h-screen bg-[#FDFDFD] font-sans text-neutral-900 pb-20 md:pb-0 relative bg-with-pattern">
+    <div className="min-h-screen bg-[#FDFDFD] font-sans text-neutral-900 pb-20 md:pb-0 relative">
       <Navbar 
         privacyMode={privacyMode} 
         onPrivacyToggle={onPrivacyToggle}

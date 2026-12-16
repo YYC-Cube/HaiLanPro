@@ -22,7 +22,7 @@ export function HomePage({ onLogout, privacyMode, onPrivacyToggle }: HomePagePro
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-brand-light-grey font-sans text-neutral-900 pb-20 md:pb-0 bg-with-pattern">
+    <div className="min-h-screen bg-brand-light-grey font-sans text-neutral-900 pb-20 md:pb-0">
       <Navbar 
         privacyMode={privacyMode} 
         onPrivacyToggle={onPrivacyToggle}

@@ -232,38 +232,6 @@
     filter: blur(4px);
     transition: filter 0.3s ease;
   }
-  
-  /* Background pattern with brand logo watermark */
-  .bg-pattern-logo {
-    background-image: url('figma:asset/923893d6867889983442c75dc0c39278f7c805f0.png');
-    background-repeat: repeat;
-    background-size: 200px auto;
-    background-position: center;
-    opacity: 0.02;
-    pointer-events: none;
-  }
-  
-  .bg-with-pattern {
-    position: relative;
-  }
-  
-  .bg-with-pattern::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url('figma:asset/923893d6867889983442c75dc0c39278f7c805f0.png');
-    background-repeat: repeat;
-    background-size: 200px auto;
-    background-position: center;
-    opacity: 0.02;
-    pointer-events: none;
-    z-index: 0;
-  }
-  
-  .bg-with-pattern > * {
-    position: relative;
-    z-index: 1;
-  }
 }
 
 /* Animation Keyframes */
