@@ -8,6 +8,9 @@ import { Button } from "@/app/components/design-system/Button";
 import { ArrowRight, Sparkles, HeartPulse, Rocket, Brain, Smartphone } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/app/components/design-system/utils";
+import heroCare from "figma:asset/dce84d45b3029828969a488692e1ffe9f39bac5c.png";
+import heroPlay from "figma:asset/b1aae9add10fd22cb043fda50a35c1a334f33197.png";
+import heroSmart from "figma:asset/066eb333dc3356afbf3f23d7356724a91a2c6e24.png";
 
 export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }) {
   const navigate = useNavigate();
@@ -19,7 +22,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
   const slides = [
     {
       id: 1,
-      image: "https://images.unsplash.com/photo-1725457825240-b13c42841566?q=80&w=1600&auto=format&fit=crop",
+      image: heroCare,
       title: "身心关爱 · CARE",
       subtitle: "从身体护理到盆底健康，为您提供多维度的专业关爱。",
       theme: "CARE 系列",
@@ -28,7 +31,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
     },
     {
       id: 2,
-      image: "https://images.unsplash.com/photo-1768387107338-cffab37ea808?q=80&w=1600&auto=format&fit=crop",
+      image: heroPlay,
       title: "愉悦探索 · PLAY",
       subtitle: "激发灵感，建立深度连接，开启私密生活的无限可能。",
       theme: "PLAY 系列",
@@ -37,7 +40,7 @@ export function HeroSection({ mode = 'default' }: { mode?: 'default' | 'bento' }
     },
     {
       id: 3,
-      image: "https://images.unsplash.com/photo-1737505191929-7cd64f65d2d6?q=80&w=1600&auto=format&fit=crop",
+      image: heroSmart,
       title: "智感科技 · SMART",
       subtitle: "AI 智能推荐与实时生物反馈，让每一刻都更加精准懂你。",
       theme: "SMART 系列",

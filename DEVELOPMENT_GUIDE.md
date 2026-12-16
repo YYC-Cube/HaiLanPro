@@ -51,6 +51,10 @@
 #### A. 品牌与标识 (Figma Assets)
 - **品牌 Logo (图标版)**: `figma:asset/d687e8c6eaff439058d15cc055f57aadc55a2b38.png` (用于 AI 助手、小尺寸 Logo)
 - **品牌 Logo (完整版)**: `figma:asset/923893d6867889983442c75dc0c39278f7c805f0.png` (用于导航栏、登录页)
+- **首页轮播 (CARE)**: `figma:asset/dce84d45b3029828969a488692e1ffe9f39bac5c.png`
+- **首页轮播 (PLAY)**: `figma:asset/b1aae9add10fd22cb043fda50a35c1a334f33197.png`
+- **首页轮播 (SMART)**: `figma:asset/066eb333dc3356afbf3f23d7356724a91a2c6e24.png`
+- **品牌形象 (通用)**: `figma:asset/bf4d2365e844ba2a11178e3c8bcac399fa68a32b.png`
 
 #### B. 装饰与纹理 (External)
 - **全局噪点纹理**: `https://grainy-gradients.vercel.app/noise.svg` (用于提升毛玻璃质感)
