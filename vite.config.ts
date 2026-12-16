@@ -53,30 +53,16 @@ export default defineConfig({
     sourcemap: false, // 生产环境不生成 sourcemap
     chunkSizeWarningLimit: 1000, // chunk 大小警告限制
     
-    // 代码分割优化
+    // 代码分割优化 - 简化策略以适配 Figma Sites
     rollupOptions: {
       output: {
-        // 智能分包策略 - 使用更安全的方式
+        // 简化的分包策略 - 只分离 vendor，避免过多 chunk 导致动态导入问题
         manualChunks: (id) => {
-          // 第三方库分组
+          // 所有第三方库打包到一个 vendor chunk
           if (id.includes('node_modules')) {
-            // React 核心库
-            if (id.includes('react') || id.includes('react-dom') || id.includes('scheduler')) {
-              return 'vendor-react';
-            }
-            // UI 组件库
-            if (id.includes('@radix-ui') || id.includes('@mui')) {
-              return 'vendor-ui';
-            }
-            // 路由和状态管理
-            if (id.includes('react-router') || id.includes('framer-motion')) {
-              return 'vendor-router';
-            }
-            // 其他第三方库
-            return 'vendor-libs';
+            return 'vendor';
           }
-          // 不对应用代码进行手动分包，让 Vite 自动处理
-          return undefined;
+          // 应用代码让 Vite 自动处理
         },
         // 文件命名策略
         chunkFileNames: 'assets/js/[name]-[hash].js',

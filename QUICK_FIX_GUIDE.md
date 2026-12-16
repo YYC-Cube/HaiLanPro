@@ -1,439 +1,478 @@
-# 🔧 快速修复指南 - Figma Sites 部署问题
+# 🚀 Figma Sites 动态导入问题 - 快速修复指南
 
-## 问题 1: 动态导入失败
+**问题**: Failed to import code layer module  
+**优先级**: 🔴 高  
+**预计修复时间**: 10-15 分钟
 
-### 症状
-```
-Failed to fetch dynamically imported module
-TypeError: Failed to fetch dynamically imported module: https://.../_components/v2/...js
-```
+---
 
-### 解决方案
+## ✅ 已应用的修复
 
-#### 步骤 1: 检查 vite.config.ts
-确保有以下配置:
+### 1. 简化代码分割策略 ✅
+
+**修改文件**: `vite.config.ts`
+
+**变更**:
 ```typescript
+// 之前：复杂的多级分包
+manualChunks: (id) => {
+  if (id.includes('node_modules')) {
+    if (id.includes('react') || id.includes('react-dom')) {
+      return 'vendor-react';
+    }
+    if (id.includes('@radix-ui') || id.includes('@mui')) {
+      return 'vendor-ui';
+    }
+    if (id.includes('react-router') || id.includes('framer-motion')) {
+      return 'vendor-router';
+    }
+    return 'vendor-libs';
+  }
+}
+
+// 现在：简化的单一 vendor chunk
+manualChunks: (id) => {
+  if (id.includes('node_modules')) {
+    return 'vendor';
+  }
+}
+```
+
+**优势**:
+- ✅ 减少 chunk 数量（从 4+ 个降到 1 个 vendor chunk）
+- ✅ 简化依赖关系
+- ✅ 更好的 Figma Sites 兼容性
+- ✅ 减少动态导入失败的可能性
+
+---
+
+## 🔄 立即执行步骤
+
+### 步骤 1: 清理并重新构建
+
+```bash
+# 1. 清理旧构建
+rm -rf dist
+
+# 2. 清理缓存（可选但推荐）
+rm -rf node_modules/.vite
+
+# 3. 重新构建
+pnpm build
+
+# 预期输出应该显示：
+# ✓ built in XXs
+# dist/index.html                  XX kB
+# dist/assets/vendor-[hash].js     XXX kB
+# dist/assets/index-[hash].js      XX kB
+```
+
+### 步骤 2: 本地验证
+
+```bash
+# 1. 启动预览服务器
+pnpm preview
+
+# 2. 在浏览器中打开：http://localhost:4173
+
+# 3. 检查控制台
+# - 不应该有 "Failed to import" 错误
+# - 所有页面应该正常加载
+
+# 4. 测试关键功能
+# - 首页加载 ✓
+# - 导航到商品详情页 ✓
+# - 打开购物车 ✓
+# - 访问用户中心 ✓
+```
+
+### 步骤 3: 验证构建输出
+
+```bash
+# 检查生成的 JavaScript 文件
+ls -lh dist/assets/js/
+
+# 预期看到类似这样的输出：
+# index-abc123.js     ~150 KB  (主应用代码)
+# vendor-def456.js    ~800 KB  (所有第三方库)
+# [name]-xyz789.js    ~XX KB   (懒加载的页面 chunks)
+```
+
+### 步骤 4: 重新部署到 Figma Sites
+
+**方法 1: 通过 Figma 界面**
+1. 打开 Figma Sites
+2. 选择 "Upload files" 或 "Replace all files"
+3. 上传整个 `dist` 目录
+4. 等待部署完成
+
+**方法 2: 拖拽方式**
+1. 将 `dist` 目录中的所有文件拖入 Figma Sites
+2. 确认替换现有文件
+3. 等待上传完成
+
+### 步骤 5: 生产环境验证
+
+访问您的 Figma Sites URL：`https://hailan-pro.figma.site`
+
+**检查清单**:
+- [ ] 首页正常加载
+- [ ] 打开浏览器 DevTools > Console
+- [ ] 没有 "Failed to import" 错误
+- [ ] 切换到 Network 标签
+- [ ] 所有 JS 文件都是 200 状态码
+- [ ] 导航到不同页面测试
+- [ ] 所有功能正常工作
+
+---
+
+## 🎯 预期结果
+
+### 修复前的构建输出
+
+```
+dist/assets/js/
+├── index-[hash].js              (主应用)
+├── vendor-react-[hash].js       (React 相关)
+├── vendor-ui-[hash].js          (UI 组件库)
+├── vendor-router-[hash].js      (路由库)
+├── vendor-libs-[hash].js        (其他库)
+└── [多个页面 chunk]
+```
+
+**问题**: 太多 vendor chunks 可能导致模块解析问题
+
+### 修复后的构建输出
+
+```
+dist/assets/js/
+├── index-[hash].js              (主应用)
+├── vendor-[hash].js             (所有第三方库)
+└── [少量页面 chunk]
+```
+
+**改进**:
+- ✅ 更简洁的结构
+- ✅ 更少的网络请求
+- ✅ 更可靠的模块解析
+
+---
+
+## 🔍 如果问题仍然存在
+
+### 检查 1: 网络请求
+
+在浏览器中：
+1. 打开 DevTools > Network
+2. 刷新页面
+3. 筛选 "JS"
+4. 查找 404 或失败的请求
+
+**如果有失败的请求**:
+```
+Request URL: https://hailan-pro.figma.site/_components/v2/[hash].js
+Status: 404 Not Found
+```
+
+**原因**: 文件路径不匹配
+
+**解决方案**: 查看"备选方案"部分
+
+---
+
+### 检查 2: 控制台错误
+
+**如果看到**:
+```
+Failed to import code layer module
+TypeError: Failed to fetch dynamically imported module
+```
+
+**解决方案**: 继续执行"备选方案 1"
+
+---
+
+## 🛠️ 备选方案
+
+### 备选方案 1: 完全禁用代码分割
+
+**适用场景**: 如果简化分包后问题仍存在
+
+**修改 vite.config.ts**:
+
+```typescript
+build: {
+  // ... 其他配置
+
+  rollupOptions: {
+    output: {
+      // 完全移除 manualChunks
+      manualChunks: undefined,
+      
+      // 内联所有动态导入
+      inlineDynamicImports: true,
+      
+      // 文件命名
+      chunkFileNames: 'assets/js/[name]-[hash].js',
+      entryFileNames: 'assets/js/[name]-[hash].js',
+      assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
+    },
+  },
+},
+```
+
+**注意**: 这会生成一个大的 JS 文件（~1.5 MB），但保证没有动态导入问题。
+
+**执行**:
+```bash
+rm -rf dist
+pnpm build
+pnpm preview  # 测试
+# 重新部署到 Figma Sites
+```
+
+---
+
+### 备选方案 2: 调整 base 路径
+
+**适用场景**: 如果 Figma Sites 的路径解析有问题
+
+**尝试不同的 base 配置**:
+
+```typescript
+// 选项 1: 绝对路径（当前是相对路径 './'）
+base: '/',
+
+// 选项 2: 指定 Figma Sites 路径
+base: '/hailan-pro/',
+```
+
+**测试流程**:
+1. 修改 `base` 配置
+2. `pnpm build`
+3. 检查 `dist/index.html` 中的资源路径
+4. 部署测试
+
+---
+
+### 备选方案 3: 禁用懒加载（最后手段）
+
+**适用场景**: 如果确认是懒加载导致的问题
+
+**步骤**:
+
+1. **创建测试分支**
+```bash
+git checkout -b test-no-lazy-loading
+```
+
+2. **修改 App.tsx** - 将懒加载改为直接导入
+
+```typescript
+// 之前（懒加载）
+const HomePage = lazyNamed(() => import("@/app/pages/home/HomePage"), "HomePage");
+
+// 改为（直接导入）
+import { HomePage } from "@/app/pages/home/HomePage";
+```
+
+**注意**: 这需要修改大量代码，不推荐作为长期方案。
+
+---
+
+## 📊 构建分析
+
+### 安装分析工具
+
+```bash
+# 安装 Rollup 可视化插件
+pnpm add -D rollup-plugin-visualizer
+```
+
+### 修改 vite.config.ts
+
+```typescript
+import { visualizer } from 'rollup-plugin-visualizer';
+
 export default defineConfig({
-  base: './', // ⭐ 必须是相对路径
+  plugins: [
+    react(),
+    tailwindcss(),
+    visualizer({
+      open: true,
+      gzipSize: true,
+      brotliSize: true,
+    })
+  ],
   // ... 其他配置
 });
 ```
 
-#### 步骤 2: 检查 index.html
-确保使用相对路径:
-```html
-<link rel="manifest" href="./manifest.json" />
-<script type="module" src="./src/main.tsx"></script>
-```
+### 运行分析
 
-#### 步骤 3: 重新构建
 ```bash
-rm -rf dist node_modules/.vite
-pnpm run build
-```
+pnpm build
 
-#### 步骤 4: 重新部署
-在 Figma Make 中重新发布到 Figma Sites
-
----
-
-## 问题 2: Service Worker 错误
-
-### 症状
-```
-SecurityError: Failed to register a ServiceWorker
-DOMException: The script has an unsupported MIME type ('text/html')
-```
-
-### 解决方案
-
-**这是预期行为!** Service Worker 在 Figma Sites 上会自动禁用。
-
-#### 验证自动检测
-检查 `src/lib/registerServiceWorker.ts`:
-```typescript
-function isServiceWorkerSupported(): boolean {
-  const hostname = window.location.hostname;
-  
-  // Figma Sites 检测
-  if (hostname.includes('figma.site') || 
-      hostname.includes('figmaiframepreview')) {
-    return false; // ✅ 应该返回 false
-  }
-  // ...
-}
-```
-
-#### 无需修复
-- ✅ Service Worker 自动跳过注册
-- ✅ 应用正常运行
-- ✅ 不影响核心功能
-
----
-
-## 问题 3: 白屏 (页面不显示)
-
-### 症状
-部署后打开页面,只显示白屏
-
-### 诊断步骤
-
-#### 1. 打开浏览器开发者工具
-- 按 F12 或右键 → 检查
-- 查看 Console 标签
-
-#### 2. 查看错误信息
-
-**如果看到路径错误:**
-```
-Failed to load module script: Expected a JavaScript module script but the server responded with a MIME type of "text/html"
-```
-👉 检查 vite.config.ts 的 `base` 配置
-
-**如果看到导入错误:**
-```
-Export 'default' not found in module
-```
-👉 检查懒加载配置
-
-**如果看到 React 错误:**
-```
-ReactCurrentBatchConfig is not exported
-```
-👉 检查 pnpm overrides 配置
-
-#### 3. 快速修复命令
-```bash
-# 清理并重建
-rm -rf dist node_modules/.vite node_modules
-pnpm install
-pnpm run build
+# 会自动打开浏览器显示 bundle 分析
+# 可以看到：
+# - 每个 chunk 的大小
+# - 模块依赖关系
+# - 重复的模块（如果有）
 ```
 
 ---
 
-## 问题 4: 图片无法加载
+## ✅ 成功验证清单
 
-### 症状
-图片显示为损坏的图标
+### 本地验证（pnpm preview）
 
-### 解决方案
+- [ ] ✅ 构建成功，无错误
+- [ ] ✅ 构建无警告（或只有预期的警告）
+- [ ] ✅ 预览服务器正常启动
+- [ ] ✅ 首页加载正常
+- [ ] ✅ 所有路由可访问
+- [ ] ✅ 控制台无错误
+- [ ] ✅ 动态加载的页面正常显示
 
-#### 检查图片导入语法
+### Figma Sites 验证
 
-**正确的 figma:asset 导入:**
-```typescript
-import img from "figma:asset/abc123.png"; // ✅ 正确
+- [ ] ✅ 部署成功
+- [ ] ✅ 首页正常加载
+- [ ] ✅ 导航功能正常
+- [ ] ✅ 控制台无 "Failed to import" 错误
+- [ ] ✅ Network 标签中所有请求成功（200）
+- [ ] ✅ 页面切换流畅
+- [ ] ✅ 所有功能正常工作
+
+---
+
+## 📝 故障排除
+
+### 问题: 构建失败
+
+```bash
+# 错误: Cannot find module
+# 解决: 检查导入路径
+npx tsc --noEmit
+
+# 错误: Out of memory
+# 解决: 增加内存
+NODE_OPTIONS="--max-old-space-size=4096" pnpm build
 ```
 
-**错误的导入:**
-```typescript
-import img from "../imports/figma:asset/abc123.png"; // ❌ 错误
-import img from "./figma:asset/abc123.png"; // ❌ 错误
-```
+### 问题: 预览正常但部署后失败
 
-#### 检查 public 目录图片
-对于 public 目录的图片,使用相对路径:
-```typescript
-<img src="./icons/icon.png" /> // ✅ 正确
-<img src="/icons/icon.png" />  // ❌ 可能失败
+**原因**: Figma Sites 的环境与本地不同
+
+**解决**:
+1. 检查 base 路径配置
+2. 确保所有资源使用相对路径
+3. 检查是否有硬编码的 URL
+
+### 问题: 部分页面可以加载，部分不行
+
+**原因**: 某些特定的懒加载模块有问题
+
+**调试**:
+```bash
+# 查找使用 React.lazy 的文件
+grep -r "React.lazy" src/
+
+# 查找使用 import() 的文件
+grep -r "import(" src/
 ```
 
 ---
 
-## 问题 5: manifest.json 加载失败
+## 🎉 预期结果
 
-### 症状
+修复成功后，您应该看到：
+
+### 控制台输出
+
 ```
-Failed to load resource: the server responded with a status of 404 (Not Found)
-.../manifest.json
-```
-
-### 解决方案
-
-#### 1. 检查 index.html
-确保使用相对路径:
-```html
-<link rel="manifest" href="./manifest.json" /> <!-- ✅ -->
-<link rel="manifest" href="/manifest.json" />  <!-- ❌ -->
+✅ [Hydrated]
+✅ 所有模块加载成功
+✅ 没有错误信息
 ```
 
-#### 2. 检查 manifest.json 位置
-确认文件在 `public/manifest.json`
+### Network 标签
 
-#### 3. 重新构建
+```
+index-[hash].js          200  ~150 KB
+vendor-[hash].js         200  ~800 KB
+HomePage-[hash].js       200  ~50 KB (懒加载)
+...其他资源              200  ...
+```
+
+### 用户体验
+
+- ✅ 首页快速加载（<3 秒）
+- ✅ 页面切换流畅
+- ✅ 无错误提示
+- ✅ 所有功能正常
+
+---
+
+## 📞 如果仍需帮助
+
+提供以下信息：
+
+1. **构建日志**
 ```bash
-pnpm run build
-# 检查 dist/manifest.json 是否存在
-ls -la dist/manifest.json
+pnpm build > build.log 2>&1
+# 发送 build.log 文件
+```
+
+2. **构建输出结构**
+```bash
+tree dist/ > dist-structure.txt
+# 发送 dist-structure.txt
+```
+
+3. **浏览器控制台截图**
+- 包含完整的错误信息
+- Network 标签的失败请求
+
+4. **Figma Sites URL**
+- 用于直接测试和调试
+
+---
+
+## 📅 时间线
+
+| 步骤 | 预计时间 | 状态 |
+|------|----------|------|
+| 清理并重新构建 | 2 分钟 | ⏳ 待执行 |
+| 本地验证 | 5 分钟 | ⏳ 待执行 |
+| 重新部署 | 3 分钟 | ⏳ 待执行 |
+| 生产验证 | 5 分钟 | ⏳ 待执行 |
+| **总计** | **15 分钟** | **⏳ 待执行** |
+
+---
+
+## 🎯 下一步操作
+
+**立即执行**:
+
+```bash
+# 1. 清理并重新构建
+rm -rf dist && pnpm build
+
+# 2. 本地测试
+pnpm preview
+# 在浏览器中测试：http://localhost:4173
+
+# 3. 如果本地正常，重新部署到 Figma Sites
+# （上传 dist 目录的所有文件）
+
+# 4. 访问 https://hailan-pro.figma.site 验证
 ```
 
 ---
 
-## 问题 6: 路由切换失败
-
-### 症状
-点击链接后页面 404 或白屏
-
-### 解决方案
-
-#### 1. 检查路由配置
-确认使用 `react-router` (不是 `react-router-dom`):
-```typescript
-import { Routes, Route } from "react-router"; // ✅
-```
-
-#### 2. 检查懒加载
-确认所有页面都用 `<Lazy>` 包装:
-```typescript
-<Route path="/home" element={
-  <Lazy><HomePage /></Lazy>
-} />
-```
-
-#### 3. 检查 CustomRouter
-确认使用了 CustomRouter:
-```typescript
-<CustomRouter>
-  <Routes>
-    {/* 路由配置 */}
-  </Routes>
-</CustomRouter>
-```
-
----
-
-## 问题 7: 控制台大量警告
-
-### 症状
-```
-Warning: ReactDOM.render has been deprecated
-Warning: findDOMNode is deprecated
-```
-
-### 解决方案
-
-#### 检查 React 版本
-```bash
-# 查看 package.json
-cat package.json | grep react
-
-# 应该看到:
-# "react": "18.2.0",
-# "react-dom": "18.2.0"
-```
-
-#### 检查 pnpm overrides
-确认 `package.json` 有:
-```json
-{
-  "pnpm": {
-    "overrides": {
-      "react": "18.2.0",
-      "react-dom": "18.2.0"
-    }
-  }
-}
-```
-
-#### 重新安装
-```bash
-rm -rf node_modules pnpm-lock.yaml
-pnpm install
-```
-
----
-
-## 问题 8: 构建失败
-
-### 症状
-```
-pnpm run build
-# 出现错误...
-```
-
-### 常见错误和解决方案
-
-#### 错误: "Cannot find module"
-```bash
-# 清理并重新安装
-rm -rf node_modules
-pnpm install
-```
-
-#### 错误: "Out of memory"
-```bash
-# 增加 Node.js 内存限制
-NODE_OPTIONS=--max-old-space-size=4096 pnpm run build
-```
-
-#### 错误: TypeScript 编译错误
-```bash
-# 检查 tsconfig.json 配置
-# 确认 @ 路径别名配置正确
-```
-
----
-
-## 问题 9: 预览正常但部署后失败
-
-### 症状
-本地 `pnpm run preview` 正常,但部署到 Figma Sites 后失败
-
-### 解决方案
-
-#### 1. 检查基础路径
-确认 `vite.config.ts` 使用相对路径:
-```typescript
-base: './', // ✅ 必须是 './' 而不是 '/'
-```
-
-#### 2. 检查环境变量
-Figma Sites 可能不支持环境变量:
-```typescript
-// ❌ 避免在客户端代码中使用
-const apiKey = import.meta.env.VITE_API_KEY;
-
-// ✅ 使用 fallback
-const apiKey = import.meta.env?.VITE_API_KEY || 'default-key';
-```
-
-#### 3. 检查绝对路径
-搜索代码中的绝对路径:
-```bash
-# 搜索绝对路径引用
-grep -r 'href="/' src/
-grep -r 'src="/' src/
-
-# 全部改为相对路径
-```
-
----
-
-## 问题 10: 性能问题
-
-### 症状
-页面加载很慢,或 Lighthouse 评分低
-
-### 优化步骤
-
-#### 1. 检查 Bundle 大小
-```bash
-pnpm run build
-
-# 查看输出的文件大小
-# 应该看到合理的分包:
-# - vendor-react.js (< 150KB)
-# - vendor-ui.js (< 200KB)
-# - vendor-libs.js (< 100KB)
-```
-
-#### 2. 检查图片优化
-```bash
-# 检查大图片
-find public -name "*.png" -size +100k
-
-# 考虑压缩或转换为 WebP
-```
-
-#### 3. 检查懒加载
-确认所有页面都是懒加载:
-```typescript
-// ✅ 应该都是这样
-const HomePage = lazyNamed(() => import("@/app/pages/home/HomePage"), "HomePage");
-```
-
----
-
-## 🆘 紧急修复 - 一键重置
-
-如果以上都不行,执行完全重置:
-
-```bash
-#!/bin/bash
-# 完全重置脚本
-
-echo "🔧 执行完全重置..."
-
-# 1. 删除所有构建产物和依赖
-rm -rf dist
-rm -rf node_modules
-rm -rf node_modules/.vite
-rm -rf .turbo
-rm -f pnpm-lock.yaml
-
-# 2. 重新安装依赖
-echo "📦 重新安装依赖..."
-pnpm install
-
-# 3. 重新构建
-echo "🔨 重新构建..."
-pnpm run build
-
-# 4. 预览
-echo "👀 启动预览..."
-pnpm run preview
-
-echo "✅ 重置完成!"
-echo "请在浏览器中访问 http://localhost:4173 验证"
-```
-
-保存为 `reset.sh` 并运行:
-```bash
-chmod +x reset.sh
-./reset.sh
-```
-
----
-
-## 📞 获取帮助
-
-### 检查清单
-在寻求帮助前,请确认:
-
-- [ ] 运行了 `./scripts/verify-deployment.sh`
-- [ ] 查看了浏览器控制台错误
-- [ ] 检查了网络请求(Network 标签)
-- [ ] 尝试了清理重建
-- [ ] 阅读了 DEPLOYMENT_CHECKLIST.md
-
-### 提供信息
-报告问题时请提供:
-
-1. **错误信息**:完整的控制台错误
-2. **环境信息**:浏览器版本、操作系统
-3. **复现步骤**:如何触发问题
-4. **截图**:错误截图或 Network 截图
-
-### 文档资源
-- 📖 DEPLOYMENT.md - 完整部署指南
-- ✅ DEPLOYMENT_CHECKLIST.md - 部署检查清单
-- 📊 P4_1_DEPLOYMENT_FIX_SUMMARY.md - 技术总结
-
----
-
-## ✅ 验证修复
-
-修复后,运行验证:
-
-```bash
-# 1. 验证配置
-./scripts/verify-deployment.sh
-
-# 2. 构建
-pnpm run build
-
-# 3. 预览
-pnpm run preview
-
-# 4. 测试
-pnpm test
-```
-
-全部通过后即可部署! 🚀
-
----
-
-**最后更新**: 2026-03-02  
-**版本**: P4.1  
-**状态**: ✅ 生产就绪
+**更新日期**: 2026-03-02  
+**状态**: 🔧 配置已更新，等待重新构建和部署  
+**预计修复时间**: 15 分钟
+
+**祝部署顺利！** 🚀
