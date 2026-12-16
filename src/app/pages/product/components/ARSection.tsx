@@ -13,6 +13,8 @@ interface ARSectionProps {
 }
 
 export function ARSection({ product }: ARSectionProps) {
+  const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  
   if (!product.arEnabled) return null;
 
   return (
@@ -38,24 +40,24 @@ export function ARSection({ product }: ARSectionProps) {
           
           <div className="space-y-3">
             <h3 className="text-2xl md:text-4xl font-bold leading-tight tracking-tight">
-              所见即所连：<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-purple-200">AR 数据可视化重叠</span>
+              所见即所连:<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-purple-200">AR 数据可视化重叠</span>
             </h3>
             <p className="text-blue-200/80 text-sm md:text-base leading-relaxed max-w-md">
-              不仅是外观展示。在 AR 模式下，实时查看 {product.name} 的感应点位、电池状态及 NAS 同步链路，体验“智感科技”的透明化。
+              不仅是外观展示。在 AR 模式下,实时查看 {product.name} 的感应点位、电池状态及 NAS 同步链路,体验"智感科技"的透明化。
             </p>
           </div>
           
           <div className="flex flex-wrap gap-4 pt-2">
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button 
-                  variant="liquid"
-                  className="bg-white text-[#1A365D] hover:bg-blue-50 border-none shadow-[0_0_30px_rgba(59,130,246,0.5)] px-6 py-6 h-auto text-base"
-                >
-                  <Scan className="w-5 h-5 mr-2" />
-                  开启增强预览
-                </Button>
-              </DialogTrigger>
+            <Button 
+              variant="liquid"
+              className="bg-white text-[#1A365D] hover:bg-blue-50 border-none shadow-[0_0_30px_rgba(59,130,246,0.5)] px-6 py-6 h-auto text-base"
+              onClick={() => setIsDialogOpen(true)}
+            >
+              <Scan className="w-5 h-5 mr-2" />
+              开启增强预览
+            </Button>
+            
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogContent className="max-w-5xl w-[95vw] h-[85vh] p-0 bg-transparent border-none shadow-none outline-none overflow-hidden">
                  <div className="relative w-full h-full bg-neutral-900 rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10 flex flex-col">
                     {/* AR Data Overlay Header */}
