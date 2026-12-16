@@ -15,12 +15,34 @@ try {
   // Silently ignore
 }
 
-// Global error capture
+// Global error capture - silently handle Figma iframe communication errors
 window.onerror = function(message, source, lineno, colno, error) {
+  // Suppress Figma iframe message port errors (IframeMessageAbortError)
+  const msg = String(message);
+  if (
+    msg.includes('IframeMessageAbortError') ||
+    msg.includes('message port was destroyed') ||
+    msg.includes('figma.com')
+  ) {
+    // Figma platform internal error, not application error
+    return true; // Prevent default error handling
+  }
+  
   console.error('[Global Error]', { message, source, lineno, colno, error });
 };
 
 window.onunhandledrejection = function(event) {
+  // Suppress Figma iframe communication rejections
+  const reason = String(event.reason);
+  if (
+    reason.includes('IframeMessageAbortError') ||
+    reason.includes('message port was destroyed') ||
+    reason.includes('figma.com')
+  ) {
+    event.preventDefault(); // Prevent default error handling
+    return;
+  }
+  
   console.error('[Unhandled Rejection]', event.reason);
 };
 

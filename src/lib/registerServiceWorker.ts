@@ -1,5 +1,7 @@
 /**
  * Service Worker注册和管理
+ * 
+ * 优化加载时机：避免与 Figma iframe 消息通道初始化冲突
  */
 
 export interface ServiceWorkerConfig {
@@ -60,6 +62,7 @@ function isServiceWorkerSupported(): boolean {
 
 /**
  * 注册Service Worker
+ * 延迟执行避免与宿主环境的 iframe 通信冲突
  */
 export async function registerServiceWorker(config?: ServiceWorkerConfig) {
   if (!isServiceWorkerSupported()) {
@@ -67,11 +70,17 @@ export async function registerServiceWorker(config?: ServiceWorkerConfig) {
     return;
   }
 
+  // 延迟注册避免与 Figma iframe 初始化冲突
+  const delayedRegister = () => {
+    // 额外延迟确保 iframe 消息通道已完全建立（3秒确保所有平台通信完成）
+    setTimeout(() => register(config), 3000);
+  };
+
   // 确保在 window load 之后注册，不影响首屏加载
   if (document.readyState === 'complete') {
-    register(config);
+    delayedRegister();
   } else {
-    window.addEventListener('load', () => register(config), { once: true });
+    window.addEventListener('load', delayedRegister, { once: true });
   }
 }
 
