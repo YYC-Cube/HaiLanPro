@@ -7,9 +7,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     // Force ALL packages to use the single project-level copy of React.
-    // This prevents @react-three/fiber's react-reconciler (and any other
-    // dependency) from pulling in a second React instance, which would
-    // cause "Cannot read properties of undefined (reading 'ReactCurrentBatchConfig')"
+    // Prevents any dependency from pulling in a second React instance.
+    // (@react-three/fiber + react-reconciler have been fully removed from
+    // the code path, but dedupe is kept as a safety net for any future
+    // library that might bundle its own React reference.)
     dedupe: [
       "react",
       "react-dom",
