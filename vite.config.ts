@@ -21,10 +21,6 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
       // Pin three.js to the project copy so @react-three/* doesn't duplicate it
       "three": path.resolve(__dirname, "node_modules/three"),
-      // Pin React family to the project copy to prevent any sub-dependency
-      // from resolving a nested or phantom copy
-      "react": path.resolve(__dirname, "node_modules/react"),
-      "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
     },
   },
   optimizeDeps: {
