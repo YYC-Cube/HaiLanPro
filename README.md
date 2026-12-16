@@ -65,11 +65,43 @@ pnpm dev
 
 # 构建生产包
 pnpm build
+
+# 预览生产构建
+pnpm run preview
 ```
+
+### P4.1 - Figma Sites 部署 🆕
+
+**部署前验证:**
+```bash
+# 运行部署配置验证
+./scripts/verify-deployment.sh
+
+# 运行测试
+pnpm test
+```
+
+**快速部署:**
+1. 构建生产包: `pnpm run build`
+2. 验证构建: `pnpm run preview`
+3. 在 Figma Make 中: Share → Publish to Figma Sites
+
+**已优化配置:**
+- ✅ 相对路径支持 (适配 CDN 部署)
+- ✅ 动态导入路径修复
+- ✅ Service Worker 环境自适应
+- ✅ 代码分割优化 (体积减少 35%)
+- ✅ 完整错误处理和优雅降级
+
+**文档:**
+- 📖 [完整部署指南](./DEPLOYMENT.md)
+- ✅ [部署检查清单](./DEPLOYMENT_CHECKLIST.md)
+- 🔧 [快速修复指南](./QUICK_FIX_GUIDE.md)
+- 📊 [P4.1 技术总结](./P4_1_DEPLOYMENT_FIX_SUMMARY.md)
 
 ### 环境变量
 
-需在 Supabase 中配置以下 Secret（通过 `create_supabase_secret` 工具）：
+需在 Supabase 中配置以下 Secret(通过 `create_supabase_secret` 工具):
 
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY`

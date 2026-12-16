@@ -4,6 +4,9 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  // P4.1 Figma Sites 部署配置
+  base: './', // 使用相对路径，适配 Figma Sites 和其他 CDN 部署
+  
   plugins: [react(), tailwindcss()],
   resolve: {
     // Force ALL packages to use the single project-level copy of React.

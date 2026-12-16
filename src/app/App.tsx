@@ -120,6 +120,9 @@ const ZKMedicalVaultPage = lazyNamed(() => import("@/app/pages/hub/ZKMedicalVaul
 // Demo
 const DesignSystemDemo = React.lazy(() => import("@/app/pages/demo/DesignSystemDemo"));
 
+// System
+const DeploymentStatusPage = lazyNamed(() => import("@/app/pages/system/DeploymentStatusPage"), "DeploymentStatusPage");
+
 // ─── Loading fallback ────────────────────────────────────────────────────────
 
 function PageLoader() {
@@ -281,6 +284,7 @@ function AppContent() {
                 <Route path="/distribution" element={<Lazy><DistributionPage /></Lazy>} />
                 <Route path="/operations" element={<Lazy><OperationsPage /></Lazy>} />
                 <Route path="/design-system-demo" element={<Lazy><DesignSystemDemo /></Lazy>} />
+                <Route path="/deployment-status" element={<Lazy><DeploymentStatusPage /></Lazy>} />
 
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
