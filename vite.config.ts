@@ -37,11 +37,64 @@ export default defineConfig({
     // NEVER add `exclude` here — it caused white-screen in the past
   },
   build: {
-    // Enable code-splitting for lazy-loaded routes
-    rollupOptions: {
-      output: {
-        manualChunks: undefined, // Let Vite/Rollup auto-split based on dynamic imports
+    // P4 生产构建优化
+    target: 'es2015', // 支持更多浏览器
+    minify: 'terser', // 使用 terser 压缩
+    terserOptions: {
+      compress: {
+        drop_console: true, // 生产环境移除 console
+        drop_debugger: true, // 移除 debugger
       },
     },
+    cssMinify: true, // CSS 压缩
+    sourcemap: false, // 生产环境不生成 sourcemap
+    chunkSizeWarningLimit: 1000, // chunk 大小警告限制
+    
+    // 代码分割优化
+    rollupOptions: {
+      output: {
+        // 智能分包策略
+        manualChunks: (id) => {
+          // 第三方库分组
+          if (id.includes('node_modules')) {
+            // React 核心库
+            if (id.includes('react') || id.includes('react-dom') || id.includes('scheduler')) {
+              return 'vendor-react';
+            }
+            // UI 组件库
+            if (id.includes('@radix-ui') || id.includes('@mui')) {
+              return 'vendor-ui';
+            }
+            // 路由和状态管理
+            if (id.includes('react-router') || id.includes('framer-motion')) {
+              return 'vendor-router';
+            }
+            // 其他第三方库
+            return 'vendor-libs';
+          }
+        },
+        // 文件命名策略
+        chunkFileNames: 'assets/js/[name]-[hash].js',
+        entryFileNames: 'assets/js/[name]-[hash].js',
+        assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
+      },
+    },
+    
+    // 压缩优化
+    assetsInlineLimit: 4096, // 小于 4kb 的资源内联
+    reportCompressedSize: false, // 不报告压缩大小（加快构建）
+  },
+  
+  // 性能优化
+  server: {
+    fs: {
+      strict: false, // 允许访问工作区外的文件
+    },
+  },
+  
+  // 预览服务器配置
+  preview: {
+    port: 4173,
+    strictPort: true,
   },
 });
