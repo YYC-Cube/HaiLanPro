@@ -1,5 +1,5 @@
 import React, { useMemo, useCallback } from 'react';
-import { useNavigate, useLocation, useParams, Navigate, NavLink } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 export const Link = ({ to, children, className, replace, state, ...props }: any) => {
   const navigate = useNavigate();
@@ -39,6 +39,3 @@ export function useSearchParams(defaultInit?: URLSearchParams | string | Record<
 
   return [searchParams, setSearchParams] as const;
 }
-
-// Re-export other router utilities
-export { useNavigate, useLocation, useParams, Navigate, NavLink } from 'react-router';

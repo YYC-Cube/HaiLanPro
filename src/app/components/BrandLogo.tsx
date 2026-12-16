@@ -7,10 +7,9 @@ interface BrandLogoProps {
   variant?: 'icon' | 'full';
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
-  invert?: boolean;
 }
 
-export function BrandLogo({ variant = 'full', className = '', size = 'md', invert = false }: BrandLogoProps) {
+export function BrandLogo({ variant = 'full', className = '', size = 'md' }: BrandLogoProps) {
   const sizeClasses = {
     sm: variant === 'icon' ? 'w-8 h-8' : 'h-8',
     md: variant === 'icon' ? 'w-12 h-12' : 'h-10',
@@ -25,7 +24,7 @@ export function BrandLogo({ variant = 'full', className = '', size = 'md', inver
       <img
         src={src}
         alt="Brand Logo"
-        className={`object-contain ${sizeClasses[size]} ${invert ? 'invert brightness-0 contrast-200' : ''}`}
+        className={`object-contain ${sizeClasses[size]}`}
       />
     </div>
   );

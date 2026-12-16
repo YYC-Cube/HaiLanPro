@@ -217,13 +217,14 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
 
               <div className="flex items-center gap-4 w-full sm:w-auto">
                 <Sheet open={isMobileFilterOpen} onOpenChange={setIsMobileFilterOpen}>
-                  <Button 
-                    variant="outline" 
-                    className="md:hidden flex-1 h-12 rounded-2xl border-neutral-200 font-bold"
-                    onClick={() => setIsMobileFilterOpen(true)}
-                  >
-                    <Filter className="w-4 h-4 mr-2" /> 筛选
-                  </Button>
+                  <SheetTrigger asChild>
+                    <Button 
+                      variant="outline" 
+                      className="md:hidden flex-1 h-12 rounded-2xl border-neutral-200 font-bold"
+                    >
+                      <Filter className="w-4 h-4 mr-2" /> 筛选
+                    </Button>
+                  </SheetTrigger>
                   <SheetContent side="bottom" className="h-[85vh] rounded-t-[3rem] p-0 border-none">
                     <SheetHeader className="px-8 py-8 border-b border-neutral-50">
                       <SheetTitle className="text-3xl font-black text-brand-hailan-blue">精细筛选</SheetTitle>

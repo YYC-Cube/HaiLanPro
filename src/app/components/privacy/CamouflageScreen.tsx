@@ -4,7 +4,7 @@ import { Lock, Unlock, Fingerprint, Delete, ChevronLeft, MoreVertical, Search, P
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { toast } from 'sonner';
-import { cn } from '@/app/components/design-system/utils';
+import { cn } from '../../../lib/utils';
 
 export const CamouflageScreen: React.FC = () => {
   const { isLocked, unlockApp, unlockCode, camouflageMode, biometricEnabled } = usePrivacy();

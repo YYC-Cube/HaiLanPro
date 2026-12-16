@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 import { cn } from "./utils";
 import { GlassCard } from "./GlassCard";
 import { motion, Variants } from "framer-motion";

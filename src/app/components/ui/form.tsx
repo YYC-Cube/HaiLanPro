@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
+import { Slot } from "@radix-ui/react-slot";
 import {
   Controller,
   FormProvider,
@@ -103,13 +104,12 @@ function FormLabel({
   );
 }
 
-function FormControl({ children, ...props }: React.ComponentProps<"div"> & { children?: React.ReactNode }) {
+function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   const { error, formItemId, formDescriptionId, formMessageId } =
     useFormField();
 
-  // Simplified: render children with props instead of using Slot
   return (
-    <div
+    <Slot
       data-slot="form-control"
       id={formItemId}
       aria-describedby={
@@ -119,9 +119,7 @@ function FormControl({ children, ...props }: React.ComponentProps<"div"> & { chi
       }
       aria-invalid={!!error}
       {...props}
-    >
-      {children}
-    </div>
+    />
   );
 }
 
