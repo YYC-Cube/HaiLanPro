@@ -24,8 +24,7 @@ import {
   TooltipTrigger,
 } from "./tooltip";
 
-const SIDEBAR_COOKIE_NAME = "sidebar_state";
-const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
+const SIDEBAR_STATE_KEY = "sidebar:state";
 const SIDEBAR_WIDTH = "16rem";
 const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
@@ -72,6 +71,15 @@ function SidebarProvider({
   // We use openProp and setOpenProp for control from outside the component.
   const [_open, _setOpen] = React.useState(defaultOpen);
   const open = openProp ?? _open;
+
+  // Use useEffect to restore state from localStorage
+  React.useEffect(() => {
+    const storedState = localStorage.getItem(SIDEBAR_STATE_KEY);
+    if (storedState !== null) {
+      _setOpen(storedState === "true");
+    }
+  }, []);
+
   const setOpen = React.useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === "function" ? value(open) : value;
@@ -81,14 +89,8 @@ function SidebarProvider({
         _setOpen(openState);
       }
 
-      // This sets the cookie to keep the sidebar state.
-      // Ensure document is available (safe check for SSR or limited environments)
-      // NOTE: Temporarily disabled cookie access due to environment instability (Element type invalid errors in cookie.mjs)
-      /*
-      if (typeof document !== 'undefined') {
-         document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
-      }
-      */
+      // Save state to localStorage
+      localStorage.setItem(SIDEBAR_STATE_KEY, String(openState));
     },
     [setOpenProp, open],
   );
