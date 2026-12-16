@@ -1,39 +1,6 @@
 import * as React from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router";
 import { CustomRouter } from "@/app/components/routing/CustomRouter";
-import { WelcomePage } from "@/app/pages/onboarding/WelcomePage";
-import { PrivacySelectionPage } from "@/app/pages/onboarding/PrivacySelectionPage";
-import { RegistrationFlow } from "@/app/pages/onboarding/RegistrationFlow";
-import { HomePage } from "@/app/pages/home/HomePage";
-import { CategoryPage } from "@/app/pages/category/CategoryPage";
-import { ProductDetailPage } from "@/app/pages/product/ProductDetailPage";
-import { CartPage } from "@/app/pages/cart/CartPage";
-import { CheckoutPage } from "@/app/pages/checkout/CheckoutPage";
-import { UserProfilePage } from "@/app/pages/profile/UserProfilePage";
-import { AIAssistantPage } from "@/app/pages/ai-assistant/AIAssistantPage";
-import { ARStartPage } from "@/app/pages/ar-viewer/ARStartPage";
-import { ARViewerPage } from "@/app/pages/ar-viewer/ARViewerPage";
-import { QuizIntroPage } from "@/app/pages/quiz/QuizIntroPage";
-import { QuizQuestionPage } from "@/app/pages/quiz/QuizQuestionPage";
-import { QuizResultPage } from "@/app/pages/quiz/QuizResultPage";
-import { UserCenterPage } from "@/app/pages/profile/UserCenterPage";
-import { OrdersPage } from "@/app/pages/profile/OrdersPage";
-import { PrivacyControlPage } from "@/app/pages/profile/PrivacyControlPage";
-import { PreferencesPage } from "@/app/pages/profile/PreferencesPage";
-import { HelpPage } from "@/app/pages/profile/HelpPage";
-import { CommunityHomePage } from "@/app/pages/community/CommunityHomePage";
-import { PostDetailPage } from "@/app/pages/community/PostDetailPage";
-import { CreatePostPage } from "@/app/pages/community/CreatePostPage";
-import { QAPage } from "@/app/pages/community/QAPage";
-import { AdminDashboardPage } from "@/app/pages/admin/AdminDashboardPage";
-import { ProductManagementPage } from "@/app/pages/admin/ProductManagementPage";
-import { OrderManagementPage } from "@/app/pages/admin/OrderManagementPage";
-import { ContentModerationPage } from "@/app/pages/admin/ContentModerationPage";
-import { DataAnalyticsPage } from "@/app/pages/admin/DataAnalyticsPage";
-import { SupplyChainPage } from "@/app/pages/admin/SupplyChainPage";
-import { DistributionPage } from "@/app/pages/admin/DistributionPage";
-import { OperationsPage } from "@/app/pages/admin/OperationsPage";
-import DesignSystemDemo from "@/app/pages/demo/DesignSystemDemo";
 import { CartProvider } from "@/app/context/CartContext";
 import { UserProvider, useUser } from "@/app/context/UserContext";
 import { PrivacyProvider, usePrivacy } from "@/app/context/PrivacyContext";
@@ -49,11 +16,152 @@ import { SkeletonStyles } from "@/app/components/design-system/Skeleton";
 import { GlobalAIAssistant } from "@/app/components/ai/GlobalAIAssistant";
 import { OfflinePushBanner } from "@/app/components/pwa/OfflinePushBanner";
 import { CamouflageScreen } from "@/app/components/privacy/CamouflageScreen";
-import { DeviceHubPage } from "@/app/pages/hub/DeviceHubPage";
-import { ScenarioPage } from "@/app/pages/hub/ScenarioPage";
-import { MultiDeviceSyncPage } from "@/app/pages/hub/MultiDeviceSyncPage";
-import { HealthAssetsPage } from "@/app/pages/hub/HealthAssetsPage";
-import { ZKMedicalVaultPage } from "@/app/pages/hub/ZKMedicalVaultPage";
+
+// ─── Lazy page loading ──────────────────────────────────────────────────────
+// All page components are lazy-loaded to:
+//   1. Isolate module failures — a broken page won't crash the entire app
+//   2. Reduce initial bundle size — pages load on-demand
+//   3. Enable per-route error boundaries via Suspense + ErrorBoundary
+//
+// Pattern: React.lazy() requires a default export. Since our pages use named
+// exports, we map them: .then(m => ({ default: m.PageName }))
+// ─────────────────────────────────────────────────────────────────────────────
+
+const lazyNamed = <T extends Record<string, any>>(
+  factory: () => Promise<T>,
+  name: keyof T
+) =>
+  React.lazy(() =>
+    factory().then((m) => ({ default: m[name] as React.ComponentType<any> }))
+  );
+
+// Onboarding
+const WelcomePage = lazyNamed(() => import("@/app/pages/onboarding/WelcomePage"), "WelcomePage");
+const PrivacySelectionPage = lazyNamed(() => import("@/app/pages/onboarding/PrivacySelectionPage"), "PrivacySelectionPage");
+const RegistrationFlow = lazyNamed(() => import("@/app/pages/onboarding/RegistrationFlow"), "RegistrationFlow");
+
+// Core
+const HomePage = lazyNamed(() => import("@/app/pages/home/HomePage"), "HomePage");
+const CategoryPage = lazyNamed(() => import("@/app/pages/category/CategoryPage"), "CategoryPage");
+const ProductDetailPage = lazyNamed(() => import("@/app/pages/product/ProductDetailPage"), "ProductDetailPage");
+const CartPage = lazyNamed(() => import("@/app/pages/cart/CartPage"), "CartPage");
+const CheckoutPage = lazyNamed(() => import("@/app/pages/checkout/CheckoutPage"), "CheckoutPage");
+
+// Profile
+const UserProfilePage = lazyNamed(() => import("@/app/pages/profile/UserProfilePage"), "UserProfilePage");
+const UserCenterPage = lazyNamed(() => import("@/app/pages/profile/UserCenterPage"), "UserCenterPage");
+const OrdersPage = lazyNamed(() => import("@/app/pages/profile/OrdersPage"), "OrdersPage");
+const PrivacyControlPage = lazyNamed(() => import("@/app/pages/profile/PrivacyControlPage"), "PrivacyControlPage");
+const PreferencesPage = lazyNamed(() => import("@/app/pages/profile/PreferencesPage"), "PreferencesPage");
+const HelpPage = lazyNamed(() => import("@/app/pages/profile/HelpPage"), "HelpPage");
+
+// AI & AR
+const AIAssistantPage = lazyNamed(() => import("@/app/pages/ai-assistant/AIAssistantPage"), "AIAssistantPage");
+const ARStartPage = lazyNamed(() => import("@/app/pages/ar-viewer/ARStartPage"), "ARStartPage");
+const ARViewerPage = lazyNamed(() => import("@/app/pages/ar-viewer/ARViewerPage"), "ARViewerPage");
+
+// Quiz
+const QuizIntroPage = lazyNamed(() => import("@/app/pages/quiz/QuizIntroPage"), "QuizIntroPage");
+const QuizQuestionPage = lazyNamed(() => import("@/app/pages/quiz/QuizQuestionPage"), "QuizQuestionPage");
+const QuizResultPage = lazyNamed(() => import("@/app/pages/quiz/QuizResultPage"), "QuizResultPage");
+
+// Community
+const CommunityHomePage = lazyNamed(() => import("@/app/pages/community/CommunityHomePage"), "CommunityHomePage");
+const PostDetailPage = lazyNamed(() => import("@/app/pages/community/PostDetailPage"), "PostDetailPage");
+const CreatePostPage = lazyNamed(() => import("@/app/pages/community/CreatePostPage"), "CreatePostPage");
+const QAPage = lazyNamed(() => import("@/app/pages/community/QAPage"), "QAPage");
+
+// Admin
+const AdminDashboardPage = lazyNamed(() => import("@/app/pages/admin/AdminDashboardPage"), "AdminDashboardPage");
+const ProductManagementPage = lazyNamed(() => import("@/app/pages/admin/ProductManagementPage"), "ProductManagementPage");
+const OrderManagementPage = lazyNamed(() => import("@/app/pages/admin/OrderManagementPage"), "OrderManagementPage");
+const ContentModerationPage = lazyNamed(() => import("@/app/pages/admin/ContentModerationPage"), "ContentModerationPage");
+const DataAnalyticsPage = lazyNamed(() => import("@/app/pages/admin/DataAnalyticsPage"), "DataAnalyticsPage");
+const SupplyChainPage = lazyNamed(() => import("@/app/pages/admin/SupplyChainPage"), "SupplyChainPage");
+const DistributionPage = lazyNamed(() => import("@/app/pages/admin/DistributionPage"), "DistributionPage");
+const OperationsPage = lazyNamed(() => import("@/app/pages/admin/OperationsPage"), "OperationsPage");
+
+// Hub
+const DeviceHubPage = lazyNamed(() => import("@/app/pages/hub/DeviceHubPage"), "DeviceHubPage");
+const ScenarioPage = lazyNamed(() => import("@/app/pages/hub/ScenarioPage"), "ScenarioPage");
+const MultiDeviceSyncPage = lazyNamed(() => import("@/app/pages/hub/MultiDeviceSyncPage"), "MultiDeviceSyncPage");
+const HealthAssetsPage = lazyNamed(() => import("@/app/pages/hub/HealthAssetsPage"), "HealthAssetsPage");
+const ZKMedicalVaultPage = lazyNamed(() => import("@/app/pages/hub/ZKMedicalVaultPage"), "ZKMedicalVaultPage");
+
+// Demo
+const DesignSystemDemo = React.lazy(() => import("@/app/pages/demo/DesignSystemDemo"));
+
+// ─── Loading fallback ────────────────────────────────────────────────────────
+
+function PageLoader() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+      <div className="text-center">
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-400 border-t-transparent mb-3" />
+        <p className="text-slate-500 text-sm">Loading...</p>
+      </div>
+    </div>
+  );
+}
+
+// ─── Per-route error boundary ────────────────────────────────────────────────
+
+class RouteErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; error?: Error }
+> {
+  state = { hasError: false, error: undefined as Error | undefined };
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(err: Error) {
+    console.error("[RouteErrorBoundary]", err);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 p-4">
+          <div className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-50 flex items-center justify-center">
+              <svg className="w-8 h-8 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <h2 className="text-xl text-neutral-900 mb-2">页面加载失败</h2>
+            <p className="text-neutral-500 mb-4 text-sm">
+              {this.state.error?.message || "模块加载时遇到错误"}
+            </p>
+            <button
+              onClick={() => {
+                this.setState({ hasError: false, error: undefined });
+              }}
+              className="w-full bg-blue-600 text-white py-3 px-6 rounded-xl hover:bg-blue-700 transition-colors shadow-sm"
+            >
+              重试
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+/** Wraps a lazy component in Suspense + RouteErrorBoundary */
+function Lazy({ children }: { children: React.ReactNode }) {
+  return (
+    <RouteErrorBoundary>
+      <React.Suspense fallback={<PageLoader />}>
+        {children}
+      </React.Suspense>
+    </RouteErrorBoundary>
+  );
+}
+
+// ─── App content (routes) ────────────────────────────────────────────────────
 
 function AppContent() {
     const navigate = useNavigate();
@@ -73,76 +181,84 @@ function AppContent() {
             <OfflinePushBanner />
             <Routes>
                 <Route path="/welcome" element={
-                    <WelcomePage 
-                        onStart={() => navigate("/privacy")} 
-                        onPrivacyPolicy={() => alert("Privacy Policy: Your data is secure.")} 
-                    />
+                    <Lazy>
+                        <WelcomePage 
+                            onStart={() => navigate("/privacy")} 
+                            onPrivacyPolicy={() => alert("Privacy Policy: Your data is secure.")} 
+                        />
+                    </Lazy>
                 } />
                 
                 <Route path="/privacy" element={
-                    <PrivacySelectionPage 
-                        onSelect={(mode) => {
-                            console.log("Selected mode:", mode);
-                            navigate("/register");
-                        }} 
-                        onBack={() => navigate("/welcome")} 
-                    />
+                    <Lazy>
+                        <PrivacySelectionPage 
+                            onSelect={(mode: string) => {
+                                console.log("Selected mode:", mode);
+                                navigate("/register");
+                            }} 
+                            onBack={() => navigate("/welcome")} 
+                        />
+                    </Lazy>
                 } />
                 
                 <Route path="/register" element={
-                    <RegistrationFlow onComplete={() => navigate("/")} />
+                    <Lazy><RegistrationFlow onComplete={() => navigate("/")} /></Lazy>
                 } />
                 
-                <Route path="/device-hub" element={<DeviceHubPage />} />
-                <Route path="/scenarios" element={<ScenarioPage />} />
-                <Route path="/sync-protocol" element={<MultiDeviceSyncPage />} />
-                <Route path="/health-assets" element={<HealthAssetsPage />} />
-                <Route path="/medical-vault" element={<ZKMedicalVaultPage />} />
+                <Route path="/device-hub" element={<Lazy><DeviceHubPage /></Lazy>} />
+                <Route path="/scenarios" element={<Lazy><ScenarioPage /></Lazy>} />
+                <Route path="/sync-protocol" element={<Lazy><MultiDeviceSyncPage /></Lazy>} />
+                <Route path="/health-assets" element={<Lazy><HealthAssetsPage /></Lazy>} />
+                <Route path="/medical-vault" element={<Lazy><ZKMedicalVaultPage /></Lazy>} />
                 
                 <Route path="/" element={
-                    <HomePage 
-                        onLogout={logout}
-                        privacyMode={isBlur}
-                        onPrivacyToggle={setIsBlur}
-                    />
+                    <Lazy>
+                        <HomePage 
+                            onLogout={logout}
+                            privacyMode={isBlur}
+                            onPrivacyToggle={setIsBlur}
+                        />
+                    </Lazy>
                 } />
-                <Route path="/category" element={<CategoryPage privacyMode={isBlur} onPrivacyToggle={setIsBlur} />} />
-                <Route path="/product/:id" element={<ProductDetailPage />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="/checkout" element={<CheckoutPage />} />
-                <Route path="/profile" element={<UserProfilePage />} />
-                <Route path="/ai-assistant" element={<AIAssistantPage />} />
-                <Route path="/ar-start" element={<ARStartPage />} />
-                <Route path="/ar-viewer" element={<ARViewerPage />} />
-                <Route path="/quiz-intro" element={<QuizIntroPage />} />
-                <Route path="/quiz-question" element={<QuizQuestionPage />} />
-                <Route path="/quiz-result" element={<QuizResultPage />} />
-                <Route path="/community" element={<CommunityHomePage />} />
-                <Route path="/community/post/:id" element={<PostDetailPage />} />
-                <Route path="/community/create-post" element={<CreatePostPage />} />
-                <Route path="/community/qa" element={<QAPage />} />
+                <Route path="/category" element={<Lazy><CategoryPage privacyMode={isBlur} onPrivacyToggle={setIsBlur} /></Lazy>} />
+                <Route path="/product/:id" element={<Lazy><ProductDetailPage /></Lazy>} />
+                <Route path="/cart" element={<Lazy><CartPage /></Lazy>} />
+                <Route path="/checkout" element={<Lazy><CheckoutPage /></Lazy>} />
+                <Route path="/profile" element={<Lazy><UserProfilePage /></Lazy>} />
+                <Route path="/ai-assistant" element={<Lazy><AIAssistantPage /></Lazy>} />
+                <Route path="/ar-start" element={<Lazy><ARStartPage /></Lazy>} />
+                <Route path="/ar-viewer" element={<Lazy><ARViewerPage /></Lazy>} />
+                <Route path="/quiz-intro" element={<Lazy><QuizIntroPage /></Lazy>} />
+                <Route path="/quiz-question" element={<Lazy><QuizQuestionPage /></Lazy>} />
+                <Route path="/quiz-result" element={<Lazy><QuizResultPage /></Lazy>} />
+                <Route path="/community" element={<Lazy><CommunityHomePage /></Lazy>} />
+                <Route path="/community/post/:id" element={<Lazy><PostDetailPage /></Lazy>} />
+                <Route path="/community/create-post" element={<Lazy><CreatePostPage /></Lazy>} />
+                <Route path="/community/qa" element={<Lazy><QAPage /></Lazy>} />
                 
-                <Route path="/user-center" element={<UserCenterPage />} />
-                <Route path="/orders" element={<OrdersPage />} />
-                <Route path="/privacy-control" element={<PrivacyControlPage />} />
-                <Route path="/preferences" element={<PreferencesPage />} />
-                <Route path="/help" element={<HelpPage />} />
+                <Route path="/user-center" element={<Lazy><UserCenterPage /></Lazy>} />
+                <Route path="/orders" element={<Lazy><OrdersPage /></Lazy>} />
+                <Route path="/privacy-control" element={<Lazy><PrivacyControlPage /></Lazy>} />
+                <Route path="/preferences" element={<Lazy><PreferencesPage /></Lazy>} />
+                <Route path="/help" element={<Lazy><HelpPage /></Lazy>} />
                 
-                <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
-                <Route path="/product-management" element={<ProductManagementPage />} />
-                <Route path="/order-management" element={<OrderManagementPage />} />
-                <Route path="/content-moderation" element={<ContentModerationPage />} />
-                <Route path="/data-analytics" element={<DataAnalyticsPage />} />
-                <Route path="/supply-chain" element={<SupplyChainPage />} />
-                <Route path="/distribution" element={<DistributionPage />} />
-                <Route path="/operations" element={<OperationsPage />} />
-                <Route path="/design-system-demo" element={<DesignSystemDemo />} />
+                <Route path="/admin-dashboard" element={<Lazy><AdminDashboardPage /></Lazy>} />
+                <Route path="/product-management" element={<Lazy><ProductManagementPage /></Lazy>} />
+                <Route path="/order-management" element={<Lazy><OrderManagementPage /></Lazy>} />
+                <Route path="/content-moderation" element={<Lazy><ContentModerationPage /></Lazy>} />
+                <Route path="/data-analytics" element={<Lazy><DataAnalyticsPage /></Lazy>} />
+                <Route path="/supply-chain" element={<Lazy><SupplyChainPage /></Lazy>} />
+                <Route path="/distribution" element={<Lazy><DistributionPage /></Lazy>} />
+                <Route path="/operations" element={<Lazy><OperationsPage /></Lazy>} />
+                <Route path="/design-system-demo" element={<Lazy><DesignSystemDemo /></Lazy>} />
 
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </>
     );
 }
+
+// ─── Root ────────────────────────────────────────────────────────────────────
 
 export default function App() {
   React.useEffect(() => {

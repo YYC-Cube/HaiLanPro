@@ -8,9 +8,6 @@ export default defineConfig({
   resolve: {
     // Force ALL packages to use the single project-level copy of React.
     // Prevents any dependency from pulling in a second React instance.
-    // (@react-three/fiber + react-reconciler have been fully removed from
-    // the code path, but dedupe is kept as a safety net for any future
-    // library that might bundle its own React reference.)
     dedupe: [
       "react",
       "react-dom",
@@ -38,5 +35,13 @@ export default defineConfig({
       "framer-motion",
     ],
     // NEVER add `exclude` here — it caused white-screen in the past
+  },
+  build: {
+    // Enable code-splitting for lazy-loaded routes
+    rollupOptions: {
+      output: {
+        manualChunks: undefined, // Let Vite/Rollup auto-split based on dynamic imports
+      },
+    },
   },
 });

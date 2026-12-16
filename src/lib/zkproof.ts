@@ -24,9 +24,10 @@
  *   - Deploy Solidity verifier on-chain
  *   - Load pre-compiled circom circuits (.wasm + .zkey)
  *
- * snarkjs is declared as a dependency for the production pipeline.
- * When circuit artifacts are available, call `ZKProofService.useGroth16(wasmPath, zkeyPath)`
- * to switch from Sigma protocol to full Groth16 SNARKs.
+ * snarkjs is NOT included in the current bundle (removed from package.json).
+ * When circuit artifacts are available, install snarkjs and call
+ * `ZKProofService.useGroth16(wasmPath, zkeyPath)` to switch from
+ * Sigma protocol to full Groth16 SNARKs.
  */
 
 // ─── Types ──────────────────────────────────────────────────────────────────────

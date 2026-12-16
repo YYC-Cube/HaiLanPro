@@ -4,9 +4,16 @@ import App from './app/App'
 import './styles/index.css'
 
 // Register audit test suite for console access (dev only, tree-shaken in prod)
-import('./__tests__/hailan-audit-tests').catch(() => {
-  // Audit tests are optional; ignore if not available
-});
+// Wrapped in try/catch and setTimeout to never block initial render
+try {
+  setTimeout(() => {
+    import('./__tests__/hailan-audit-tests').catch(() => {
+      // Audit tests are optional; ignore if not available
+    });
+  }, 3000);
+} catch {
+  // Silently ignore
+}
 
 // Global error capture
 window.onerror = function(message, source, lineno, colno, error) {

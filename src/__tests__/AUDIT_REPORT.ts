@@ -297,8 +297,7 @@ export const AUDIT_REPORT = {
       'Product 类型双轨建议重命名全局版本为 ProductSummary',
       'medicalVault user_id 生产环境需接入 Supabase Auth',
       'WebAuthn challenge 生产环境应从服务端获取',
-      'ZK 证明升级路径: Sigma → Groth16 (snarkjs 已声明依赖)',
-      'next-themes 包虽已不使用，可从 package.json 移除减少安装体积',
+      'ZK 证明升级路径: Sigma → Groth16 (需安装 snarkjs)',
     ],
   },
 };
