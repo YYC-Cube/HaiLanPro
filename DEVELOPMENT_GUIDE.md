@@ -51,21 +51,21 @@
 #### A. 品牌与标识 (Figma Assets)
 - **品牌 Logo (图标版)**: `figma:asset/d687e8c6eaff439058d15cc055f57aadc55a2b38.png` (用于 AI 助手、小尺寸 Logo)
 - **品牌 Logo (完整版)**: `figma:asset/923893d6867889983442c75dc0c39278f7c805f0.png` (用于导航栏、登录页)
-- **首页轮播 (CARE)**: `https://images.unsplash.com/photo-1617027228277-5f15a5634bc7`
-- **首页轮播 (PLAY)**: `https://images.unsplash.com/photo-1765854888848-723f72516bec`
-- **首页轮播 (SMART)**: `https://images.unsplash.com/photo-1763950744561-d5e1e61e3b7a`
+- **首页轮播 (CARE)**: `https://images.unsplash.com/photo-1648250138123-b746e7c342bb`
+- **首页轮播 (PLAY)**: `https://images.unsplash.com/photo-1767560682053-58aa3db436a7`
+- **首页轮播 (SMART)**: `https://images.unsplash.com/photo-1669455715144-b1755de18939`
 - **品牌形象 (通用)**: `figma:asset/bf4d2365e844ba2a11178e3c8bcac399fa68a32b.png`
 
 #### B. 装饰与纹理 (External)
 - **全局噪点纹理**: `https://grainy-gradients.vercel.app/noise.svg` (用于提升毛玻璃质感)
 
 #### C. 产品展示 (Unsplash - 推荐)
-- **按摩类产品 (Pulse)**: `https://images.unsplash.com/photo-1563549054059-bf4ebe2f49d5`
-- **护理类产品 (Oil)**: `https://images.unsplash.com/photo-1765916610192-d3bbb396d872`
+- **按摩类产品 (Pulse)**: `https://images.unsplash.com/photo-1707640591039-74a7a53e7f85`
+- **护理类产品 (Oil)**: `https://images.unsplash.com/photo-1544490405-c0938d974942`
 - **香薰类产品**: `https://images.unsplash.com/photo-1610109790326-9a21dfe969b7`
-- **智能穿戴 (Ring)**: `https://images.unsplash.com/photo-1744697309700-5cf74449db0d`
-- **远程设备 (Link)**: `https://images.unsplash.com/photo-1568842293346-22b714e801f6`
-- **高端丝绸 (Robe)**: `https://images.unsplash.com/photo-1760224254117-7a40f7f03fe2`
+- **智能穿戴 (Ring)**: `https://images.unsplash.com/photo-1675377294835-e71bdcd9850f`
+- **远程设备 (Link)**: `https://images.unsplash.com/photo-1760462787799-eccd2ccdb2dd`
+- **高端丝绸 (Robe)**: `https://images.unsplash.com/photo-1686212164366-b25166623992`
 
 #### D. 运营与内容 (Unsplash - 推荐)
 - **健康生活**: `https://images.unsplash.com/photo-1725457825240-b13c42841566`

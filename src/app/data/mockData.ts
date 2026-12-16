@@ -79,7 +79,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 124,
     images: [
-      "https://images.unsplash.com/photo-1563549054059-bf4ebe2f49d5?q=80&w=1080&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1707640591039-74a7a53e7f85?q=80&w=1080&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1737505191929-7cd64f65d2d6?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
@@ -103,7 +103,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 89,
     images: [
-      "https://images.unsplash.com/photo-1760224254117-7a40f7f03fe2?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1686212164366-b25166623992?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "PLAY",
     category: "apparel",
@@ -119,7 +119,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 210,
     images: [
-      "https://images.unsplash.com/photo-1765916610192-d3bbb396d872?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1544490405-c0938d974942?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "CARE",
     category: "massage",
@@ -135,7 +135,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 98,
     images: [
-      "https://images.unsplash.com/photo-1568842293346-22b714e801f6?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1760462787799-eccd2ccdb2dd?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
     category: "tech",
@@ -152,7 +152,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 67,
     images: [
-      "https://images.unsplash.com/photo-1744697309700-5cf74449db0d?q=80&w=1080&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1675377294835-e71bdcd9850f?q=80&w=1080&auto=format&fit=crop"
     ],
     mainCategory: "SMART",
     category: "couples",
