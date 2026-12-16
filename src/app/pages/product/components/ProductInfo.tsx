@@ -1,17 +1,22 @@
 import React from "react";
-import { Product } from "@/app/data/mockData";
+import { Product } from "@/types";
 import { Badge } from "@/app/components/ui/badge";
-import { Sparkles, ShieldCheck, Droplets, Wind, Battery, Smartphone } from "lucide-react";
+import { Sparkles, ShieldCheck, Droplets, Wind, Battery, Smartphone, Tag } from "lucide-react";
 import { motion } from "framer-motion";
 import { GlassCard } from "@/app/components/design-system/GlassCard";
+import { useNavigate } from "react-router";
 
 interface ProductInfoProps {
   product: Product;
 }
 
 export function ProductInfo({ product }: ProductInfoProps) {
+  const navigate = useNavigate();
   // Mock match score based on "User Profile"
   const matchScore = 94;
+
+  // 使用 tags[] 字段（P2 规范化字段）
+  const displayTags = product.tags || (product.tag ? [product.tag] : []);
 
   const getFeatureIcon = (feature: string) => {
     const f = feature.toLowerCase();
@@ -20,6 +25,11 @@ export function ProductInfo({ product }: ProductInfoProps) {
     if (f.includes("静音") || f.includes("quiet")) return <Wind className="w-4 h-4" />;
     if (f.includes("电") || f.includes("battery") || f.includes("续航")) return <Battery className="w-4 h-4" />;
     return <Sparkles className="w-4 h-4" />;
+  };
+
+  const handleTagClick = (tag: string) => {
+    // 导航到分类页面并传递标签筛选参数
+    navigate(`/category?tag=${encodeURIComponent(tag)}`);
   };
 
   return (
@@ -37,6 +47,29 @@ export function ProductInfo({ product }: ProductInfoProps) {
         </div>
         <p className="text-neutral-600 text-lg leading-relaxed font-light">{product.description}</p>
       </div>
+
+      {/* 多标签展示 - P3 新功能 */}
+      {displayTags.length > 0 && (
+        <div className="space-y-3">
+          <h3 className="font-semibold text-neutral-900 flex items-center gap-2 text-xs uppercase tracking-wider text-neutral-400">
+            <Tag className="w-3.5 h-3.5" />
+            标签分类
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {displayTags.map((tag, index) => (
+              <motion.button
+                key={index}
+                onClick={() => handleTagClick(tag)}
+                className="px-3 py-1.5 bg-gradient-to-r from-[#1A365D]/5 to-[#1A365D]/10 hover:from-[#1A365D]/10 hover:to-[#1A365D]/20 border border-[#1A365D]/20 rounded-full text-sm font-medium text-[#1A365D] transition-all hover:shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                #{tag}
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Match Score */}
       <div className="bg-white/50 rounded-2xl p-4 flex items-center gap-5 border border-white/60 shadow-sm">
@@ -72,7 +105,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
             Key Highlights
         </h3>
         <div className="grid grid-cols-2 gap-3">
-            {product.features.map((feature, i) => (
+            {product.features?.map((feature, i) => (
                 <div key={i} className="flex items-center gap-2.5 text-sm text-neutral-700 bg-white/50 border border-white/60 rounded-xl p-3 shadow-sm">
                     <span className="text-brand-deep-blue">{getFeatureIcon(feature)}</span>
                     <span className="font-medium">{feature}</span>
@@ -90,9 +123,26 @@ export function ProductInfo({ product }: ProductInfoProps) {
               </h4>
               <p className="text-sm text-neutral-600 leading-relaxed">
                   Crafted from premium {product.material.join(" & ")}.
-                  {product.material.some(m => m.toLowerCase().includes("silicone")) && " Non-porous, hypoallergenic, and easy to clean."}
+                  {product.material.some(m => m.toLowerCase().includes("silicone") || m.toLowerCase().includes("硅胶")) && " Non-porous, hypoallergenic, and easy to clean."}
               </p>
           </div>
+      )}
+
+      {/* 兼容性信息 - P3 新功能 */}
+      {product.compatibility && product.compatibility.length > 0 && (
+        <div className="bg-purple-50/50 rounded-xl p-4 border border-purple-100/50">
+          <h4 className="flex items-center gap-2 text-sm font-bold text-purple-700 mb-2">
+            <Smartphone className="w-4 h-4" />
+            设备兼容性
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {product.compatibility.map((device, i) => (
+              <Badge key={i} variant="secondary" className="bg-white text-purple-700 border-purple-200">
+                {device}
+              </Badge>
+            ))}
+          </div>
+        </div>
       )}
     </GlassCard>
   );

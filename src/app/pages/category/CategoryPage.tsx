@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useSearchParams, Link } from "@/app/components/router";
 import { PRODUCTS, CATEGORIES, MainCategoryType } from "@/app/data/mockData";
+import { Product } from "@/types";
 import { FilterSidebar } from "@/app/pages/category/components/FilterSidebar";
 import { ProductCard } from "@/app/pages/category/components/ProductCard";
 import { CareDashboard } from "@/app/pages/category/components/CareDashboard";
@@ -58,17 +59,36 @@ const mainCatInfo: Record<string, any> = {
 export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialMain = searchParams.get("main") as MainCategoryType | "ALL" || "ALL";
+  const initialTag = searchParams.get("tag") || "";
   
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [sortBy, setSortBy] = useState("recommended");
   const [activeMainCategory, setActiveMainCategory] = useState<MainCategoryType | "ALL">(initialMain);
   const [activeSubCategory, setActiveSubCategory] = useState("all");
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  
+  // P3 新功能：标签筛选状态
+  const [selectedTags, setSelectedTags] = useState<string[]>(initialTag ? [initialTag] : []);
 
   useEffect(() => {
     const main = searchParams.get("main") as MainCategoryType | "ALL";
+    const tag = searchParams.get("tag");
     if (main) setActiveMainCategory(main);
+    if (tag && !selectedTags.includes(tag)) {
+      setSelectedTags([...selectedTags, tag]);
+    }
   }, [searchParams]);
+
+  const handleTagsChange = (tags: string[]) => {
+    setSelectedTags(tags);
+  };
+
+  const handleReset = () => {
+    setSelectedTags([]);
+    setActiveMainCategory("ALL");
+    setActiveSubCategory("all");
+    setSortBy("recommended");
+  };
   
   const filteredProducts = useMemo(() => {
     let result = [...PRODUCTS];
@@ -83,6 +103,14 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
       result = result.filter(p => p.category === activeSubCategory);
     }
 
+    // P3 新功能：标签筛选（多标签交集）
+    if (selectedTags.length > 0) {
+      result = result.filter(product => {
+        const productTags = product.tags || (product.tag ? [product.tag] : []);
+        return selectedTags.every(tag => productTags.includes(tag));
+      });
+    }
+
     // Sorting
     if (sortBy === "price-asc") {
       result.sort((a, b) => a.price - b.price);
@@ -92,7 +120,7 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
       result = result.filter(p => p.isNew);
     }
     return result;
-  }, [sortBy, activeMainCategory, activeSubCategory]);
+  }, [sortBy, activeMainCategory, activeSubCategory, selectedTags]);
 
   const currentMainInfo = activeMainCategory !== "ALL" ? mainCatInfo[activeMainCategory] : null;
 
@@ -186,7 +214,13 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
           {/* Sidebar - Desktop */}
           <aside className="hidden md:block w-72 shrink-0 sticky top-24">
              <div className="bg-white/70 backdrop-blur-xl rounded-[2.5rem] p-8 border border-white shadow-sm">
-                <FilterSidebar privacyMode={privacyMode} />
+                <FilterSidebar 
+                  privacyMode={privacyMode}
+                  products={PRODUCTS}
+                  selectedTags={selectedTags}
+                  onTagsChange={handleTagsChange}
+                  onReset={handleReset}
+                />
              </div>
           </aside>
 

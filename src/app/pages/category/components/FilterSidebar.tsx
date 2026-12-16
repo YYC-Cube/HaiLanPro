@@ -1,5 +1,6 @@
 import React from "react";
 import { CATEGORIES } from "@/app/data/mockData";
+import { Product } from "@/types";
 import { 
   Accordion, 
   AccordionContent, 
@@ -11,17 +12,35 @@ import { Checkbox } from "@/app/components/ui/checkbox";
 import { Label } from "@/app/components/ui/label";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
-import { Sparkles, Leaf, Activity, Users, Zap, Smartphone, Filter, RefreshCw, Star } from "lucide-react";
+import { Sparkles, Leaf, Activity, Users, Zap, Smartphone, Filter, RefreshCw, Star, Tag as TagIcon } from "lucide-react";
 import { cn } from "@/app/components/design-system/utils";
 import { Link } from "@/app/components/router";
+import { TagFilter } from "@/app/components/filter/TagFilter";
 
 interface FilterSidebarProps {
   className?: string;
   privacyMode: boolean;
+  products?: Product[];
+  selectedTags?: string[];
+  onTagsChange?: (tags: string[]) => void;
+  onReset?: () => void;
 }
 
-export function FilterSidebar({ className, privacyMode }: FilterSidebarProps) {
+export function FilterSidebar({ 
+  className, 
+  privacyMode, 
+  products = [],
+  selectedTags = [],
+  onTagsChange = () => {},
+  onReset
+}: FilterSidebarProps) {
   const [priceRange, setPriceRange] = React.useState([0, 2000]);
+
+  const handleReset = () => {
+    setPriceRange([0, 2000]);
+    onTagsChange([]);
+    onReset?.();
+  };
 
   return (
     <div className={cn("space-y-6 pb-20", className)}>
@@ -30,7 +49,12 @@ export function FilterSidebar({ className, privacyMode }: FilterSidebarProps) {
            <Filter className="w-4 h-4 text-brand-deep-blue" />
            <h3 className="text-lg font-bold text-neutral-900">精细筛选</h3>
         </div>
-        <Button variant="ghost" size="sm" className="text-xs text-neutral-400 hover:text-brand-coral h-auto p-0 flex items-center gap-1">
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="text-xs text-neutral-400 hover:text-brand-coral h-auto p-0 flex items-center gap-1"
+          onClick={handleReset}
+        >
           <RefreshCw className="w-3 h-3" /> 重置
         </Button>
       </div>
@@ -39,19 +63,58 @@ export function FilterSidebar({ className, privacyMode }: FilterSidebarProps) {
       <div className="space-y-3">
          <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest px-1">快速选择</p>
          <div className="flex flex-wrap gap-2">
-            {["24h送达", "新品", "智能控制", "高评分", "医用材质"].map((tag) => (
-               <Badge 
-                 key={tag} 
-                 variant="secondary" 
-                 className="bg-white border border-neutral-100 text-neutral-600 hover:border-brand-deep-blue hover:text-brand-deep-blue cursor-pointer px-3 py-1.5 transition-all active:scale-95"
-               >
-                 {tag}
-               </Badge>
-            ))}
+            {["24h送达", "新品", "智能控制", "高评分", "医用材质"].map((tag) => {
+              const isSelected = selectedTags.includes(tag);
+              return (
+                <Badge 
+                  key={tag} 
+                  variant={isSelected ? "default" : "secondary"}
+                  className={cn(
+                    "cursor-pointer px-3 py-1.5 transition-all active:scale-95",
+                    isSelected
+                      ? "bg-brand-deep-blue text-white border-brand-deep-blue hover:bg-brand-deep-blue/90"
+                      : "bg-white border border-neutral-100 text-neutral-600 hover:border-brand-deep-blue hover:text-brand-deep-blue"
+                  )}
+                  onClick={() => {
+                    if (isSelected) {
+                      onTagsChange(selectedTags.filter(t => t !== tag));
+                    } else {
+                      onTagsChange([...selectedTags, tag]);
+                    }
+                  }}
+                >
+                  {tag}
+                </Badge>
+              );
+            })}
          </div>
       </div>
 
-      <Accordion type="multiple" defaultValue={["category", "price", "rating"]} className="w-full">
+      <Accordion type="multiple" defaultValue={["category", "tags", "price", "rating"]} className="w-full">
+        {/* Tags Filter - P3 新功能 */}
+        <AccordionItem value="tags" className="border-neutral-100">
+          <AccordionTrigger className="text-sm font-bold hover:no-underline py-4">
+            <div className="flex items-center gap-2">
+              <TagIcon className="w-4 h-4 text-brand-deep-blue" />
+              标签筛选
+              {selectedTags.length > 0 && (
+                <Badge variant="secondary" className="bg-brand-deep-blue/10 text-brand-deep-blue border-0 text-xs px-2 py-0">
+                  {selectedTags.length}
+                </Badge>
+              )}
+            </div>
+          </AccordionTrigger>
+          <AccordionContent>
+            <div className="pt-1">
+              <TagFilter
+                products={products}
+                selectedTags={selectedTags}
+                onTagsChange={onTagsChange}
+              />
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+
         {/* Categories */}
         <AccordionItem value="category" className="border-neutral-100">
           <AccordionTrigger className="text-sm font-bold hover:no-underline py-4">

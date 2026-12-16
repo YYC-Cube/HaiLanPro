@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { Product } from "@/app/data/mockData";
+import { Product } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, EyeOff, Share2, Heart, ShieldCheck, Box } from "lucide-react";
+import { Eye, EyeOff, Share2, Heart, ShieldCheck, Box, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
 import Slider from "react-slick";
@@ -44,15 +44,33 @@ interface ProductGalleryProps {
 export function ProductGallery({ product }: ProductGalleryProps) {
   const [isPrivacyMaskOn, setIsPrivacyMaskOn] = useState(true);
   const [isLiked, setIsLiked] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  // 使用 images[] 字段（P2 规范化字段）
+  const displayImages = product.images || [product.image];
 
   const sliderSettings = {
     dots: true,
-    infinite: true,
+    infinite: displayImages.length > 1,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: false,
     autoplay: false,
+    beforeChange: (current: number, next: number) => setCurrentSlide(next),
+  };
+
+  const handlePrevSlide = () => {
+    if (currentSlide > 0) {
+      setCurrentSlide(currentSlide - 1);
+    }
+  };
+
+  const handleNextSlide = () => {
+    if (currentSlide < displayImages.length - 1) {
+      setCurrentSlide(currentSlide + 1);
+    }
   };
 
   return (
@@ -64,10 +82,15 @@ export function ProductGallery({ product }: ProductGalleryProps) {
            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
            <span className="text-xs font-medium">隐私保护</span>
          </Badge>
-         {product.material && (
+         {product.material && product.material.length > 0 && (
            <Badge variant="secondary" className="bg-white/90 backdrop-blur text-[#1A365D] border-slate-200 shadow-sm gap-1.5 px-3 py-1.5">
              <Box className="w-3.5 h-3.5 text-blue-500" />
-             <span className="text-xs font-medium">医疗级</span>
+             <span className="text-xs font-medium">{product.material[0]}</span>
+           </Badge>
+         )}
+         {product.isNew && (
+           <Badge variant="secondary" className="bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0 shadow-sm px-3 py-1.5">
+             <span className="text-xs font-medium">新品</span>
            </Badge>
          )}
       </div>
@@ -93,6 +116,14 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           size="icon"
           variant="secondary"
           className="rounded-full bg-white/90 backdrop-blur hover:bg-white shadow-sm"
+          onClick={() => setIsZoomed(!isZoomed)}
+        >
+          <ZoomIn className="w-4 h-4 text-slate-600" />
+        </Button>
+        <Button
+          size="icon"
+          variant="secondary"
+          className="rounded-full bg-white/90 backdrop-blur hover:bg-white shadow-sm"
         >
           <Share2 className="w-4 h-4 text-slate-600" />
         </Button>
@@ -101,20 +132,74 @@ export function ProductGallery({ product }: ProductGalleryProps) {
       {/* Main Image Area */}
       <div className="relative aspect-[4/3] md:aspect-square bg-slate-50">
         <Slider {...sliderSettings} className="h-full">
-          {product.images.map((img, index) => (
+          {displayImages.map((img, index) => (
             <div key={index} className="relative h-full outline-none">
               <div className="relative w-full h-full flex items-center justify-center bg-slate-50 overflow-hidden">
                 <motion.img 
                   src={img} 
                   alt={`${product.name} 视图 ${index + 1}`}
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover transition-transform duration-300 ${isZoomed ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'}`}
                   animate={{ filter: isPrivacyMaskOn ? "blur(20px)" : "blur(0px)" }}
                   transition={{ duration: 0.4 }}
+                  onClick={() => setIsZoomed(!isZoomed)}
                 />
               </div>
             </div>
           ))}
         </Slider>
+
+        {/* 左右箭头导航（仅在多图片时显示） */}
+        {displayImages.length > 1 && (
+          <>
+            <button
+              onClick={handlePrevSlide}
+              disabled={currentSlide === 0}
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-white/90 backdrop-blur rounded-full p-2 shadow-lg hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            >
+              <ChevronLeft className="w-5 h-5 text-slate-700" />
+            </button>
+            <button
+              onClick={handleNextSlide}
+              disabled={currentSlide === displayImages.length - 1}
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-white/90 backdrop-blur rounded-full p-2 shadow-lg hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            >
+              <ChevronRight className="w-5 h-5 text-slate-700" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* 缩略图导航栏 */}
+      {displayImages.length > 1 && (
+        <div className="p-4 bg-white border-t border-slate-100">
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+            {displayImages.map((img, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`relative flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                  currentSlide === index
+                    ? 'border-[#1A365D] ring-2 ring-[#1A365D]/20'
+                    : 'border-slate-200 hover:border-slate-300'
+                }`}
+              >
+                <img
+                  src={img}
+                  alt={`缩略图 ${index + 1}`}
+                  className="w-full h-full object-cover"
+                />
+                {currentSlide === index && (
+                  <div className="absolute inset-0 bg-[#1A365D]/10" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 图片计数器 */}
+      <div className="absolute bottom-6 right-6 z-20 bg-black/60 backdrop-blur text-white text-xs px-3 py-1.5 rounded-full font-medium">
+        {currentSlide + 1} / {displayImages.length}
       </div>
 
       {/* AR Trigger (Bottom Center of Image) */}
