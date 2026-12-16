@@ -37,8 +37,8 @@ export enum ProductStatus {
 export interface Product {
   id: string;
   name: string;
-  price: string;
-  originalPrice?: string;
+  price: number;
+  originalPrice?: number;
   rating: number;
   reviewCount: number;
   image: string;
@@ -65,11 +65,15 @@ export interface UserPreferences {
 export interface UserProfile {
   id: string;
   username: string;
+  email: string;
   avatarUrl?: string;
   preferences: UserPreferences;
   createdAt: string;
   isMember: boolean;
   memberLevel: 'standard' | 'plus' | 'pro';
+  // 兼容 UserContext 的额外字段
+  tier?: 'Standard' | 'Gold' | 'Platinum';
+  memberSince?: string;
 }
 
 // --- 内容与社区 ---

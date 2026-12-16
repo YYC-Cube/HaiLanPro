@@ -109,7 +109,7 @@ export function TransactionsSection({ transactions }: TransactionsSectionProps) 
                           <p className="text-xs text-slate-500">x{item.quantity}</p>
                         </div>
                       </PrivacyBlur>
-                      <p className="text-sm font-medium text-slate-900">¥{item.price * item.quantity}</p>
+                      <p className="text-sm font-medium text-slate-900">¥{(item.price * item.quantity).toFixed(2)}</p>
                     </div>
                   ))}
                 </div>

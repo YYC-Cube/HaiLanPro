@@ -73,10 +73,10 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
             </PrivacyBlur>
 
             <div className="flex items-baseline gap-2 mb-3">
-              <span className="text-xl font-bold text-pink-600">¥{favorite.product.price}</span>
+              <span className="text-xl font-bold text-pink-600">¥{typeof favorite.product.price === 'number' ? favorite.product.price.toFixed(2) : favorite.product.price}</span>
               {favorite.product.originalPrice && (
                 <span className="text-sm text-slate-400 line-through">
-                  ¥{favorite.product.originalPrice}
+                  ¥{typeof favorite.product.originalPrice === 'number' ? favorite.product.originalPrice.toFixed(2) : favorite.product.originalPrice}
                 </span>
               )}
             </div>

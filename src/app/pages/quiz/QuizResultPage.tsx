@@ -21,7 +21,7 @@ interface QuizResultPageProps {
 interface ProductRecommendation {
   id: number;
   name: string;
-  price: string;
+  price: number;
   image: string;
   matchScore: number;
   matchReasons: string[];
@@ -37,7 +37,7 @@ export function QuizResultPage({ score = 87, answers = [] }: QuizResultPageProps
     {
       id: 1,
       name: '舒适系列 - 经典款',
-      price: '¥299',
+      price: 299,
       image: '',
       matchScore: 95,
       matchReasons: [
@@ -52,7 +52,7 @@ export function QuizResultPage({ score = 87, answers = [] }: QuizResultPageProps
     {
       id: 2,
       name: '智能系列 - 基础版',
-      price: '¥599',
+      price: 599,
       image: '',
       matchScore: 88,
       matchReasons: [
@@ -67,7 +67,7 @@ export function QuizResultPage({ score = 87, answers = [] }: QuizResultPageProps
     {
       id: 3,
       name: '高端系列 - 旗舰款',
-      price: '¥999',
+      price: 999,
       image: '',
       matchScore: 75,
       matchReasons: [
@@ -215,7 +215,7 @@ export function QuizResultPage({ score = 87, answers = [] }: QuizResultPageProps
 
                     {/* 价格和按钮 */}
                     <div className="flex items-center justify-between">
-                      <span className="text-xl font-bold text-[#0056b3]">{product.price}</span>
+                      <span className="text-xl font-bold text-[#0056b3]">¥{product.price}</span>
                       <button className="px-4 py-2 bg-[#0056b3] text-white rounded-lg hover:bg-[#004494] transition-colors text-sm font-medium">
                         查看详情
                       </button>

@@ -1,18 +1,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { UserProfile, PrivacyLevel } from '@/types';
 
 interface UserSettings {
   privacyMode: boolean;
   discreetNotifications: boolean;
   biometricLogin: boolean;
   dataRetentionDays: number;
-}
-
-interface UserProfile {
-  name: string;
-  email: string;
-  avatar?: string;
-  memberSince: string;
-  tier: 'Standard' | 'Gold' | 'Platinum';
 }
 
 interface UserContextType {
@@ -31,10 +24,23 @@ const defaultSettings: UserSettings = {
 };
 
 const defaultProfile: UserProfile = {
-  name: "Alex Chen",
+  id: "user_demo_001",
+  username: "Alex Chen",
   email: "alex.chen@example.com",
-  memberSince: "2023-11-15",
+  avatarUrl: undefined,
+  preferences: {
+    theme: 'system',
+    privacyMode: false,
+    biometricEnabled: false,
+    autoDeleteHistory: true,
+    autoDeleteDays: 30,
+    privacyLevel: PrivacyLevel.STANDARD,
+  },
+  createdAt: "2023-11-15T00:00:00Z",
+  isMember: true,
+  memberLevel: "plus",
   tier: "Gold",
+  memberSince: "2023-11-15",
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);

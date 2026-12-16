@@ -87,12 +87,12 @@ export function GlobalAIAssistant() {
       suggestions.push({
         type: 'product',
         title: '为您推荐',
-        description: '基于您的需求，我们为您精选了几款优质产品',
+        description: '基于您的需求,我们为您精选了几款优质产品',
         action: '查看推荐',
         data: {
           products: [
-            { id: 1, name: '舒适系列', price: '¥299', rating: 4.8 },
-            { id: 2, name: '智能系列', price: '¥599', rating: 4.9 },
+            { id: 1, name: '舒适系列', price: 299, rating: 4.8 },
+            { id: 2, name: '智能系列', price: 599, rating: 4.9 },
           ]
         }
       });

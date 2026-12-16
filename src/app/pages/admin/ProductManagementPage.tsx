@@ -22,7 +22,8 @@ import {
   Box
 } from 'lucide-react';
 
-interface Product {
+// 管理后台专用商品类型（包含库存、分销等运营字段）
+interface AdminProduct {
   id: string;
   name: string;
   sku: string;
@@ -55,7 +56,7 @@ export function ProductManagementPage() {
     { id: 'condom', label: '安全套' }
   ];
 
-  const products: Product[] = [
+  const products: AdminProduct[] = [
     {
       id: '1',
       name: '智能震动棒 Pro',

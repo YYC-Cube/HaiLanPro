@@ -92,7 +92,7 @@ export function SmartSuggestionCard({ suggestion }: SmartSuggestionCardProps) {
                 <div className="flex-1">
                   <div className="font-medium text-sm text-text-primary">{product.name}</div>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[#0056b3] font-semibold">{product.price}</span>
+                    <span className="text-[#0056b3] font-semibold">¥{typeof product.price === 'number' ? product.price.toFixed(2) : product.price}</span>
                     <div className="flex items-center gap-1">
                       <Star className="w-3 h-3 text-warning fill-warning" />
                       <span className="text-xs text-text-tertiary">{product.rating}</span>

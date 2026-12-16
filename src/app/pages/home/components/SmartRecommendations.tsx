@@ -10,7 +10,7 @@ import { ProductCategory } from "@/types";
 interface ProductItem {
   id: string;
   name: string;
-  price: string;
+  price: number;
   rating: number;
   image: string;
   tag: string;
@@ -31,7 +31,7 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
     {
       id: "1",
       name: "静谧脉动按摩器",
-      price: "¥899.00",
+      price: 899.00,
       rating: 4.9,
       image: "https://images.unsplash.com/photo-1544384050-f80fac6e525a?q=80&w=1080&auto=format&fit=crop",
       tag: "热销",
@@ -39,7 +39,7 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
     {
       id: "2",
       name: "丝绒触感润滑液",
-      price: "¥168.00",
+      price: 168.00,
       rating: 4.8,
       image: "https://images.unsplash.com/photo-1765329843292-39b5129fce61?q=80&w=1080&auto=format&fit=crop",
       tag: "新品",
@@ -47,7 +47,7 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
     {
       id: "3",
       name: "精粹焕能香薰",
-      price: "¥256.00",
+      price: 256.00,
       rating: 4.7,
       image: "https://images.unsplash.com/photo-1760113559708-84e7a148ec68?q=80&w=1080&auto=format&fit=crop",
       tag: "健康",
@@ -55,7 +55,7 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
     {
         id: "4",
         name: "和谐之环智能戒",
-        price: "¥1,259.00",
+        price: 1259.00,
         rating: 5.0,
         image: "https://images.unsplash.com/photo-1747224317356-6dd1a4a078fd?q=80&w=1080&auto=format&fit=crop",
         tag: "智能",
@@ -64,7 +64,7 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
     {
         id: "5",
         name: "灵动曲线体验版",
-        price: "¥599.00",
+        price: 599.00,
         rating: 4.6,
         image: "https://images.unsplash.com/photo-1563172105-04353d5a4993?q=80&w=1080&auto=format&fit=crop",
         tag: "推荐",
@@ -72,7 +72,7 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
     {
         id: "6",
         name: "晨曦之露护理套装",
-        price: "¥328.00",
+        price: 328.00,
         rating: 4.9,
         image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1080&auto=format&fit=crop",
         tag: "超值",
@@ -191,7 +191,7 @@ function ProductCard({ product, privacyMode }: { product: ProductItem, privacyMo
                     </div>
                 </div>
                 <div className="flex justify-between items-center">
-                    <p className="text-brand-deep-blue font-bold">{product.price}</p>
+                    <p className="text-brand-deep-blue font-bold">¥{product.price.toFixed(2)}</p>
                     <div className="text-xs text-neutral-400 flex items-center gap-1">
                         <Info className="w-3 h-3" />
                         隐私包装
