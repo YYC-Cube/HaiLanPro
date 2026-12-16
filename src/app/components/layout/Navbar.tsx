@@ -19,7 +19,7 @@ import {
   Smartphone
 } from "lucide-react";
 import { cn } from "@/app/components/design-system/utils";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router";
 import { Link } from "@/app/components/router";
 import { useCart } from "@/app/context/CartContext";
 import { BrandLogo } from "@/app/components/BrandLogo";

@@ -22,7 +22,7 @@ import { BottomNav } from "@/app/components/layout/BottomNav";
 import { GlassCard } from "@/app/components/design-system/GlassCard";
 import { Button } from "@/app/components/ui/button";
 import { cn } from "@/app/components/design-system/utils";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { HealthRecordService, HealthRecord } from "@/lib/healthRecord";
 import { WebAuthnService } from "@/lib/webauthn";
 import { Navbar } from "@/app/components/layout/Navbar";

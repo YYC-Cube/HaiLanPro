@@ -23,7 +23,7 @@ import { BottomNav } from "@/app/components/layout/BottomNav";
 import { Button } from "@/app/components/ui/button";
 import { GlassCard } from "@/app/components/design-system/GlassCard";
 import { cn } from "@/app/components/design-system/utils";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { EdgeInferencePanel } from "@/app/components/ai/EdgeInferencePanel";
 
 const MOCK_DEVICES = [

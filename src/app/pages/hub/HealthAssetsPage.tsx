@@ -17,7 +17,7 @@ import {
   Download,
   EyeOff
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Navbar } from "@/app/components/layout/Navbar";
 import { BottomNav } from "@/app/components/layout/BottomNav";
 import { GlassCard } from "@/app/components/design-system/GlassCard";

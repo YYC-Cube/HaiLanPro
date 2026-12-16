@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, X, MessageSquare, ArrowRight, Brain, Cpu, Bot, ShieldCheck, Database } from "lucide-react";
 import { cn } from "@/app/components/design-system/utils";
 import { MainCategoryType } from "@/app/data/mockData";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 interface AIShoppingScriptProps {
   category: MainCategoryType | "ALL";

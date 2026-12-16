@@ -14,14 +14,13 @@ export default defineConfig({
     },
     // Force single instance of critical packages
     // Removing 'motion' to avoid conflict with 'framer-motion' v11
-    dedupe: ['react', 'react-dom', 'react-router', 'three', '@react-three/fiber', '@react-three/drei', 'framer-motion', 'scheduler'],
+    dedupe: ['react', 'react-dom', 'three', '@react-three/fiber', '@react-three/drei', 'framer-motion', 'scheduler'],
   },
   optimizeDeps: {
     // Pre-bundle these dependencies to avoid multiple instances
     include: [
       'react', 
       'react-dom', 
-      'react-router',
       'three', 
       '@react-three/fiber', 
       '@react-three/drei',
