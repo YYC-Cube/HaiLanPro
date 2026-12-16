@@ -27,9 +27,9 @@ import { HealthRecordService, HealthRecord } from "@/lib/healthRecord";
 import { WebAuthnService } from "@/lib/webauthn";
 import { Navbar } from "@/app/components/layout/Navbar";
 import { toast } from "sonner";
-import { AddRecordDialog } from "./components/AddRecordDialog";
-import { RecordDetailDialog } from "./components/RecordDetailDialog";
-import { ZKProofDialog } from "./components/ZKProofDialog";
+import { AddRecordDialog } from "@/app/pages/hub/components/AddRecordDialog";
+import { RecordDetailDialog } from "@/app/pages/hub/components/RecordDetailDialog";
+import { ZKProofDialog } from "@/app/pages/hub/components/ZKProofDialog";
 
 const INITIAL_RECORDS: HealthRecord[] = [
   { id: "rec-01", title: "年度深度体检报告", date: "2026-01-15", type: "Clinical Note", securityLevel: "Maximum", isEncrypted: true },
