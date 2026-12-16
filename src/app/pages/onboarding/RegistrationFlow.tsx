@@ -3,7 +3,7 @@ import { Check, ArrowLeft, Mail, Lock, User, Phone, Globe } from "lucide-react";
 import { Button } from "@/app/components/design-system/Button";
 import { FloatingInput } from "@/app/components/design-system/FloatingInput";
 import { BrandLogo } from "@/app/components/BrandLogo";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface RegistrationFlowProps {
   onComplete: () => void;

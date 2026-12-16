@@ -4,7 +4,7 @@ import { PRODUCTS } from "@/app/data/mockData";
 import { ProductGallery } from "./components/ProductGallery";
 import { ProductInfo } from "./components/ProductInfo";
 import { PurchasePanel } from "./components/PurchasePanel";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { ChevronRight, Home, ShoppingBag, Sparkles } from "lucide-react";
 import { SpecsSection } from "./components/SpecsSection";
 import { ReviewsSection } from "./components/ReviewsSection";

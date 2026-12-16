@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Shield, Lock, Eye, Server, Globe } from "lucide-react";
 import { Button } from "@/app/components/design-system/Button";
 import { BrandLogo } from "@/app/components/BrandLogo";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 
 interface WelcomePageProps {
   onStart: () => void;
