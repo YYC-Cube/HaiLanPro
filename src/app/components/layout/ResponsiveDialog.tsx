@@ -14,7 +14,7 @@ import {
   DrawerTitle, 
   DrawerTrigger 
 } from "@/app/components/ui/drawer";
-import { cn } from "@/lib/utils";
+import { cn } from "@/app/components/design-system/utils";
 
 interface ResponsiveDialogProps {
   children: React.ReactNode;
