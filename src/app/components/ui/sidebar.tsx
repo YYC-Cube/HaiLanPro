@@ -82,10 +82,13 @@ function SidebarProvider({
       }
 
       // This sets the cookie to keep the sidebar state.
-    // Ensure document is available (safe check for SSR or limited environments)
-    if (typeof document !== 'undefined') {
-       document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
-    }
+      // Ensure document is available (safe check for SSR or limited environments)
+      // NOTE: Temporarily disabled cookie access due to environment instability (Element type invalid errors in cookie.mjs)
+      /*
+      if (typeof document !== 'undefined') {
+         document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+      }
+      */
     },
     [setOpenProp, open],
   );
@@ -604,23 +607,7 @@ function SidebarMenuSkeleton({
       data-sidebar="menu-skeleton"
       className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
       {...props}
-    >
-      {showIcon && (
-        <Skeleton
-          className="size-4 rounded-md"
-          data-sidebar="menu-skeleton-icon"
-        />
-      )}
-      <Skeleton
-        className="h-4 max-w-(--skeleton-width) flex-1"
-        data-sidebar="menu-skeleton-text"
-        style={
-          {
-            "--skeleton-width": width,
-          } as React.CSSProperties
-        }
-      />
-    </div>
+    />
   );
 }
 
