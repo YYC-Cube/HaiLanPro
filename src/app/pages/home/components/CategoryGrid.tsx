@@ -102,23 +102,23 @@ export function CategoryGrid() {
       >
         <div className="flex flex-col items-center text-center p-4">
           <ShieldCheck className="w-8 h-8 text-blue-400 mb-3" />
-          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest">私密保障</h4>
-          <p className="text-[10px] text-white/40">银行级加密与伪装技术</p>
+          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest text-white">私密保障</h4>
+          <p className="text-[10px] text-white/80">银行级加密与伪装技术</p>
         </div>
         <div className="flex flex-col items-center text-center p-4">
           <Sparkles className="w-8 h-8 text-amber-400 mb-3" />
-          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest">智感交互</h4>
-          <p className="text-[10px] text-white/40">实时生物反馈调节</p>
+          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest text-white">智感交互</h4>
+          <p className="text-[10px] text-white/80">实时生物反馈调节</p>
         </div>
         <div className="flex flex-col items-center text-center p-4">
           <Zap className="w-8 h-8 text-rose-400 mb-3" />
-          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest">极速达</h4>
-          <p className="text-[10px] text-white/40">全球仓储隐私物流</p>
+          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest text-white">极速达</h4>
+          <p className="text-[10px] text-white/80">全球仓储隐私物流</p>
         </div>
         <div className="flex flex-col items-center text-center p-4">
           <Brain className="w-8 h-8 text-emerald-400 mb-3" />
-          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest">AI 顾问</h4>
-          <p className="text-[10px] text-white/40">24/7 私人健康管家</p>
+          <h4 className="text-sm font-bold mb-1 uppercase tracking-widest text-white">AI 顾问</h4>
+          <p className="text-[10px] text-white/80">24/7 私人健康管家</p>
         </div>
       </motion.div>
     </section>
