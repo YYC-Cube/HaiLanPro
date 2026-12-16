@@ -22,6 +22,7 @@ import { cn } from "@/app/components/design-system/utils";
 import { useNavigate, useLocation } from "react-router";
 import { Link } from "@/app/components/router";
 import { useCart } from "@/app/context/CartContext";
+import { BrandLogo } from "@/app/components/BrandLogo";
 import { SmartBreadcrumbs } from "./SmartBreadcrumbs";
 
 interface NavbarProps {
@@ -95,14 +96,7 @@ export function Navbar({ privacyMode = false, onPrivacyToggle }: NavbarProps) {
               </Button>
               
               <Link to="/" className="flex items-center gap-2 transition-transform hover:scale-105 active:scale-95">
-                <span className={cn(
-                  "text-2xl",
-                  privacyMode && "filter drop-shadow-[0_0_8px_rgba(255,215,0,0.5)]"
-                )}>🔍</span>
-                <span className={cn(
-                  "font-black text-xl tracking-tight",
-                  privacyMode ? "text-white" : "text-brand-hailan-blue"
-                )}>海蓝之谜</span>
+                <BrandLogo variant="full" size="sm" invert={privacyMode} />
               </Link>
 
               <nav className="hidden md:flex items-center gap-2">
@@ -254,10 +248,7 @@ export function Navbar({ privacyMode = false, onPrivacyToggle }: NavbarProps) {
               style={{ animationDuration: '0.3s' }}
             >
               <div className="p-8 flex items-center justify-between border-b border-neutral-50">
-                 <div className="flex items-center gap-2">
-                   <span className="text-2xl">🔍</span>
-                   <span className="font-black text-xl tracking-tight text-brand-hailan-blue">海蓝之谜</span>
-                 </div>
+                 <BrandLogo variant="full" size="sm" />
                  <Button variant="ghost" size="icon" className="rounded-xl bg-neutral-50" onClick={() => setIsMobileMenuOpen(false)}>
                     <X className="w-5 h-5" />
                  </Button>
