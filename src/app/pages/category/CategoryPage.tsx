@@ -24,7 +24,7 @@ import {
 
 import { LayoutGrid, List, SlidersHorizontal, Search, Sparkles, ChevronRight, HeartPulse, Rocket, Brain, Filter, Info, ShieldCheck } from "lucide-react";
 import { cn } from "@/app/components/design-system/utils";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
 interface CategoryPageProps {
   privacyMode: boolean;

@@ -1,7 +1,6 @@
 import React from "react";
-import { HeartPulse, Rocket, Zap, ArrowRight, ShieldCheck, Sparkles, Brain } from "lucide-react";
-import { motion } from "framer-motion";
 import { Link } from "@/app/components/router";
+import { motion } from "motion/react";
 import { MainCategoryType } from "@/app/data/mockData";
 
 const mainCategories = [

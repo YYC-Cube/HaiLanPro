@@ -3,7 +3,7 @@ import { useLocation } from "react-router";
 import { Link } from "@/app/components/router";
 import { Home, Grid, Box, Users, User, Hexagon } from "lucide-react";
 import { cn } from "@/app/components/design-system/utils";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 export function BottomNav() {
   const location = useLocation();

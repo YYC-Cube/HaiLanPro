@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Search } from "lucide-react";
-import { motion } from "framer-motion";
 import { MainLayout } from "@/app/components/layout/MainLayout";
 import { GlobalSearchOverlay } from "@/app/components/ai/GlobalSearchOverlay";
 import { HeroSection } from "@/app/pages/home/components/HeroSection";

@@ -1,12 +1,12 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Link } from "@/app/components/router";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 import { Button } from "@/app/components/design-system/Button";
 import { ArrowRight, Sparkles, HeartPulse, Rocket, Brain, Smartphone } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cn } from "@/app/components/design-system/utils";
 
 // Import new carousel images
