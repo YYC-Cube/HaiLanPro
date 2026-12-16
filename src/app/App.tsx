@@ -106,7 +106,7 @@ function AppContent() {
                         onPrivacyToggle={setIsBlur}
                     />
                 } />
-                <Route path="/category/:id" element={<CategoryPage />} />
+                <Route path="/category" element={<CategoryPage privacyMode={isBlur} onPrivacyToggle={setIsBlur} />} />
                 <Route path="/product/:id" element={<ProductDetailPage />} />
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
