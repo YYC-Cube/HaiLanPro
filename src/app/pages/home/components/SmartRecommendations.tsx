@@ -5,17 +5,7 @@ import { Badge } from "@/app/components/design-system/Badge";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import { cn } from "@/app/components/design-system/utils";
 import { Link } from "@/app/components/router";
-import { ProductCategory } from "@/types";
-
-interface ProductItem {
-  id: string;
-  name: string;
-  price: number;
-  rating: number;
-  image: string;
-  tag: string;
-  isPrivate?: boolean;
-}
+import { Product } from "@/types";
 
 interface SmartRecommendationsProps {
   privacyMode?: boolean;
@@ -27,55 +17,90 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
   const [loading, setLoading] = React.useState(false);
   const [visibleCount, setVisibleCount] = React.useState(4);
 
-  const products: ProductItem[] = [
+  const products: Product[] = [
     {
       id: "1",
       name: "静谧脉动按摩器",
       price: 899.00,
       rating: 4.9,
+      reviewCount: 120,
       image: "https://images.unsplash.com/photo-1544384050-f80fac6e525a?q=80&w=1080&auto=format&fit=crop",
+      images: ["https://images.unsplash.com/photo-1544384050-f80fac6e525a?q=80&w=1080&auto=format&fit=crop"],
       tag: "热销",
+      tags: ["热销"],
+      category: "CARE" as any,
+      isPrivate: false,
+      stockStatus: "in_stock",
     },
     {
       id: "2",
       name: "丝绒触感润滑液",
       price: 168.00,
       rating: 4.8,
+      reviewCount: 89,
       image: "https://images.unsplash.com/photo-1765329843292-39b5129fce61?q=80&w=1080&auto=format&fit=crop",
+      images: ["https://images.unsplash.com/photo-1765329843292-39b5129fce61?q=80&w=1080&auto=format&fit=crop"],
       tag: "新品",
+      tags: ["新品"],
+      category: "CARE" as any,
+      isPrivate: false,
+      stockStatus: "in_stock",
     },
     {
       id: "3",
       name: "精粹焕能香薰",
       price: 256.00,
       rating: 4.7,
+      reviewCount: 67,
       image: "https://images.unsplash.com/photo-1760113559708-84e7a148ec68?q=80&w=1080&auto=format&fit=crop",
+      images: ["https://images.unsplash.com/photo-1760113559708-84e7a148ec68?q=80&w=1080&auto=format&fit=crop"],
       tag: "健康",
+      tags: ["健康"],
+      category: "CARE" as any,
+      isPrivate: false,
+      stockStatus: "in_stock",
     },
     {
         id: "4",
         name: "和谐之环智能戒",
         price: 1259.00,
         rating: 5.0,
+        reviewCount: 43,
         image: "https://images.unsplash.com/photo-1747224317356-6dd1a4a078fd?q=80&w=1080&auto=format&fit=crop",
+        images: ["https://images.unsplash.com/photo-1747224317356-6dd1a4a078fd?q=80&w=1080&auto=format&fit=crop"],
         tag: "智能",
+        tags: ["智能"],
+        category: "SMART" as any,
         isPrivate: true,
+        stockStatus: "in_stock",
     },
     {
         id: "5",
         name: "灵动曲线体验版",
         price: 599.00,
         rating: 4.6,
+        reviewCount: 156,
         image: "https://images.unsplash.com/photo-1563172105-04353d5a4993?q=80&w=1080&auto=format&fit=crop",
+        images: ["https://images.unsplash.com/photo-1563172105-04353d5a4993?q=80&w=1080&auto=format&fit=crop"],
         tag: "推荐",
+        tags: ["推荐"],
+        category: "PLAY" as any,
+        isPrivate: false,
+        stockStatus: "in_stock",
     },
     {
         id: "6",
         name: "晨曦之露护理套装",
         price: 328.00,
         rating: 4.9,
+        reviewCount: 234,
         image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1080&auto=format&fit=crop",
+        images: ["https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1080&auto=format&fit=crop"],
         tag: "超值",
+        tags: ["超值"],
+        category: "CARE" as any,
+        isPrivate: false,
+        stockStatus: "in_stock",
     }
   ];
 
@@ -132,10 +157,14 @@ export function SmartRecommendations({ privacyMode = false, className, compact =
   );
 }
 
-function ProductCard({ product, privacyMode }: { product: ProductItem, privacyMode: boolean }) {
+function ProductCard({ product, privacyMode }: { product: Product, privacyMode: boolean }) {
     const [isHovered, setIsHovered] = React.useState(false);
     
     const shouldBlur = !isHovered && (privacyMode || product.isPrivate);
+    
+    // P2 阶段：优先使用核心字段，向后兼容
+    const displayImage = product.images?.[0] || product.image;
+    const displayTag = product.tags?.[0] || product.tag;
 
     return (
         <div 
@@ -145,7 +174,7 @@ function ProductCard({ product, privacyMode }: { product: ProductItem, privacyMo
         >
             <Link to={`/product/${product.id}`} className="block relative aspect-square overflow-hidden bg-neutral-100">
                 <ImageWithFallback 
-                    src={product.image} 
+                    src={displayImage} 
                     alt={product.name}
                     className={cn(
                         "w-full h-full object-cover transition-transform duration-700",
@@ -162,7 +191,7 @@ function ProductCard({ product, privacyMode }: { product: ProductItem, privacyMo
 
                 <div className="absolute top-3 left-3">
                     <Badge variant="secondary" className="bg-white/90 backdrop-blur text-neutral-900 shadow-sm">
-                        {product.tag}
+                        {displayTag}
                     </Badge>
                 </div>
 

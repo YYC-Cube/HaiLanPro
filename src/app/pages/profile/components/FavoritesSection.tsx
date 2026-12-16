@@ -41,7 +41,7 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
           <div className="relative aspect-square overflow-hidden bg-slate-100">
             <PrivacyBlur>
               <img
-                src={favorite.product.image}
+                src={favorite.product.images?.[0] || favorite.product.image}
                 alt={favorite.product.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
@@ -55,10 +55,10 @@ export function FavoritesSection({ favorites, onRemove }: FavoritesSectionProps)
               <X className="w-4 h-4" />
             </button>
 
-            {/* Badge */}
-            {favorite.product.badge && (
+            {/* Badge - P2 阶段：优先使用 tags[] */}
+            {(favorite.product.tags?.[0] || favorite.product.badge) && (
               <div className="absolute top-2 left-2 px-3 py-1 bg-pink-500 text-white text-xs font-medium rounded-full">
-                {favorite.product.badge}
+                {favorite.product.tags?.[0] || favorite.product.badge}
               </div>
             )}
           </div>

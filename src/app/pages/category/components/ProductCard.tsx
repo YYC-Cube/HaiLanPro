@@ -19,6 +19,10 @@ export function ProductCard({ product, privacyMode, viewMode = "grid" }: Product
   // If privacy mode is off, it's always revealed.
   // If privacy mode is on, it's revealed only if user explicitly revealed it.
   const isBlurred = privacyMode && !isRevealed;
+  
+  // P2 阶段：优先使用核心字段，向后兼容
+  const displayImage = product.images?.[0] || product.image;
+  const displayTag = product.tags?.[0] || product.tag;
 
   const categoryName = CATEGORIES.find(c => c.id === product.category)?.name || "其他分类";
 
@@ -42,7 +46,7 @@ export function ProductCard({ product, privacyMode, viewMode = "grid" }: Product
       )}>
         <Link to={`/product/${product.id}`} className="block w-full h-full">
            <img
-             src={product.images[0]}
+             src={displayImage}
              alt={product.name}
              className={cn(
                "w-full h-full object-cover transition-all duration-1000",

@@ -15,6 +15,17 @@ try {
   // Silently ignore
 }
 
+// Register P2 阶段总结（开发环境，延迟显示）
+try {
+  setTimeout(() => {
+    import('./app/__tests__/hailan-p2-summary').catch(() => {
+      // P2 summary is optional; ignore if not available
+    });
+  }, 5000);
+} catch {
+  // Silently ignore
+}
+
 // Global error capture - silently handle Figma iframe communication errors
 window.onerror = function(message, source, lineno, colno, error) {
   // Suppress Figma iframe message port errors (IframeMessageAbortError)
