@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./utils";
 import { Loader2, EyeOff } from "lucide-react";
@@ -39,7 +38,9 @@ const buttonVariants = cva(
 );
 
 // Add motion props support
-type MotionButtonProps = HTMLMotionProps<"button"> & VariantProps<typeof buttonVariants> & {
+type MotionButtonProps = Omit<HTMLMotionProps<"button">, 'type'> & {
+  type?: 'button' | 'submit' | 'reset';
+} & VariantProps<typeof buttonVariants> & {
   isLoading?: boolean;
 };
 
