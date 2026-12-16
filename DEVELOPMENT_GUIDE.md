@@ -56,15 +56,15 @@
 - **全局噪点纹理**: `https://grainy-gradients.vercel.app/noise.svg` (用于提升毛玻璃质感)
 
 #### C. 产品展示 (Unsplash - 推荐)
-- **按摩类产品**: `https://images.unsplash.com/photo-1544384050-f80fac6e525a`
-- **护理类产品**: `https://images.unsplash.com/photo-1765329843292-39b5129fce61`
-- **香薰类产品**: `https://images.unsplash.com/photo-1760113559708-84e7a148ec68`
-- **智能穿戴**: `https://images.unsplash.com/photo-1747224317356-6dd1a4a078fd`
+- **按摩类产品**: `https://images.unsplash.com/photo-1760336472685-4c3f0dd8d204`
+- **护理类产品**: `https://images.unsplash.com/photo-1610109790326-9a21dfe969b7`
+- **香薰类产品**: `https://images.unsplash.com/photo-1610109790326-9a21dfe969b7`
+- **智能穿戴**: `https://images.unsplash.com/photo-1758577515333-e71b713059f1`
 
 #### D. 运营与内容 (Unsplash - 推荐)
-- **健康生活**: `https://images.unsplash.com/photo-1544367563-12123d8965cd`
-- **社区故事**: `https://images.unsplash.com/photo-1516307362420-332053641f6e`
-- **专家文章**: `https://images.unsplash.com/photo-1518310383802-640c2de311b2`
+- **健康生活**: `https://images.unsplash.com/photo-1725457825240-b13c42841566`
+- **社区故事**: `https://images.unsplash.com/photo-1768387107338-cffab37ea808`
+- **专家文章**: `https://images.unsplash.com/photo-1737505191929-7cd64f65d2d6`
 
 #### E. 资源尺寸与比例规范 (Dimensions & Ratios)
 为保证 PWA 性能与各端显示一致性，请遵循以下规范：
