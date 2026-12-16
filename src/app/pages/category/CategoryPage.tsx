@@ -161,7 +161,7 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
                key={id}
                label={info.label}
                active={activeMainCategory === id}
-               onClick={() => { setActiveMainCategory(id as any); setActiveSubCategory("all"); }}
+               onClick={() => { setActiveMainCategory(id as MainCategoryType); setActiveSubCategory("all"); }}
                icon={info.icon}
                activeColor={info.color}
              />

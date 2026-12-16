@@ -34,10 +34,10 @@ export function UserProfilePage({ privacyMode, onPrivacyToggle }: UserProfilePag
   const { user } = useUser();
 
   const tabs = [
-    { id: 'profile', label: '个人资料', icon: User },
-    { id: 'favorites', label: '我的收藏', icon: Heart, count: favorites.length },
-    { id: 'orders', label: '订单历史', icon: Package, count: MOCK_TRANSACTIONS.length },
-    { id: 'settings', label: '账户设置', icon: Settings },
+    { id: 'profile' as const, label: '个人资料', icon: User },
+    { id: 'favorites' as const, label: '我的收藏', icon: Heart, count: favorites.length },
+    { id: 'orders' as const, label: '订单历史', icon: Package, count: MOCK_TRANSACTIONS.length },
+    { id: 'settings' as const, label: '账户设置', icon: Settings },
   ];
 
   const handleRemoveFavorite = (id: string) => {
@@ -116,7 +116,7 @@ export function UserProfilePage({ privacyMode, onPrivacyToggle }: UserProfilePag
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={cn(
                   "flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all relative flex-1 justify-center",
                   activeTab === tab.id 

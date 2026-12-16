@@ -238,17 +238,17 @@ export function SupplyChainPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-border">
           <div className="flex border-b border-border">
             {[
-              { id: 'purchase', label: '采购管理', icon: ShoppingCart },
-              { id: 'inventory', label: '库存管理', icon: Package },
-              { id: 'suppliers', label: '供应商管理', icon: Building2 },
-              { id: 'logistics', label: '物流协同', icon: Truck },
-              { id: 'trace', label: '溯源管理', icon: QrCode }
+              { id: 'purchase' as const, label: '采购管理', icon: ShoppingCart },
+              { id: 'inventory' as const, label: '库存管理', icon: Package },
+              { id: 'suppliers' as const, label: '供应商管理', icon: Building2 },
+              { id: 'logistics' as const, label: '物流协同', icon: Truck },
+              { id: 'trace' as const, label: '溯源管理', icon: QrCode }
             ].map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-6 py-4 font-medium transition-colors relative ${
                     activeTab === tab.id
                       ? 'text-[#0056b3] bg-blue-50'

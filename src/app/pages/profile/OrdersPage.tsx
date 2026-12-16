@@ -112,10 +112,10 @@ export function OrdersPage() {
   };
 
   const filters = [
-    { id: 'all', label: '全部订单' },
-    { id: 'processing', label: '进行中' },
-    { id: 'shipped', label: '已发货' },
-    { id: 'delivered', label: '已完成' }
+    { id: 'all' as const, label: '全部订单' },
+    { id: 'processing' as const, label: '进行中' },
+    { id: 'shipped' as const, label: '已发货' },
+    { id: 'delivered' as const, label: '已完成' }
   ];
 
   const filteredOrders = filter === 'all' 
@@ -166,7 +166,7 @@ export function OrdersPage() {
           {filters.map((f) => (
             <button
               key={f.id}
-              onClick={() => setFilter(f.id as any)}
+              onClick={() => setFilter(f.id)}
               className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
                 filter === f.id
                   ? 'bg-[#0056b3] text-white shadow-md'

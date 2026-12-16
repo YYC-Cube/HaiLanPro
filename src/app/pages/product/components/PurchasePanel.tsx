@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Product } from "@/app/data/mockData";
 import { Button } from "@/app/components/design-system/Button"; // Use new Button
 import { Label } from "@/app/components/ui/label";
-import { Truck, Shield, ShoppingBag, Plus, Info, Check, Package } from "lucide-react";
+import { Truck, Shield, ShoppingBag, Plus, Info, Check, Package, Gift } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -114,13 +114,14 @@ export function PurchasePanel({ product }: PurchasePanelProps) {
           
           <div className="space-y-2">
             {[
-              { id: 'standard', label: 'Standard', desc: 'Generic box, no branding', icon: Package },
-              { id: 'stealth', label: 'Stealth Mode', desc: 'Disguised as office supplies', icon: Shield }
+              { id: 'standard' as const, label: 'Standard', desc: 'Neutral, no branding', icon: Package },
+              { id: 'premium' as const, label: 'Premium', desc: 'Luxury unboxing experience', icon: Gift },
+              { id: 'stealth' as const, label: 'Stealth Mode', desc: 'Disguised as office supplies', icon: Shield }
             ].map((pkg) => (
                <InteractiveListItem
                   key={pkg.id}
                   active={packagingLevel === pkg.id}
-                  onClick={() => setPackagingLevel(pkg.id as any)}
+                  onClick={() => setPackagingLevel(pkg.id)}
                   className="p-3 rounded-xl border border-transparent"
                >
                   <div className={cn(
