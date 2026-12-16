@@ -38,7 +38,7 @@ export function ResponsiveDialog({
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
+        {trigger && <DialogTrigger>{trigger}</DialogTrigger>}
         <DialogContent className={cn("sm:max-w-[600px] rounded-[2rem] p-0 border-none bg-white", className)}>
           {title && (
             <DialogHeader className="px-8 pt-8">
@@ -55,7 +55,7 @@ export function ResponsiveDialog({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
+      {trigger && <DrawerTrigger>{trigger}</DrawerTrigger>}
       <DrawerContent className={cn("rounded-t-[3rem] p-0 border-none bg-white", className)}>
         {title && (
           <DrawerHeader className="px-8 pt-8">
