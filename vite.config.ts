@@ -53,7 +53,7 @@ export default defineConfig({
     // 代码分割优化
     rollupOptions: {
       output: {
-        // 智能分包策略
+        // 智能分包策略 - 使用更安全的方式
         manualChunks: (id) => {
           // 第三方库分组
           if (id.includes('node_modules')) {
@@ -72,6 +72,8 @@ export default defineConfig({
             // 其他第三方库
             return 'vendor-libs';
           }
+          // 不对应用代码进行手动分包，让 Vite 自动处理
+          return undefined;
         },
         // 文件命名策略
         chunkFileNames: 'assets/js/[name]-[hash].js',

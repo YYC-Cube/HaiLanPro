@@ -32,7 +32,35 @@ const lazyNamed = <T extends Record<string, any>>(
   name: keyof T
 ) =>
   React.lazy(() =>
-    factory().then((m) => ({ default: m[name] as React.ComponentType<any> }))
+    factory()
+      .then((m) => {
+        // 验证导出是否存在
+        if (!m[name]) {
+          console.error(`Export "${String(name)}" not found in module`, m);
+          throw new Error(`Export "${String(name)}" not found`);
+        }
+        return { default: m[name] as React.ComponentType<any> };
+      })
+      .catch((error) => {
+        console.error("Failed to load module:", error);
+        // 返回一个错误组件而不是让整个应用崩溃
+        return {
+          default: (() => (
+            <div className="min-h-screen flex items-center justify-center p-4">
+              <div className="text-center">
+                <h2 className="text-xl font-bold text-red-600 mb-2">模块加载失败</h2>
+                <p className="text-gray-600 mb-4">{error.message}</p>
+                <button
+                  onClick={() => window.location.reload()}
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                >
+                  刷新页面
+                </button>
+              </div>
+            </div>
+          )) as React.ComponentType<any>,
+        };
+      })
   );
 
 // Onboarding
