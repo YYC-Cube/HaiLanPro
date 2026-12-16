@@ -9,12 +9,61 @@ export interface ServiceWorkerConfig {
   onError?: (error: Error) => void;
 }
 
+// ─── Environment detection ──────────────────────────────────────────────────
+
+/**
+ * Detects hosting environments that do NOT support Service Workers
+ * (e.g. Figma Sites / iframe previews, StackBlitz, CodeSandbox).
+ * On these platforms `/sw.js` is not served as JavaScript, causing
+ * "unsupported MIME type ('text/html')" SecurityErrors.
+ */
+function isServiceWorkerSupported(): boolean {
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
+    return false;
+  }
+
+  const hostname = window.location.hostname;
+
+  // Figma Sites preview / production domains
+  if (
+    hostname.includes('figma.site') ||
+    hostname.includes('figmaiframepreview') ||
+    hostname.includes('figma.dev')
+  ) {
+    return false;
+  }
+
+  // Other sandboxed / embedded environments
+  if (
+    hostname.includes('stackblitz') ||
+    hostname.includes('codesandbox') ||
+    hostname.includes('webcontainer')
+  ) {
+    return false;
+  }
+
+  // Cross-origin iframes often block SW registration
+  try {
+    if (window.self !== window.top) {
+      // Running inside an iframe — SW usually not supported
+      return false;
+    }
+  } catch {
+    // Cross-origin iframe — definitely skip
+    return false;
+  }
+
+  return true;
+}
+
+// ─── Registration ───────────────────────────────────────────────────────────
+
 /**
  * 注册Service Worker
  */
 export async function registerServiceWorker(config?: ServiceWorkerConfig) {
-  // 基础环境检查
-  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
+  if (!isServiceWorkerSupported()) {
+    console.info('[SW] Service Worker registration skipped (unsupported environment)');
     return;
   }
 
@@ -22,17 +71,30 @@ export async function registerServiceWorker(config?: ServiceWorkerConfig) {
   if (document.readyState === 'complete') {
     register(config);
   } else {
-    window.addEventListener('load', () => register(config));
+    window.addEventListener('load', () => register(config), { once: true });
   }
 }
 
 async function register(config?: ServiceWorkerConfig) {
   try {
-    // 构造 SW URL
-    // 注意：在 Vite 中，public 目录下的文件会被复制到根目录
-    const swUrl = `/sw.js`.replace(/\/+/g, '/');
+    const swUrl = '/sw.js';
     
-    console.log('[SW] Attempting to register at:', swUrl);
+    // Pre-flight: verify that sw.js is actually served as JavaScript
+    // before attempting registration (prevents noisy SecurityErrors)
+    try {
+      const resp = await fetch(swUrl, { method: 'HEAD' });
+      const ct = resp.headers.get('content-type') || '';
+      if (!ct.includes('javascript') && !ct.includes('ecmascript')) {
+        console.warn('[SW] /sw.js returned non-JS MIME type:', ct, '— skipping registration');
+        return;
+      }
+    } catch {
+      // Network error during preflight — skip silently
+      console.warn('[SW] Could not verify /sw.js availability — skipping registration');
+      return;
+    }
+
+    console.log('[SW] Registering service worker');
     
     const registration = await navigator.serviceWorker.register(swUrl, {
       scope: '/'
@@ -66,36 +128,33 @@ async function register(config?: ServiceWorkerConfig) {
   } catch (error) {
     console.warn('[SW] Registration failed:', error);
     config?.onError?.(error as Error);
-    
-    // 如果是路径问题导致的失败，尝试相对路径
-    if (error instanceof Error && (error.name === 'TypeError' || error.message.includes('MIME'))) {
-      try {
-        console.log('[SW] Retrying with relative path');
-        await navigator.serviceWorker.register('sw.js');
-      } catch (retryError) {
-        console.error('[SW] Fallback registration also failed:', retryError);
-      }
-    }
+    // Do NOT retry — the environment either supports SW or it doesn't.
+    // The old retry-with-relative-path logic only generated more of the
+    // same SecurityError on platforms that don't serve sw.js.
   }
 }
+
+// ─── Unregistration ─────────────────────────────────────────────────────────
 
 /**
  * 注销Service Worker
  */
 export async function unregisterServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    try {
-      const registration = await navigator.serviceWorker.ready;
-      const unregistered = await registration.unregister();
-      
-      if (unregistered) {
-        console.log('[SW Registration] Service Worker unregistered successfully');
-      }
-    } catch (error) {
-      console.error('[SW Registration] Failed to unregister Service Worker:', error);
+  if (!('serviceWorker' in navigator)) return;
+
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    const unregistered = await registration.unregister();
+    
+    if (unregistered) {
+      console.log('[SW] Service Worker unregistered successfully');
     }
+  } catch (error) {
+    console.error('[SW] Failed to unregister Service Worker:', error);
   }
 }
+
+// ─── Utilities ──────────────────────────────────────────────────────────────
 
 /**
  * 获取Service Worker版本
@@ -141,7 +200,7 @@ export async function clearAllCaches(): Promise<boolean> {
         resolve(event.data.success || false);
       };
       
-      registration.active.postMessage(
+      registration.active!.postMessage(
         { type: 'CLEAR_CACHE' },
         [messageChannel.port2]
       );
