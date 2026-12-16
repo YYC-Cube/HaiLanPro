@@ -19,8 +19,6 @@ export default defineConfig({
     ],
     alias: {
       "@": path.resolve(__dirname, "./src"),
-      // Pin three.js to the project copy so @react-three/* doesn't duplicate it
-      "three": path.resolve(__dirname, "node_modules/three"),
       // NOTE: Do NOT alias "react" or "react-dom" here.
       // React 18.2 is a CJS module; explicit aliases break Vite's CJS→ESM interop,
       // causing "does not provide an export named 'default'" errors.

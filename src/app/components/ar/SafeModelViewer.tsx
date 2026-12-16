@@ -1,4 +1,5 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { ModelViewer } from './ModelViewer';
 
 // Fallback component for when 3D cannot load
 const Fallback3D = ({ message = "3D Preview Unavailable" }: { message?: string }) => (
@@ -15,74 +16,35 @@ const Fallback3D = ({ message = "3D Preview Unavailable" }: { message?: string }
   </div>
 );
 
-// Lazy load the ModelViewer to prevent React reconciler conflicts.
-// Dynamic import() ensures @react-three/* is NEVER evaluated at initial bundle load.
-const LazyModelViewer = lazy(() =>
-  import('./ModelViewer')
-    .then(module => ({ default: module.ModelViewer }))
-    .catch(err => {
-      console.error('[SafeModelViewer] Failed to load 3D module:', err);
-      return { default: () => <Fallback3D message="3D loading error" /> };
-    })
-);
-
 interface SafeModelViewerProps {
   color?: string;
 }
 
+/**
+ * SafeModelViewer
+ *
+ * Previously used React.lazy() to dynamically import a @react-three/fiber
+ * based ModelViewer. Now uses a pure CSS ModelViewer directly, which
+ * eliminates react-reconciler from the bundle and prevents the
+ * "ReactCurrentBatchConfig" crash in the Figma Sites runtime.
+ */
 export function SafeModelViewer({ color }: SafeModelViewerProps) {
-  const [canLoad, setCanLoad] = useState(false);
   const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    // Delay loading to ensure React is fully initialized before
-    // react-reconciler (used by @react-three/fiber) tries to access internals.
-    const timer = setTimeout(() => {
-      try {
-        if (typeof window !== 'undefined' && 'requestAnimationFrame' in window) {
-          setCanLoad(true);
-        }
-      } catch {
-        setHasError(true);
-      }
-    }, 200);
-    return () => clearTimeout(timer);
-  }, []);
 
   if (hasError) {
     return <Fallback3D message="3D rendering not supported" />;
   }
 
-  if (!canLoad) {
-    return (
-      <div className="w-full h-full min-h-[300px] bg-gradient-to-br from-slate-100 to-slate-200 rounded-xl overflow-hidden flex items-center justify-center">
-        <div className="text-center text-slate-600">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-slate-400 border-t-transparent mb-3"></div>
-          <p className="text-lg">Initializing 3D Preview...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <ErrorBoundary3D>
-      <Suspense fallback={
-        <div className="w-full h-full min-h-[300px] bg-gradient-to-br from-slate-100 to-slate-200 rounded-xl overflow-hidden flex items-center justify-center">
-          <div className="text-center text-slate-600">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-slate-400 border-t-transparent mb-3"></div>
-            <p className="text-lg">Loading 3D Preview...</p>
-          </div>
-        </div>
-      }>
-        <LazyModelViewer color={color} />
-      </Suspense>
+    <ErrorBoundary3D onError={() => setHasError(true)}>
+      <ModelViewer color={color} />
     </ErrorBoundary3D>
   );
 }
 
-/** Localised error boundary so a Three.js crash doesn't take down the whole page */
+/** Localised error boundary so a rendering crash doesn't take down the whole page */
 class ErrorBoundary3D extends React.Component<
-  { children: React.ReactNode },
+  { children: React.ReactNode; onError?: () => void },
   { hasError: boolean }
 > {
   state = { hasError: false };
@@ -91,6 +53,7 @@ class ErrorBoundary3D extends React.Component<
   }
   componentDidCatch(err: Error) {
     console.error('[ErrorBoundary3D]', err);
+    this.props.onError?.();
   }
   render() {
     if (this.state.hasError) return <Fallback3D message="3D renderer crashed" />;

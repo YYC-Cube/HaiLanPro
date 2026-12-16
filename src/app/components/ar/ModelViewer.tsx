@@ -1,59 +1,110 @@
 /**
- * 3D Model Viewer Component
+ * 3D Model Viewer Component — Pure CSS Implementation
  *
- * This module is ALWAYS lazily loaded via SafeModelViewer.tsx so that
- * @react-three/fiber's react-reconciler is never eagerly evaluated.
- * If you import this file directly you risk triggering a duplicate-React crash.
+ * Replaced the @react-three/fiber version to eliminate react-reconciler
+ * from the bundle. react-reconciler accesses
+ *   React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentBatchConfig
+ * at module scope (CJS), and Rollup's chunk-splitting can hoist that init
+ * code into the main chunk, causing a fatal crash in the Figma Sites runtime:
+ *   "TypeError: Cannot read properties of undefined (reading 'ReactCurrentBatchConfig')"
+ *
+ * This CSS-only version provides an equivalent visual experience without
+ * any Three.js / WebGL dependency.
  */
-import React, { useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Stage, ContactShadows } from "@react-three/drei";
-import * as THREE from "three";
-
-function ProductModel({ color = "#1A365D" }: { color?: string }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.position.y = Math.sin(state.clock.elapsedTime) * 0.1;
-      meshRef.current.rotation.y += 0.005;
-    }
-  });
-
-  return (
-    <mesh ref={meshRef} castShadow receiveShadow>
-      <capsuleGeometry args={[0.8, 2.5, 4, 16]} />
-      <meshPhysicalMaterial
-        color={color}
-        roughness={0.2}
-        metalness={0.1}
-        clearcoat={0.8}
-        clearcoatRoughness={0.1}
-      />
-    </mesh>
-  );
-}
+import React, { useRef, useEffect, useState } from "react";
 
 interface ModelViewerProps {
   color?: string;
 }
 
 export function ModelViewer({ color = "#1A365D" }: ModelViewerProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [rotation, setRotation] = useState(0);
+
+  useEffect(() => {
+    let animId: number;
+    let angle = 0;
+    const animate = () => {
+      angle += 0.3;
+      setRotation(angle);
+      animId = requestAnimationFrame(animate);
+    };
+    animId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animId);
+  }, []);
+
+  const floatY = Math.sin((rotation * Math.PI) / 180) * 6;
+
   return (
-    <div className="w-full h-full min-h-[300px] bg-gradient-to-br from-slate-100 to-slate-200 rounded-xl overflow-hidden relative">
-      <Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
-        <fog attach="fog" args={['#f1f5f9', 5, 20]} />
-        <ambientLight intensity={0.5} />
-        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} shadow-bias={-0.0001} />
+    <div
+      ref={containerRef}
+      className="w-full h-full min-h-[300px] bg-gradient-to-br from-slate-100 to-slate-200 rounded-xl overflow-hidden relative flex items-center justify-center"
+      style={{ perspective: "800px" }}
+    >
+      {/* Ambient light gradient overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.4)_0%,transparent_70%)]" />
 
-        <Stage intensity={0.5} contactShadow={false}>
-          <ProductModel color={color} />
-        </Stage>
+      {/* 3D Capsule model — pure CSS */}
+      <div
+        className="relative"
+        style={{
+          transform: `translateY(${floatY}px) rotateY(${rotation}deg)`,
+          transformStyle: "preserve-3d",
+          transition: "transform 0.05s linear",
+        }}
+      >
+        {/* Main capsule body */}
+        <div
+          className="w-20 h-40 rounded-full relative"
+          style={{
+            background: `linear-gradient(135deg, ${color} 0%, ${color}cc 40%, ${color}88 100%)`,
+            boxShadow: `
+              inset -8px -4px 16px rgba(0,0,0,0.3),
+              inset 8px 4px 16px rgba(255,255,255,0.15),
+              0 20px 60px ${color}40,
+              0 0 120px ${color}20
+            `,
+          }}
+        >
+          {/* Highlight streak */}
+          <div
+            className="absolute top-4 left-3 w-3 h-24 rounded-full opacity-40"
+            style={{
+              background: "linear-gradient(180deg, rgba(255,255,255,0.8) 0%, transparent 100%)",
+            }}
+          />
+          {/* Secondary highlight */}
+          <div
+            className="absolute top-8 left-6 w-1.5 h-16 rounded-full opacity-20"
+            style={{
+              background: "linear-gradient(180deg, rgba(255,255,255,0.6) 0%, transparent 100%)",
+            }}
+          />
+        </div>
 
-        <ContactShadows resolution={1024} scale={20} blur={2} opacity={0.25} far={10} color="#1A365D" />
-        <OrbitControls autoRotate autoRotateSpeed={0.5} enableZoom={false} />
-      </Canvas>
+        {/* Clearcoat reflection ring */}
+        <div
+          className="absolute -inset-1 rounded-full pointer-events-none"
+          style={{
+            background: "linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%)",
+            borderRadius: "9999px",
+          }}
+        />
+      </div>
 
+      {/* Ground shadow */}
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        style={{
+          width: "120px",
+          height: "20px",
+          background: `radial-gradient(ellipse, ${color}30 0%, transparent 70%)`,
+          filter: "blur(4px)",
+          transform: `translateX(-50%) scaleX(${0.8 + Math.sin((rotation * Math.PI) / 90) * 0.1})`,
+        }}
+      />
+
+      {/* Interactive 3D Preview label */}
       <div className="absolute bottom-4 left-4 right-4 bg-white/80 backdrop-blur px-4 py-2 rounded-lg text-xs text-slate-500 text-center pointer-events-none">
         Interactive 3D Preview
       </div>

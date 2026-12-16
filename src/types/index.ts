@@ -164,5 +164,6 @@ export type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
 };
 
-/** 提取 Promise 内部类型 */
-export type Awaited<T> = T extends Promise<infer U> ? U : T;
+// NOTE: Custom `Awaited<T>` removed — it shadowed TypeScript 4.5+'s built-in
+// `Awaited` utility type, which could cause type-resolution conflicts during
+// compilation with libraries that depend on the built-in version.
