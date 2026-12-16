@@ -16,15 +16,16 @@ export async function safeImport<T>(
 }
 
 /**
- * Checks if Three.js modules can be safely loaded
+ * Checks if the environment supports Three.js / WebGL rendering
  */
 export function canLoadThreeJS(): boolean {
   try {
-    // Check if React reconciler is available
     if (typeof window === 'undefined') return false;
-    
-    // Simple check to see if the environment supports dynamic imports
-    return 'requestAnimationFrame' in window;
+    if (!('requestAnimationFrame' in window)) return false;
+    // Basic WebGL check
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    return !!gl;
   } catch {
     return false;
   }
