@@ -44,7 +44,29 @@
 - **导入**: `import svgIcon from "@/imports/svg-filename"`
 - **使用**: 直接作为路径或组件使用，视具体导入内容而定。
 
-### 3.3 新增图片与占位图
+### 3.3 资源盘点 (Asset Inventory)
+
+以下是项目中当前使用的核心资源路径，供开发与扩展参考：
+
+#### A. 品牌与标识 (Figma Assets)
+- **品牌 Logo (图标版)**: `figma:asset/d687e8c6eaff439058d15cc055f57aadc55a2b38.png` (用于 AI 助手、小尺寸 Logo)
+- **品牌 Logo (完整版)**: `figma:asset/923893d6867889983442c75dc0c39278f7c805f0.png` (用于导航栏、登录页)
+
+#### B. 装饰与纹理 (External)
+- **全局噪点纹理**: `https://grainy-gradients.vercel.app/noise.svg` (用于提升毛玻璃质感)
+
+#### C. 产品展示 (Unsplash - 推荐)
+- **按摩类产品**: `https://images.unsplash.com/photo-1544384050-f80fac6e525a`
+- **护理类产品**: `https://images.unsplash.com/photo-1765329843292-39b5129fce61`
+- **香薰类产品**: `https://images.unsplash.com/photo-1760113559708-84e7a148ec68`
+- **智能穿戴**: `https://images.unsplash.com/photo-1747224317356-6dd1a4a078fd`
+
+#### D. 运营与内容 (Unsplash - 推荐)
+- **健康生活**: `https://images.unsplash.com/photo-1544367563-12123d8965cd`
+- **社区故事**: `https://images.unsplash.com/photo-1516307362420-332053641f6e`
+- **专家文章**: `https://images.unsplash.com/photo-1518310383802-640c2de311b2`
+
+### 3.4 新增图片与占位图
 若需在代码中新增图片资源（非 Figma 导入��：
 - **通用组件**: 必须使用 `@/app/components/figma/ImageWithFallback`。
 - **代码示例**:
