@@ -217,10 +217,11 @@ export function CategoryPage({ privacyMode, onPrivacyToggle }: CategoryPageProps
 
               <div className="flex items-center gap-4 w-full sm:w-auto">
                 <Sheet open={isMobileFilterOpen} onOpenChange={setIsMobileFilterOpen}>
-                  <SheetTrigger asChild>
+                  <SheetTrigger className="md:hidden flex-1 appearance-none bg-transparent border-none p-0 cursor-pointer">
                     <Button 
+                      as="div"
                       variant="outline" 
-                      className="md:hidden flex-1 h-12 rounded-2xl border-neutral-200 font-bold"
+                      className="w-full h-12 rounded-2xl border-neutral-200 font-bold"
                     >
                       <Filter className="w-4 h-4 mr-2" /> 筛选
                     </Button>

@@ -39,15 +39,21 @@ const buttonVariants = cva(
 // Add motion props support
 type MotionButtonProps = HTMLMotionProps<"button"> & VariantProps<typeof buttonVariants> & {
   isLoading?: boolean;
+  as?: keyof JSX.IntrinsicElements;
 };
 
 const Button = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
-  ({ className, variant, size, isLoading, children, ...props }, ref) => {
+  ({ className, variant, size, isLoading, children, as = "button", ...props }, ref) => {
     // Determine if we should use specialized animations based on variant
     const isSpecialVariant = variant === "liquid" || variant === "aurora";
+    
+    // Safety check for motion
+    // @ts-ignore
+    const MotionComponent = motion ? (motion[as as keyof typeof motion] || motion.button) : as;
+    const Component = MotionComponent || "button";
 
     return (
-      <motion.button
+      <Component
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         disabled={isLoading || (props as any).disabled}

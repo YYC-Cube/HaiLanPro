@@ -36,10 +36,10 @@ const buttonVariants = cva(
 const Button = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button"> &
-    VariantProps<typeof buttonVariants>
->(({ className, variant, size, ...props }, ref) => {
+    VariantProps<typeof buttonVariants> & { as?: React.ElementType }
+>(({ className, variant, size, as: Component = "button", ...props }, ref) => {
   return (
-    <button
+    <Component
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       ref={ref}
