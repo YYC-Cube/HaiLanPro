@@ -32,7 +32,34 @@
 - **ZK 证明 (ZK Proof)**: 用于 `ZKMedicalVaultPage`，核心逻辑应保持在后端验证，前端仅展示证明状态。
 - **脱敏模式**: `PrivacyProvider` 全局管理 `isBlur` 状态，所有敏感组件（如订单详情、体检报告）需响应此状态。
 
-## 3. 开发规范与命令
+## 3. 资源处理规范 (Assets)
+
+### 3.1 位图资源 (Raster Images)
+项目中使用来自 Figma 的导出图片时，必须使用虚拟模块协议 `figma:asset`。
+- **格式**: `import img from "figma:asset/HASH_ID.png"`
+- **注意**: 严禁在路径前加 `./` 或 `../`。
+
+### 3.2 矢量图形 (SVGs)
+所有从 Figma 导入的 SVG 统一存储在 `/src/imports` 目录下。
+- **导入**: `import svgIcon from "@/imports/svg-filename"`
+- **使用**: 直接作为路径或组件使用，视具体导入内容而定。
+
+### 3.3 新增图片与占位图
+若需在代码中新增图片资源（非 Figma 导入��：
+- **通用组件**: 必须使用 `@/app/components/figma/ImageWithFallback`。
+- **代码示例**:
+  ```tsx
+  import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
+  
+  <ImageWithFallback 
+    src="https://images.unsplash.com/..." 
+    alt="描述" 
+    className="w-full h-auto rounded-lg"
+  />
+  ```
+- **Unsplash 规范**: AI 助手生成代码时会通过 `unsplash_tool` 检索高质量的医疗、科技、办公类图片，开发者手动添加时建议保持风格统一。
+
+## 4. 开发规范与命令
 
 ### 3.1 环境准备
 ```bash
@@ -50,15 +77,15 @@ pnpm dev
 - `/supabase/functions/server`: Supabase Edge Functions (Hono 框架)。
 - `/src/styles`: 全局样式与字体配置。
 
-## 4. 后端集成
+## 5. 后端集成
 
-### 4.1 KV 存储
+### 5.1 KV 存储
 使用 `/supabase/functions/server/kv_store.tsx` 提供的工具进行数据持久化。它是对 `kv_store_0c2cab55` 表的封装。
 
-### 4.2 存储桶 (Storage)
+### 5.2 存储桶 (Storage)
 所有医疗影像或私密文档应存储在以 `make-0c2cab55` 为前缀的私有存储桶中，并通过服务器端生成的 `signedUrl` 进行访问。
 
-## 5. 迁移说明 (Vite & Router)
+## 6. 迁移说明 (Vite & Router)
 项目已完成从 `react-router-dom` 到 `react-router` 的彻底迁移。在添加新页面时，请确保导入路径正确：
 ```tsx
 // 正确做法
@@ -68,7 +95,7 @@ import { useNavigate } from "react-router";
 import { useNavigate } from "react-router-dom";
 ```
 
-## 6. 未来规划
+## 7. 未来规划
 1. **IPFS 集成**: 目前 UI 已预留占位符，需对接真实的 IPFS 上传接口。
 2. **离线 PWA**: Service Worker 已配置，本地测试时需确保使用 HTTPS 或 localhost。
 3. **ZK Proof 逻辑**: 进一步完善零知识证明的生成与核验流程。
