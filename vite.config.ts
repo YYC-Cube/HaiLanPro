@@ -27,6 +27,8 @@ export default defineConfig({
       'framer-motion',
       'scheduler',
       '@supabase/supabase-js',
+      'react-router',
+      'react-router-dom',
     ],
     // Exclude react-reconciler to prevent conflicts
     exclude: ['react-reconciler'],
