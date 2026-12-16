@@ -1,6 +1,7 @@
 import { Hono } from "jsr:@hono/hono@^4.0.0";
 import { cors } from "jsr:@hono/hono@^4.0.0/cors";
 import { logger } from "jsr:@hono/hono@^4.0.0/logger";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // Initialize Hono with base path for Supabase Edge Functions
 // This is critical for routing to work correctly when deployed
@@ -182,6 +183,128 @@ app.get("/guardian/weekly-report", (c) => {
       rewards: 15.5
     }
   });
+});
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Database Migration Endpoint
+// Creates the medical_records table for the Zero-Knowledge Medical Vault
+// ──────────────────────────────────────────────────────────────────────────────
+app.post("/db/migrate", async (c) => {
+  try {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+    if (!supabaseUrl || !serviceRoleKey) {
+      return c.json({ success: false, error: "Missing Supabase env vars" }, 500);
+    }
+
+    const supabase = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false },
+    });
+
+    // Try to select from medical_records — if it fails, table doesn't exist
+    const { error: checkError } = await supabase
+      .from("medical_records")
+      .select("id")
+      .limit(1);
+
+    if (checkError && checkError.message.includes("does not exist")) {
+      // Table doesn't exist — create it via raw SQL through the REST API
+      // We use the postgrest RPC endpoint with a plpgsql function
+      // First create a helper function, then the table
+      const { error: rpcError } = await supabase.rpc("exec_sql", {
+        query: `
+          CREATE TABLE IF NOT EXISTS medical_records (
+            id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+            user_id TEXT NOT NULL DEFAULT 'anonymous',
+            encrypted_payload TEXT NOT NULL,
+            iv TEXT NOT NULL,
+            salt TEXT NOT NULL,
+            record_type TEXT NOT NULL DEFAULT 'Lab Result',
+            security_level TEXT NOT NULL DEFAULT 'High',
+            created_at TIMESTAMPTZ DEFAULT NOW(),
+            updated_at TIMESTAMPTZ DEFAULT NOW()
+          );
+          ALTER TABLE medical_records ENABLE ROW LEVEL SECURITY;
+          CREATE POLICY "Allow all for demo" ON medical_records
+            FOR ALL USING (true) WITH CHECK (true);
+        `,
+      });
+
+      if (rpcError) {
+        // If exec_sql doesn't exist, return the SQL for manual execution
+        return c.json({
+          success: false,
+          error: "Auto-migration requires the exec_sql RPC function. Run this SQL manually in the Supabase SQL Editor.",
+          sql: `
+CREATE TABLE IF NOT EXISTS medical_records (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id TEXT NOT NULL DEFAULT 'anonymous',
+  encrypted_payload TEXT NOT NULL,
+  iv TEXT NOT NULL,
+  salt TEXT NOT NULL,
+  record_type TEXT NOT NULL DEFAULT 'Lab Result',
+  security_level TEXT NOT NULL DEFAULT 'High',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE medical_records ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow all for demo" ON medical_records
+  FOR ALL USING (true) WITH CHECK (true);
+          `.trim(),
+          timestamp: new Date().toISOString(),
+        });
+      }
+
+      return c.json({
+        success: true,
+        message: "medical_records table created successfully",
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    // Table already exists
+    return c.json({
+      success: true,
+      message: "medical_records table already exists",
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    return c.json({ success: false, error: error.message }, 500);
+  }
+});
+
+// Check migration status
+app.get("/db/status", async (c) => {
+  try {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+    if (!supabaseUrl || !serviceRoleKey) {
+      return c.json({ success: false, tables: { medical_records: false } });
+    }
+
+    const supabase = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false },
+    });
+
+    const { error } = await supabase
+      .from("medical_records")
+      .select("id")
+      .limit(1);
+
+    return c.json({
+      success: true,
+      tables: {
+        medical_records: !error,
+      },
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    return c.json({ success: false, error: error.message }, 500);
+  }
 });
 
 // AI Chat endpoint

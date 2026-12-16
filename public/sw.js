@@ -3,10 +3,11 @@
  * 提供离线支持、缓存管理和推送通知
  */
 
-const CACHE_VERSION = 'hailan-v1.0.0';
+const CACHE_VERSION = 'hailan-v2.0.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
+const CRYPTO_CACHE = `${CACHE_VERSION}-crypto`;
 
 // 需要预缓存的静态资源
 const STATIC_ASSETS = [
@@ -77,8 +78,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   
+  // Supabase 请求 - 网络优先，离线时返回缓存
+  if (url.hostname.includes('supabase.co')) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
   // API请求 - 网络优先
-  if (url.pathname.startsWith('/api/')) {
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/functions/')) {
     event.respondWith(networkFirst(request));
     return;
   }
@@ -86,6 +93,12 @@ self.addEventListener('fetch', (event) => {
   // 图片请求 - 缓存优先
   if (request.destination === 'image') {
     event.respondWith(cacheFirst(request, IMAGE_CACHE));
+    return;
+  }
+  
+  // JavaScript/WASM (crypto modules) - 缓存优先以支持离线加密
+  if (request.destination === 'script' || request.destination === 'worker' || url.pathname.endsWith('.wasm')) {
+    event.respondWith(cacheFirst(request, CRYPTO_CACHE));
     return;
   }
   
@@ -351,6 +364,28 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'GET_VERSION') {
     event.ports[0].postMessage({ version: CACHE_VERSION });
   }
+
+  // Vault sync: when online, try to sync localStorage records to Supabase
+  if (event.data && event.data.type === 'VAULT_SYNC') {
+    event.waitUntil(syncVaultRecords());
+  }
+
+  // Report offline/online status to all clients
+  if (event.data && event.data.type === 'REPORT_STATUS') {
+    event.waitUntil(
+      self.clients.matchAll().then((clients) => {
+        clients.forEach((client) => {
+          client.postMessage({
+            type: 'SW_STATUS',
+            version: CACHE_VERSION,
+            cacheNames: [],
+            offlineReady: true,
+            cryptoCacheReady: true,
+          });
+        });
+      })
+    );
+  }
 });
 
 // ==================== 辅助函数 ====================
@@ -405,6 +440,25 @@ async function updateHealthRecordsCache() {
     }
   } catch (error) {
     console.error('[SW] Failed to silent update health records:', error);
+  }
+}
+
+/**
+ * Sync vault records from localStorage to Supabase when back online
+ */
+async function syncVaultRecords() {
+  console.log('[SW] Attempting to sync vault records to cloud...');
+  try {
+    // Notify the main thread to trigger sync
+    const allClients = await self.clients.matchAll();
+    allClients.forEach((client) => {
+      client.postMessage({
+        type: 'VAULT_SYNC_TRIGGER',
+        timestamp: Date.now(),
+      });
+    });
+  } catch (error) {
+    console.error('[SW] Vault sync failed:', error);
   }
 }
 

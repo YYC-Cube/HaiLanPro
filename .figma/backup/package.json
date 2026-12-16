@@ -72,6 +72,7 @@
     "react-slick": "0.31.0",
     "recharts": "2.15.2",
     "slick-carousel": "^1.8.1",
+    "snarkjs": "^0.7.6",
     "sonner": "2.0.3",
     "tailwind-merge": "3.2.0",
     "three": "0.160.0",

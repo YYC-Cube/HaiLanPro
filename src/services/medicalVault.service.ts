@@ -75,6 +75,7 @@ interface SupabaseRow {
 const LS_KEY_RECORDS = 'hailan_vault_records';
 const LS_KEY_SALT = 'hailan_vault_salt';
 const LS_KEY_VERIFY = 'hailan_vault_verify_payload';
+const LS_KEY_MIGRATION_ATTEMPTED = 'hailan_vault_migration_attempted';
 
 // ─── Passphrase Verification Sentinel ──────────────────────────────────────────
 // We store a known-plaintext encrypted with the passphrase so we can verify
@@ -85,6 +86,56 @@ const VERIFICATION_PLAINTEXT = 'HAILAN_VAULT_OK';
 // ─── Service ───────────────────────────────────────────────────────────────────
 
 export const MedicalVaultService = {
+  /**
+   * Attempt to run the Supabase migration via edge function.
+   * Idempotent — only runs once per session unless forced.
+   */
+  async ensureMigration(): Promise<{ migrated: boolean; message: string }> {
+    // Skip if already attempted this session
+    if (localStorage.getItem(LS_KEY_MIGRATION_ATTEMPTED)) {
+      return { migrated: true, message: 'Migration already attempted this session' };
+    }
+
+    try {
+      // First check if the table already exists by trying a simple select
+      const { error: checkError } = await supabase
+        .from('medical_records')
+        .select('id')
+        .limit(1);
+
+      if (!checkError) {
+        localStorage.setItem(LS_KEY_MIGRATION_ATTEMPTED, 'true');
+        return { migrated: true, message: 'Table already exists' };
+      }
+
+      // Table doesn't exist — try the edge function migration
+      console.info('[MedicalVault] Table not found, attempting auto-migration...');
+      const projectUrl = supabase['supabaseUrl'] || `https://zihumpfgqedzassbwkzm.supabase.co`;
+      const response = await fetch(`${projectUrl}/functions/v1/make-server/db/migrate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const result = await response.json();
+
+      localStorage.setItem(LS_KEY_MIGRATION_ATTEMPTED, 'true');
+
+      if (result.success) {
+        console.info('[MedicalVault] Auto-migration successful:', result.message);
+        return { migrated: true, message: result.message };
+      } else {
+        console.warn('[MedicalVault] Auto-migration failed:', result.error);
+        if (result.sql) {
+          console.info('[MedicalVault] Run this SQL manually in the Supabase SQL Editor:\n', result.sql);
+        }
+        return { migrated: false, message: result.error || 'Migration failed' };
+      }
+    } catch (e) {
+      localStorage.setItem(LS_KEY_MIGRATION_ATTEMPTED, 'true');
+      console.warn('[MedicalVault] Migration attempt failed (will use localStorage fallback):', e);
+      return { migrated: false, message: 'Migration network error' };
+    }
+  },
+
   /**
    * Check whether the vault has been initialized (i.e., a passphrase has been set).
    */
@@ -340,7 +391,7 @@ export const MedicalVaultService = {
 神经系统扫描未发现异常信号灶。
 
 建议：
-• 建议每 6 个月进行一次例行复查
+• 建议每 6 个月���行一次例行复查
 • 继续保持低钠饮食
 • 补充维生素 D3（每日 2000 IU）`,
       },

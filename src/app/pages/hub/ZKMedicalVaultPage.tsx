@@ -83,6 +83,11 @@ export function ZKMedicalVaultPage() {
   const handleUnlockStart = async () => {
     setUnlocking(true);
     
+    // Step 0: Ensure Supabase migration is applied
+    MedicalVaultService.ensureMigration().then(result => {
+      console.info('[ZKVault] Migration status:', result.message);
+    });
+
     // Step 1: Optional WebAuthn biometric check (if supported)
     if (WebAuthnService.isSupported()) {
       try {
@@ -425,7 +430,7 @@ export function ZKMedicalVaultPage() {
                           type: r.type,
                           securityLevel: r.securityLevel,
                           isEncrypted: true,
-                        }))} />
+                        }))} records={records} />
                       </ResponsiveDialog>
                      <button className="h-12 px-6 rounded-2xl bg-white border border-neutral-100 text-xs font-bold hover:bg-neutral-50 transition-all">所有类型</button>
                      <button 
