@@ -26,46 +26,104 @@ export function ProductCard({ product, privacyMode, viewMode = "grid" }: Product
 
   const categoryName = CATEGORIES.find(c => c.id === product.category)?.name || "其他分类";
 
+  // List 视图保持原样，Grid 视图采用单列大图设计
+  if (viewMode === "list") {
+    return (
+      <motion.div
+        layout
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="group relative bg-white rounded-xl overflow-hidden border border-neutral-100 hover:shadow-xl hover:shadow-brand-hailan-blue/10 transition-all duration-500 flex gap-4 p-3"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <div className="relative w-28 h-28 rounded-lg overflow-hidden bg-neutral-100 shrink-0">
+          <Link to={`/product/${product.id}`} className="block w-full h-full">
+            <img
+              src={displayImage}
+              alt={product.name}
+              className={cn(
+                "w-full h-full object-cover transition-all duration-1000",
+                isBlurred ? "blur-2xl scale-125" : "blur-0 scale-100",
+                !isBlurred && isHovered ? "scale-110" : ""
+              )}
+            />
+          </Link>
+          
+          {isBlurred && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-brand-navy/10 backdrop-blur-md z-10 p-2 text-center">
+              <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center mb-2">
+                <EyeOff className="w-4 h-4 text-white" />
+              </div>
+              <Button 
+                size="sm" 
+                className="bg-white text-brand-hailan-blue hover:bg-neutral-100 font-bold px-3 rounded-full h-6 text-[9px]"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsRevealed(true);
+                }}
+              >
+                点击查看
+              </Button>
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col flex-1 justify-between py-1 pr-1">
+          <div>
+            <Link to={`/product/${product.id}`} className="block group-hover:text-brand-hailan-blue transition-colors mb-1">
+              <h3 className="font-bold text-brand-hailan-blue leading-tight line-clamp-2 text-base">
+                {product.name}
+              </h3>
+            </Link>
+            <p className="text-xs text-brand-hailan-blue mb-2 line-clamp-2 leading-relaxed">
+              {product.description}
+            </p>
+            <div className="flex items-baseline gap-1">
+              <span className="text-base font-bold text-brand-hailan-blue">
+                ¥{product.price.toLocaleString()}
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
+
+  // Grid 视图 - 单列大图设计（参考图片）
   return (
     <motion.div
       layout
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className={cn(
-        "group relative bg-white rounded-xl md:rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-xl hover:shadow-brand-hailan-blue/10 transition-all duration-500",
-        "active:scale-[0.98] touch-manipulation", 
-        viewMode === "list" ? "flex gap-4 md:gap-6 p-3 md:p-4" : "flex flex-col h-full"
-      )}
+      className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Image Container */}
-      <div className={cn(
-        "relative overflow-hidden bg-neutral-100 shrink-0",
-        viewMode === "list" ? "w-28 h-28 md:w-40 md:h-40 rounded-lg md:rounded-xl" : "aspect-[3/4]"
-      )}>
+      {/* 大图容器 - 参考设计 */}
+      <div className="relative aspect-[4/5] md:aspect-square overflow-hidden bg-neutral-100">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
-           <img
-             src={displayImage}
-             alt={product.name}
-             className={cn(
-               "w-full h-full object-cover transition-all duration-1000",
-               isBlurred ? "blur-2xl scale-125" : "blur-0 scale-100",
-               !isBlurred && isHovered ? "scale-110" : ""
-             )}
-           />
+          <img
+            src={displayImage}
+            alt={product.name}
+            className={cn(
+              "w-full h-full object-cover transition-all duration-1000",
+              isBlurred ? "blur-2xl scale-125" : "blur-0 scale-100",
+              !isBlurred && isHovered ? "scale-105" : ""
+            )}
+          />
         </Link>
         
-        {/* Privacy Overlay */}
+        {/* 隐私遮罩 */}
         {isBlurred && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-brand-navy/10 backdrop-blur-md z-10 p-2 text-center">
-            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center mb-2">
-               <EyeOff className="w-4 h-4 md:w-5 md:h-5 text-white" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-brand-navy/10 backdrop-blur-md z-10">
+            <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center mb-3">
+              <EyeOff className="w-6 h-6 text-white" />
             </div>
-            <span className="text-white text-[9px] md:text-xs font-bold tracking-widest uppercase mb-2 md:mb-4">隐私保护</span>
+            <span className="text-white text-xs font-bold tracking-widest uppercase mb-4">隐私保护</span>
             <Button 
               size="sm" 
-              className="bg-white text-brand-hailan-blue hover:bg-neutral-100 font-bold px-3 md:px-6 rounded-full h-6 md:h-8 text-[9px] md:text-[10px]"
+              className="bg-white text-brand-hailan-blue hover:bg-neutral-100 font-bold px-6 rounded-full"
               onClick={(e) => {
                 e.preventDefault();
                 setIsRevealed(true);
@@ -76,98 +134,78 @@ export function ProductCard({ product, privacyMode, viewMode = "grid" }: Product
           </div>
         )}
 
-        {/* Floating Actions - 桌面端显示 */}
-        <div className="hidden md:flex absolute top-3 right-3 flex-col gap-2 z-20 translate-x-12 group-hover:translate-x-0 transition-transform duration-500">
-           <Button 
-             variant="ghost" 
-             size="icon" 
-             className="rounded-full w-9 h-9 shadow-lg bg-white/90 hover:bg-white text-brand-hailan-blue/60 hover:text-brand-coral active:scale-90 transition-all"
-             aria-label="收藏"
-           >
-             <Heart className="w-4 h-4" />
-           </Button>
+        {/* 左上角标签 - 参考设计 */}
+        <div className="absolute top-3 left-3 z-20">
+          {displayTag && (
+            <span className="px-3 py-1 text-xs font-bold bg-white/90 backdrop-blur-sm text-neutral-900 rounded-full shadow-sm">
+              {displayTag}
+            </span>
+          )}
         </div>
-        
-        {/* Badges */}
-        <div className="absolute top-2 left-2 md:top-3 md:left-3 z-20 flex flex-col gap-1">
+
+        {/* 右上角 Badges */}
+        <div className="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
           {product.isNew && (
-            <span className="px-1.5 py-0.5 md:px-2.5 md:py-1 text-[9px] md:text-[10px] font-bold tracking-tight bg-brand-coral text-white rounded-md md:rounded-lg shadow-sm">
+            <span className="px-2 py-1 text-[10px] font-bold bg-brand-coral text-white rounded-lg shadow-sm">
               NEW
             </span>
           )}
           {product.isSmart && (
-            <span className="px-1.5 py-0.5 md:px-2.5 md:py-1 text-[9px] md:text-[10px] font-bold tracking-tight bg-brand-hailan-blue text-white rounded-md md:rounded-lg shadow-sm">
+            <span className="px-2 py-1 text-[10px] font-bold bg-brand-hailan-blue text-white rounded-lg shadow-sm">
               SMART
             </span>
           )}
         </div>
+
+        {/* 收藏按钮 - 桌面端 */}
+        <div className="hidden md:block absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="rounded-full w-9 h-9 shadow-lg bg-white/90 hover:bg-white text-brand-hailan-blue/60 hover:text-brand-coral"
+            aria-label="收藏"
+          >
+            <Heart className="w-4 h-4" />
+          </Button>
+        </div>
       </div>
 
-      {/* Content Area */}
-      <div className={cn(
-        "flex flex-col flex-1",
-        viewMode === "list" ? "justify-between py-1 pr-1 md:py-2 md:pr-2" : "p-3 md:p-5"
-      )}>
-        <div>
-          <div className="flex items-center justify-between mb-1.5 md:mb-3">
-            <span className="text-[9px] md:text-[10px] text-brand-hailan-blue uppercase font-bold tracking-widest">
-              {categoryName}
-            </span>
-            <div className="flex items-center gap-0.5 md:gap-1">
-              <Star className="w-2.5 h-2.5 md:w-3 md:h-3 fill-amber-400 text-amber-400" />
-              <span className="text-[10px] md:text-xs font-bold text-brand-hailan-blue">{product.rating}</span>
-            </div>
-          </div>
-
-          <Link to={`/product/${product.id}`} className="block group-hover:text-brand-hailan-blue transition-colors mb-1 md:mb-2">
-            <h3 className={cn("font-bold text-brand-hailan-blue leading-tight line-clamp-2", viewMode === "list" ? "text-base md:text-xl" : "text-sm md:text-lg")}>
+      {/* 底部信息区 - 精简设计 */}
+      <div className="p-4">
+        {/* 标题和评分 */}
+        <div className="flex items-start justify-between mb-2">
+          <Link to={`/product/${product.id}`} className="block flex-1 group-hover:text-brand-hailan-blue transition-colors">
+            <h3 className="font-bold text-neutral-900 leading-snug line-clamp-2 text-sm md:text-base">
               {product.name}
             </h3>
           </Link>
-          
-          {viewMode === "list" && (
-            <p className="text-xs md:text-sm text-brand-hailan-blue mb-2 md:mb-4 line-clamp-2 md:line-clamp-3 leading-relaxed">
-              {product.description}
-            </p>
-          )}
+          <div className="flex items-center gap-1 ml-2">
+            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <span className="text-xs font-bold text-neutral-900">{product.rating}</span>
+          </div>
+        </div>
 
-          <div className="flex items-baseline gap-1 md:gap-2 mt-auto">
-            <span className="text-base md:text-xl font-bold text-brand-hailan-blue">
+        {/* 价格和隐私包装 */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-lg md:text-xl font-bold text-brand-hailan-blue">
               ¥{product.price.toLocaleString()}
             </span>
             {product.originalPrice && (
-              <span className="text-[10px] md:text-xs text-brand-hailan-blue/50 line-through">
+              <span className="text-xs text-neutral-400 line-through">
                 ¥{product.originalPrice.toLocaleString()}
               </span>
             )}
           </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className={cn(
-          "mt-3 md:mt-6 flex items-center gap-1.5 md:gap-2",
-          viewMode === "list" ? "justify-start" : "justify-between"
-        )}>
-           <Button className="flex-1 bg-brand-hailan-blue hover:bg-brand-hailan-blue/90 text-white rounded-lg md:rounded-xl h-8 md:h-10 font-bold text-xs md:text-sm transition-all active:scale-95 group/btn shadow-lg shadow-brand-hailan-blue/10">
-             <ShoppingBag className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
-             加入购物车
-           </Button>
-           
-           {viewMode === "grid" && (
-             <Link to={`/product/${product.id}`}>
-               <Button variant="ghost" size="icon" className="rounded-lg md:rounded-xl h-8 w-8 md:h-10 md:w-10 text-brand-hailan-blue/60 hover:text-brand-hailan-blue hover:bg-brand-hailan-blue/5 border border-neutral-100">
-                 <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
-               </Button>
-             </Link>
-           )}
-
-           {viewMode === "list" && (
-             <Link to={`/product/${product.id}`}>
-               <Button variant="outline" className="rounded-lg md:rounded-xl h-8 md:h-10 font-bold text-xs md:text-sm border-neutral-200 text-brand-hailan-blue">
-                 查看详情
-               </Button>
-             </Link>
-           )}
+          
+          {/* 隐私包装标签 - 参考设计 */}
+          <div className="flex items-center gap-1 text-xs text-neutral-400">
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>隐私包装</span>
+          </div>
         </div>
       </div>
     </motion.div>
