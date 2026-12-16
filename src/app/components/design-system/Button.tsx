@@ -49,8 +49,10 @@ const Button = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
     
     // Safety check for motion
     // @ts-ignore
-    const MotionComponent = motion ? (motion[as as keyof typeof motion] || motion.button) : as;
-    const Component = MotionComponent || "button";
+    let Component = as || "button";
+    if (motion && typeof as === "string" && (motion as any)[as]) {
+      Component = (motion as any)[as];
+    }
 
     return (
       <Component
@@ -71,7 +73,7 @@ const Button = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
           {!isLoading && variant === 'privacy' && <EyeOff className="w-4 h-4" />}
           {children}
         </span>
-      </motion.button>
+      </Component>
     );
   }
 );
