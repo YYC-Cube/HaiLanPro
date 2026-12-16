@@ -56,6 +56,31 @@ export function ProductDetailPage() {
     <div className="min-h-screen bg-neutral-50 text-neutral-900 font-sans selection:bg-brand-deep-blue/20 pb-20 md:pb-0">
       <Navbar />
       
+      {/* 返回顶部和快捷导航按钮 */}
+      <div className="fixed bottom-24 right-6 z-40 flex flex-col gap-3">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="w-12 h-12 bg-white rounded-full shadow-lg border border-neutral-200 flex items-center justify-center hover:bg-brand-deep-blue hover:text-white transition-all hover:scale-110 active:scale-95"
+          title="返回顶部"
+        >
+          <ChevronRight className="w-5 h-5 rotate-[-90deg]" />
+        </button>
+        <button
+          onClick={() => navigate('/category')}
+          className="w-12 h-12 bg-white rounded-full shadow-lg border border-neutral-200 flex items-center justify-center hover:bg-brand-deep-blue hover:text-white transition-all hover:scale-110 active:scale-95"
+          title="返回分类"
+        >
+          <Home className="w-5 h-5" />
+        </button>
+        <button
+          onClick={() => navigate('/cart')}
+          className="w-12 h-12 bg-white rounded-full shadow-lg border border-neutral-200 flex items-center justify-center hover:bg-brand-deep-blue hover:text-white transition-all hover:scale-110 active:scale-95"
+          title="查看购物车"
+        >
+          <ShoppingBag className="w-5 h-5" />
+        </button>
+      </div>
+      
       {/* Dynamic Background Element */}
       <div className="fixed top-0 left-0 right-0 h-[600px] bg-gradient-to-b from-white to-transparent pointer-events-none -z-10" />
       <div className="fixed top-20 right-0 w-[500px] h-[500px] bg-brand-deep-blue/5 rounded-full blur-[100px] pointer-events-none -z-10" />

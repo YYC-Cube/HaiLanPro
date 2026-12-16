@@ -50,6 +50,12 @@ export function GlobalAIAssistant() {
   const [showFunctionPanel, setShowFunctionPanel] = useState(false);
   const [showPrivacyPanel, setShowPrivacyPanel] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  
+  // 拖拽相关状态
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const windowRef = useRef<HTMLDivElement>(null);
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -124,13 +130,60 @@ export function GlobalAIAssistant() {
     setIsTyping(true);
 
     setTimeout(() => {
-      let content = '我已经收到您的咨询。正在从您的私密知识库中检索相关信息... 这里有一些基于您以往偏好的建议。';
       const lowerInput = currentInput.toLowerCase();
+      let content = '';
       
+      // 多样化的AI回复话术
       if (lowerInput.includes('推荐') || lowerInput.includes('建议')) {
-        content = '根据您的需求，我为您精心挑选了几款产品。这些产品均采用医用级材质，安全可靠，并且具有出色的用户评价。您可以查看下方的产品推荐卡片，了解更多详情。';
+        const recommendResponses = [
+          '根据您的健康档案和偏好分析，我为您精心挑选了几款高品质产品。这些产品均经过严格的医用级认证，获得了众多用户的五星好评。',
+          '太棒了！基于您最近的健康数据和使用历史，我找到了最适合您的产品组合。每一款都经过我们 AI 核心的智能匹配算法筛选。',
+          '很高兴为您推荐！根据您的需求特点，这几款产品将是不错的选择。它们在功能、品质和用户体验方面都表现出色。'
+        ];
+        content = recommendResponses[Math.floor(Math.random() * recommendResponses.length)];
       } else if (lowerInput.includes('使用') || lowerInput.includes('如何') || lowerInput.includes('怎么')) {
-        content = '关于使用方法，我为您准备了详细的图文教程和视频指导。正确的使用方式不仅能提升体验，还能确保安全和卫生。您可以点击下方的教程链接查看详细说明。';
+        const tutorialResponses = [
+          '关于使用方法，我已经为您准备了详细的图文教程和视频指导。正确的使用方式不仅能够提升体验效果，还能确保安全和卫生。',
+          '让我为您详细介绍使用步骤。我们的教程包含了专业医师的建议和用户实际��验，帮助您快速上手并获得最佳效果。',
+          '使用指南已为您准备就绪！我们提供了从入门到进阶的完整教程，配有清晰的图示和实操视频，确保您能够轻松掌握。'
+        ];
+        content = tutorialResponses[Math.floor(Math.random() * tutorialResponses.length)];
+      } else if (lowerInput.includes('睡眠') || lowerInput.includes('失眠')) {
+        const sleepResponses = [
+          '检测到您关注睡眠健康。根据您的 HRV 数据和心率变异性分析，我为您准备了改善睡眠质量的个性化方案和产品建议。',
+          '睡眠质量对身心健康至关重要。基于您的生理数据，我发现了一些可以帮助您的产品和放松技巧，让我们一起改善您的睡眠。',
+          '您的睡眠数据显示需要一些调理。我已经为您准备了专业的睡眠改善计划，包括适合的产品推荐和作息建议。'
+        ];
+        content = sleepResponses[Math.floor(Math.random() * sleepResponses.length)];
+      } else if (lowerInput.includes('压力') || lowerInput.includes('放松') || lowerInput.includes('焦虑')) {
+        const stressResponses = [
+          '理解您的感受。根据您的心率变异性和压力指标，我为您挑选了几款舒缓放松的产品，配合正念冥想会有更好的效果。',
+          '压力管理很重要！基于您的生理反馈数据，我准备了一套完整的减压方案，包括产品推荐和呼吸练习指导。',
+          '让我们一起应对压力。根据您的健康档案，这些产品和放松技巧能够帮助您有效缓解紧张情绪，恢复身心平衡。'
+        ];
+        content = stressResponses[Math.floor(Math.random() * stressResponses.length)];
+      } else if (lowerInput.includes('价格') || lowerInput.includes('多少钱') || lowerInput.includes('贵')) {
+        const priceResponses = [
+          '关于价格，我们的产品都经过精心定价，确保物超所值。您还可以享受会员专属优惠和积分抵扣，让健康投资更实惠。',
+          '价格透明是我们的承诺。每款产品都标注了详细的价格和优惠信息，您可以根据预算选择最适合的方案。',
+          '我理解价格是重要考量因素。我们提供了多个价位的选择，从入门级到高端系列，满足不同需求，同时保证品质。'
+        ];
+        content = priceResponses[Math.floor(Math.random() * priceResponses.length)];
+      } else if (lowerInput.includes('健康') || lowerInput.includes('数据')) {
+        const healthResponses = [
+          '您的健康数据已经完成同步！基于最新的生理指标分析，我为您准备了个性化的健康建议和产品推荐方案。',
+          '太好了，您关注健康数据！根据您的 HRV、心率、睡眠质量等指标，我已经生成了详细的健康报告和改善建议。',
+          '健康数据分析完成。您的整体指标表现良好，我为您推荐几款可以进一步提升健康水平的产品。'
+        ];
+        content = healthResponses[Math.floor(Math.random() * healthResponses.length)];
+      } else {
+        const generalResponses = [
+          '我已经收到您的咨询，正在从您的私密健康库中检索相关信息。基于您的历史数据和偏好，这里有一些建议供您参考。',
+          '感谢您的提问！让我基于您的健康档案和使用习惯，为您提供最精准的回答和个性化建议。',
+          '收到您的问题了！作为您的专属 AI 健康顾问，我将结合您的数据为您提供最适合的解决方案。',
+          '很高兴能帮到您！根据您的健康状况和需求，我为您准备了一些有价值的信息和建议。'
+        ];
+        content = generalResponses[Math.floor(Math.random() * generalResponses.length)];
       }
 
       const suggestions = getSuggestions(currentInput);
@@ -223,6 +276,23 @@ export function GlobalAIAssistant() {
     return { width: '380px', height: '650px', bottom: 80, right: 32 };
   };
 
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!isMobile && !isExpanded) {
+      setIsDragging(true);
+      setDragStart({ x: e.clientX - position.x, y: e.clientY - position.y });
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (isDragging) {
+      setPosition({ x: e.clientX - dragStart.x, y: e.clientY - dragStart.y });
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
   return (
     <div className="fixed z-[9999] pointer-events-none inset-0 overflow-hidden font-sans">
         {(!isOpen || isMinimized) && (
@@ -245,6 +315,10 @@ export function GlobalAIAssistant() {
           <div
             className={`absolute pointer-events-auto flex flex-col bg-white/95 backdrop-blur-2xl shadow-2xl border border-white/60 overflow-hidden animate-slideUp ${isMobile ? 'rounded-none' : 'rounded-3xl'}`}
             style={{ position: 'absolute', ...getWindowStyles() }}
+            ref={windowRef}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
           >
             <div className={`flex items-center justify-between px-5 py-4 bg-white/80 border-b border-neutral-100/50 ${(!isMobile && !isExpanded) ? 'cursor-move' : ''}`}>
                 <div className="flex items-center gap-3 pointer-events-none select-none">

@@ -110,13 +110,13 @@ export function Navbar({ privacyMode = false, onPrivacyToggle }: NavbarProps) {
                   </Button>
                   
                   {activeDropdown === 'categories' && (
-                    <div className="absolute top-full left-0 w-72 bg-white/95 backdrop-blur-3xl rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] border border-white p-3 mt-2 overflow-hidden animate-slideUp">
+                    <div className="absolute top-full left-0 w-72 bg-white/98 backdrop-blur-3xl rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] border border-neutral-100 p-3 mt-2 overflow-hidden animate-slideUp">
                       <div className="grid grid-cols-1 gap-2">
                         {mainNavItems.map(item => (
                           <Link 
                             key={item.id} 
                             to={`/category?main=${item.id}`} 
-                            className="flex items-center gap-4 p-4 rounded-2xl hover:bg-neutral-50 transition-all group/item"
+                            className="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/80 transition-all group/item backdrop-blur-sm"
                             onClick={() => setActiveDropdown(null)}
                           >
                             <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center transition-all group-hover/item:scale-110", item.bg, item.color)}>
@@ -129,7 +129,7 @@ export function Navbar({ privacyMode = false, onPrivacyToggle }: NavbarProps) {
                           </Link>
                         ))}
                         <div className="h-px bg-neutral-100 my-1 mx-2" />
-                        <Link to="/category" className="flex items-center gap-4 p-4 rounded-2xl hover:bg-neutral-50 transition-all group/item">
+                        <Link to="/category" className="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/80 transition-all group/item backdrop-blur-sm">
                            <div className="w-10 h-10 rounded-xl bg-brand-hailan-blue flex items-center justify-center text-white">
                               <LayoutGrid className="w-5 h-5" />
                            </div>
@@ -313,8 +313,13 @@ function MobileNavLink({ to, icon: Icon, label, onClick, color = "text-neutral-5
   return (
     <Link 
       to={to} 
-      onClick={onClick}
-      className="flex items-center gap-4 p-4 rounded-2xl hover:bg-neutral-50 transition-all group"
+      onClick={(e) => {
+        // 确保链接可以被点击，延迟关闭菜单
+        setTimeout(() => {
+          onClick?.();
+        }, 100);
+      }}
+      className="flex items-center gap-4 p-4 rounded-2xl hover:bg-neutral-50 transition-all group active:bg-neutral-100"
     >
       <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center transition-all group-hover:scale-110", bg, color)}>
         <Icon className="w-6 h-6" />
