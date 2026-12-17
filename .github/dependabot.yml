@@ -10,10 +10,35 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
-    versioning-strategy: increase
+    # 仅在必要时提升版本，避免锁定版本被跨主版本覆盖
+    versioning-strategy: increase-if-necessary
     commit-message:
       prefix: "chore(deps)"
     groups:
       npm_and_yarn:
         patterns:
           - "*"
+    # 屏蔽会破坏运行时与 UI 的主版本升级（React 18.3 曾引发白屏）
+    ignore:
+      - dependency-name: "react"
+        versions: [">= 19"]
+      - dependency-name: "react-dom"
+        versions: [">= 19"]
+      - dependency-name: "@mui/material"
+        versions: [">= 7"]
+      - dependency-name: "@mui/icons-material"
+        versions: [">= 7"]
+      - dependency-name: "framer-motion"
+        versions: [">= 11"]
+      - dependency-name: "lucide-react"
+        versions: [">= 1"]
+      - dependency-name: "react-day-picker"
+        versions: [">= 9"]
+      - dependency-name: "date-fns"
+        versions: [">= 4"]
+      - dependency-name: "jsdom"
+        versions: [">= 29"]
+      - dependency-name: "@testing-library/jest-dom"
+        versions: [">= 7"]
+      - dependency-name: "@vitest/ui"
+        versions: [">= 5"]
