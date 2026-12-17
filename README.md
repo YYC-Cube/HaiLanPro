@@ -3,7 +3,7 @@ file: README.md
 title: HaiLan Pro — 隐私优先的健康管理 PWA
 description: React + Vite + Figma Make 构建的 HaiLan Pro 双语项目说明与开发者入口
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.0
 created: 2026-12-18
 updated: 2026-12-18
 status: published
@@ -44,7 +44,7 @@ complexity: basic
 
 HaiLan Pro 是面向 Figma Make 环境的私密健康管理原型，围绕 **CARE 身心关爱 / PLAY 愉悦探索 / SMART 智感科技** 三条主线组织商品、问卷、社区、AI 助手与 AR 体验。前端采用隐私优先设计：浏览器端 AES-256-GCM 加密、PBKDF2 密钥派生、匿名 DID 与零知识证明模块，并通过 `PrivacyContext` 提供全局模糊与伪装屏。
 
-> 说明：当前为原型阶段，IPFS 与支付链路以本地模拟为主；`supabase/functions/` 已验证不影响本次治理，按用户决定不清理、不作为依赖。
+> 说明：当前为原型阶段，IPFS 与支付链路以本地模拟为主；本地 Deno 函数目录已按用户决定删除，前端仅通过 `@supabase/supabase-js` 连接远程服务。
 
 ### 快速开始
 
@@ -109,7 +109,7 @@ flowchart LR
 
 HaiLan Pro is a privacy-first health management prototype built for Figma Make. Its product model is organized around **CARE / PLAY / SMART**, covering catalog, quiz, community, AI assistant and AR experiences. Privacy features include browser-side AES-256-GCM encryption, PBKDF2 key derivation, anonymous DID and zero-knowledge proof modules, plus a global blur/camouflage layer driven by `PrivacyContext`.
 
-> Note: this is a prototype. IPFS and payment flows are currently simulated. The `supabase/functions/` directory was verified as non-impacting for this governance pass and is neither cleaned up nor treated as a dependency, per the user's decision.
+> Note: this is a prototype. IPFS and payment flows are currently simulated. The local Deno function directory was removed per the user's decision; the frontend talks to remote services only via `@supabase/supabase-js`.
 
 ### Quick start
 
@@ -150,6 +150,7 @@ The browser entry `src/main.tsx` mounts `src/app/App.tsx`, which wires the error
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
 | v1.0.0 | 2026-12-18 | 建立双语 README、徽章体系与可视化架构 | YYC³ Team |
+| v1.1.0 | 2026-12-18 | 同步本地 Deno 函数目录删除说明 | YYC³ Team |
 
 ---
 

@@ -3,7 +3,7 @@ file: SECURITY.md
 title: HaiLan Pro 安全政策
 description: 漏洞报告渠道、响应时限与敏感数据处理约定
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.0
 created: 2026-12-18
 updated: 2026-12-18
 status: published
@@ -42,7 +42,7 @@ complexity: basic
 
 - 项目前端按隐私优先设计；真实用户的健康数据、密钥、令牌不得写入仓库、测试夹具或日志。
 - Supabase 相关 Secret 仅在部署环境配置；仓库内不得出现真实值。
-- `supabase/functions/` 为后端函数目录，本次治理不清理、不依赖；其安全状态需单独评估。
+- 本地 Edge Function 源码目录已删除；前端仅连接远程服务，服务端安全与部署状态需在服务端独立评估。
 
 ## 依赖安全
 
@@ -55,6 +55,7 @@ Dependabot 仅扫描根目录 `package.json` / `pnpm-lock.yaml`（见 `.github/d
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
 | v1.0.0 | 2026-12-18 | 首次建立漏洞报告与数据处理政策 | YYC³ Team |
+| v1.1.0 | 2026-12-18 | 同步本地 Edge Function 源码目录删除 | YYC³ Team |
 
 ---
 

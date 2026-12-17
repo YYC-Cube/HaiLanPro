@@ -3,7 +3,7 @@ file: YYC3-HaiLan-部署运维.md
 title: HaiLan Pro 部署运维
 description: Figma Sites 发布、CI 验证与回滚操作
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.0
 created: 2026-12-18
 updated: 2026-12-18
 status: published
@@ -60,13 +60,14 @@ pnpm preview
 
 ## 运行时提醒
 
-`supabase/functions/` 存在后端函数目录；按用户决定不清理、不作为本次治理依赖。其安全与部署状态需单独评估，不应随前端原型直接发布。
+本地 `supabase/functions/` 已删除；前端仅通过远程 Edge Function URL 调用服务。后端源码不再随本仓库发布，服务端安全与部署需独立管理。
 
 ## 变更历史
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
 | v1.0.0 | 2026-12-18 | 建立部署、CI 与回滚说明 | YYC³ Team |
+| v1.1.0 | 2026-12-18 | 同步本地函数目录删除与服务端独立管理说明 | YYC³ Team |
 
 ---
 

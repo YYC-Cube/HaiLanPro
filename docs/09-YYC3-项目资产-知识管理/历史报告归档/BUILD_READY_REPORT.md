@@ -261,10 +261,10 @@ curl https://your-site.figma.site/manifest.json
 
 ## 📚 相关文档
 
-- [DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) - 完整部署指南
-- [QUICK_START_GUIDE.md](./QUICK_START_GUIDE.md) - 快速开始指南
-- [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md) - 部署检查清单
-- [P4_1_COMPLETION_REPORT.md](./P4_1_COMPLETION_REPORT.md) - P4.1 完成报告
+- [部署指南](../../05-YYC3-项目部署-文档闭环/001-YYC3-项目部署-部署指南.md) - 完整部署指南
+- [QUICK_START_GUIDE.md](../../03-YYC3-项目开发-实施阶段/005-YYC3-项目开发-快速开始指南.md) - 快速开始指南
+- [DEPLOYMENT_CHECKLIST.md](../../05-YYC3-项目部署-文档闭环/002-YYC3-项目部署-部署检查清单.md) - 部署检查清单
+- [P4_1_COMPLETION_REPORT.md](P4_1_COMPLETION_REPORT.md) - P4.1 完成报告
 
 ---
 

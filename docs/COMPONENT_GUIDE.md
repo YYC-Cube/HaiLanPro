@@ -638,8 +638,8 @@ __checkA11y()
 ## 支持
 
 如有问题，请查阅：
-- [API 文档](/docs/API_DOCUMENTATION.md)
-- [类型定义](/src/types/index.ts)
-- [测试用例](/src/app/__tests__)
+- [API 文档](./API_DOCUMENTATION.md)
+- [类型定义](../src/types/index.ts)
+- [测试用例](../src/app/__tests__)
 
 **文档最后更新**: 2026年3月2日

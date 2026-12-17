@@ -3,7 +3,7 @@ file: YYC3-HaiLan-项目总览.md
 title: HaiLan Pro 项目总览
 description: 项目定位、技术栈、目录分层与运行入口概览
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.0
 created: 2026-12-18
 updated: 2026-12-18
 status: published
@@ -62,7 +62,7 @@ src/
 └── tests/                   单元测试与 setup
 ```
 
-`supabase/functions/` 保存后端 Deno 函数；本次治理按用户要求验证后不清理、不作为依赖。`public/` 存放品牌图片与 PWA 资源。
+本地 Deno 函数目录已按用户决定删除（评估确认对构建与测试无影响）；前端通过 `utils/supabase/info` 与 `@supabase/supabase-js` 连接远程服务。`public/` 存放品牌图片与 PWA 资源。
 
 ## 运行方式
 
@@ -78,6 +78,7 @@ pnpm build
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
 | v1.0.0 | 2026-12-18 | 基于源码扫描建立项目总览 | YYC³ Team |
+| v1.1.0 | 2026-12-18 | 同步本地 Deno 函数目录删除 | YYC³ Team |
 
 ---
 
