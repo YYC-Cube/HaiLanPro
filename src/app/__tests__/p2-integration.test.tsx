@@ -273,8 +273,9 @@ describe('P2 阶段集成测试', () => {
       // 验证测试框架正常工作
       expect(true).toBe(true);
       
-      // 验证类型导入正常
-      expect(Product).toBeDefined();
+      // 验证类型导入正常（Product 为编译期类型，仅在类型位置使用）
+      const typedProduct: Product = PRODUCTS[0];
+      expect(typedProduct).toBe(PRODUCTS[0]);
       
       // 验证数据导入正常
       expect(PRODUCTS).toBeDefined();

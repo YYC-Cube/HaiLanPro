@@ -4,7 +4,9 @@ import { Badge } from "@/app/components/design-system/Badge";
 import { ArrowRight, MessageCircle, User } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import { Link } from "@/app/components/router";
-import Slider from "react-slick";
+import SliderModule from "react-slick";
+
+const Slider = ((SliderModule as any).default ?? SliderModule) as typeof SliderModule;
 
 // New images for Carousel
 import coverImg1 from "figma:asset/88fca2d2b439c7de6997ccfb2d4dac0378a2f14b.png";

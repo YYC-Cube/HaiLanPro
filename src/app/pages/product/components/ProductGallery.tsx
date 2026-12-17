@@ -4,7 +4,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Eye, EyeOff, Share2, Heart, ShieldCheck, Box, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
-import Slider from "react-slick";
+import SliderModule from "react-slick";
+
+const Slider = ((SliderModule as any).default ?? SliderModule) as typeof SliderModule;
 
 // Custom Minimal Slick Styles to avoid binary asset processing errors
 const SlickStyles = () => (

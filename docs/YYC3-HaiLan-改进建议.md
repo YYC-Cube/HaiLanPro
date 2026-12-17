@@ -1,0 +1,72 @@
+---
+file: YYC3-HaiLan-改进建议.md
+title: HaiLan Pro 改进建议
+description: 按优先级排列的安全、测试、架构与文档改进项
+author: YYC³ Team <admin@0379.email>
+version: v1.0.0
+created: 2026-12-18
+updated: 2026-12-18
+status: published
+tags: [recommendations, roadmap, hailan]
+category: report
+language: zh-CN
+audience: developers,managers
+complexity: intermediate
+---
+
+# HaiLan Pro 改进建议
+
+> **_YYC³_**（YanYuCloudCube™ · 注册商标）
+> _言启象限 | 语枢未来_
+> **_Words Initiate Quadrants, Language Serves as Core for Future_**
+> _万象归元于云枢 | 深栈智启新纪元_
+> **_All things converge in cloud pivot; Deep stacks ignite a new era of intelligence_**
+
+---
+
+## P0 — 安全与正确性
+
+1. **医疗记录 RLS**：`src/services/medicalVault.service.ts:24-25` 注释给出的策略为 `USING (true) WITH CHECK (true)`，若真实部署采用该策略将导致越权访问。需按用户维度收紧，并在迁移脚本中固化。
+2. **硬编码解锁码**：`src/app/context/PrivacyContext.tsx:25` 存在 `unlockCode='8888'`。生产化前应改为用户设置或服务端校验。
+3. **支付闭环**：`src/app/services/paymentService.ts:96-105` 前端生成 paymentId 且无服务端校验，不能在真实交易场景使用。
+4. **历史测试盲区**：`src/__tests__/` 三个文件被排除在 vitest 范围外，纳入后有 31 个 Figma 迁移前的陈旧断言，应重写或归档。
+
+## P1 — 架构与可观测性
+
+1. `src/app/components/routing/CustomRouter.tsx:17` 固定使用 `MemoryRouter`，注释声称按环境选择但实际未实现；`UserContext.tsx:85` 的 `window.location.href` 与其冲突。
+2. `src/app/router/index.tsx:25-27` 的 `defaultInit` 为空实现；`:35-37` 导航仅传 `search`，可能丢失 pathname。
+3. `App.tsx:44-63` 的 `lazyNamed` 吞掉所有加载错误并渲染兜底，掩盖真实模块错误；建议仅在开发态保留详细错误。
+4. `src/app/components/ErrorBoundary.tsx:23-25` 仅 `console.error`，无错误上报通道。
+5. `vite.config.ts` 单一 `vendor` chunk 超过 1 MB，建议按路由拆分而非大量小 chunk。
+
+## P2 — 文档与工程治理
+
+1. 扫描 497 个相对链接发现 26 处失效，包括 `docs/YYC3-HTML-设计指导/README.md` 指向不存在的 `../YYC3-HTML-设计规划/`、`docs/YYC3-项目闭环-验收系统/README.md` 指向不存在的开源治理目录，以及 `YYC3-代码语法-测试核验.md` 中错误的文件名引用。
+2. 根目录堆积 70+ 个历史报告文档，未按 `YYC3-团队通用-文档闭环.md` 的十阶段架构归档；本次不删除，建议用索引逐步收敛。
+3. 无 `.env.example`；建议在脱敏前提下补充变量清单（不写入真实值）。
+4. `supabase/functions/` 按用户要求验证后不清理、不作为依赖；其后端函数的安全与部署状态需单独评估。
+
+## 已完成的闭环
+
+- 修复 `react-slick` 运行时元素类型错误，首页与商品图库均可渲染；
+- 修复 5 个失败测试断言，当前测试 156/156 通过；
+- 新增 CI 工作流与 Dependabot 范围配置；
+- 补齐 MIT License、行为准则、贡献指南、安全政策；
+- 建立项目级开发者文档导航与双语 README。
+
+## 变更历史
+
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-12-18 | 基于审核与实测结果形成分优先级建议 | YYC³ Team |
+
+---
+
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

@@ -1,11 +1,24 @@
 {
   "name": "hailan-pro-prototype",
+  "description": "HaiLan Pro — privacy-first health management PWA built with React, Vite and Figma Make",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YYC-Cube/hailan-pro-prototype.git"
+    "url": "https://github.com/YYC-Cube/YYC3-HaiLanPro.git"
   },
   "private": true,
+  "license": "MIT",
   "version": "0.0.1",
+  "keywords": [
+    "hailan",
+    "health-management",
+    "privacy",
+    "pwa",
+    "react",
+    "vite",
+    "tailwindcss",
+    "figma-make",
+    "yyc3"
+  ],
   "type": "module",
   "scripts": {
     "build": "vite build --config vite.figma.config.ts",

@@ -161,6 +161,7 @@ export const PRODUCTS: Product[] = [
     isPrivate: true,
     stockStatus: "in_stock",
     features: ["心跳同步", "触摸反馈", "生活防水"],
+    compatibility: ["iOS 14+", "Android 10+", "海蓝 App"],
     material: ["陶瓷", "钛合金"],
     matchScore: 85,
     isSmart: true
