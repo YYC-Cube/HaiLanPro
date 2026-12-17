@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
-import aiLogo from 'figma:asset/d687e8c6eaff439058d15cc055f57aadc55a2b38.png';
+import aiLogo from '/yyc3-hailan-logo/brand-icon.png';
 
 interface AssistantAvatarProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
